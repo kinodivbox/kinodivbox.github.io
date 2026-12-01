@@ -246,7 +246,9 @@
     @media(max-height:360px) { .switcher { flex-wrap:nowrap; justify-content:flex-start; overflow-x:auto; } .switch-btn { flex:0 0 auto; min-height:36px; } .foot { min-height:20px; padding:2px 8px; } }
     @media(min-width:1200px) and (min-height:650px) { .switch-btn { min-height:56px; font-size:18px; max-width:220px; } .foot { font-size:14px; } }
   </style>
-</head>
+<style>
+.tv-mode a:focus,.tv-mode button:focus,.tv-mode input:focus,.tv-mode summary:focus,.tv-mode iframe:focus{outline:3px solid #f4c66b;outline-offset:3px}.tv-mode button{min-height:56px;font-size:18px}.tv-mode .hero-art svg{filter:none}.tv-mode *{animation:none!important;scroll-behavior:auto!important}.tv-mode .shell{width:90%}.tv-mode .top-links{font-size:18px}.tv-mode .player-caption{font-size:16px}@media (orientation:landscape) and (max-height:550px){.has-results .player-shell{margin-top:8px}.has-results .hero{padding:10px}.player-tab{min-height:44px}}@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}.lite-mode .hero-art svg{filter:none}.lite-mode *{animation:none!important}.has-results .hero-art{display:none}
+</style><style>body.transparent{background:transparent!important}.tv-mode .switch-btn{min-height:56px}.tv-mode .switch-btn:focus{outline:3px solid #f4c66b;outline-offset:-3px}</style><script>if(!Element.prototype.replaceChildren){Element.prototype.replaceChildren=function(){while(this.firstChild)this.removeChild(this.firstChild);for(var i=0;i<arguments.length;i++)this.appendChild(arguments[i]);};}</script></head>
 
 <body>
   <main class="embed" aria-label="KinoDivBox встроенный видеоплеер">
@@ -275,24 +277,6 @@
       <span id="footStatus" class="foot-status">
         Cinematic Embed
       </span>
-      <center>
-    <!--LiveInternet counter-->
-    <a href="https://www.liveinternet.ru/click" target="_blank">
-      <img id="licnt3652" width="88" height="15" style="border:0"
-           title="LiveInternet: показано число посетителей за сегодня"
-           src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAEALAAAAAABAAEAAAIBTAA7"
-           alt="" />
-    </a>
-    <script>(function(d,s){
-      d.getElementById("licnt3652").src =
-        "https://counter.yadro.ru/hit?t26.6;r" + escape(d.referrer) +
-        ((typeof(s)=="undefined") ? "" : ";s" + s.width + "*" + s.height + "*" +
-        (s.colorDepth ? s.colorDepth : s.pixelDepth)) +
-        ";u" + escape(d.URL) +
-        ";h" + escape(d.title.substring(0,150)) + ";" + Math.random()
-    })(document,screen)</script>
-    <!--/LiveInternet-->
-     </center>
       <a class="brand-link"
          href="https://kinodivbox.github.io/"
          target="_blank"
@@ -321,6 +305,11 @@
     const retryButton = document.getElementById('retryButton');
     const footStatus = document.getElementById('footStatus');
 
+    const options = new URLSearchParams(location.search);
+    const preferred = options.get('player');
+    let interacted = false;
+    if(options.get('theme')==='transparent')document.body.classList.add('transparent');
+    function report(status,name){try{const origin=new URL(options.get('parentOrigin')||'');if(origin.protocol==='https:' && origin.origin===options.get('parentOrigin') && window.parent!==window)window.parent.postMessage({type:'kinodivbox:status',status:status,player:name||null,id:currentId},origin.origin);}catch(e){}}
     let currentId = '';
     let currentRequest = 0;
     /*
@@ -434,6 +423,7 @@
           return '';
         }
 
+        if(url.username || url.password)return '';
         return url.href;
       } catch (_) {
         return '';
@@ -490,6 +480,7 @@
       stage.insertBefore(frame, state);
       hideState();
       frame.src = safeSrc;
+      report('source-selected',name);
       footStatus.textContent = `Источник: ${name}`;
     }
 
@@ -559,8 +550,7 @@
 
       switcher.hidden = false;
 
-      const firstButton = [...switcher.querySelectorAll('.switch-btn')]
-        .find(button => !button.disabled);
+      const firstButton = (buttons.get(preferred) && !buttons.get(preferred).disabled ? buttons.get(preferred) : null) || [...switcher.querySelectorAll('.switch-btn')].find(button => !button.disabled);
       if (firstButton) firstButton.click();
 
       async function loadHDVB() {
@@ -579,6 +569,7 @@
             button.disabled = false;
             button.textContent = 'HDVB';
             button.title = 'Открыть плеер HDVB';
+            if(preferred==='HDVB' && !interacted)button.click();
           } else {
             button.disabled = false;
             button.textContent = 'HDVB · повторить';
@@ -624,9 +615,31 @@
       buildPlayers(currentId || getIdFromUrl());
     });
 
+    switcher.addEventListener('click',event=>{if(event.isTrusted)interacted=true;},true);
+    window.addEventListener('online',()=>{const b=Array.from(switcher.querySelectorAll('button')).find(b=>b.textContent==='HDVB · повторить');if(b && !stage.querySelector('iframe.video-frame'))b.click();});
     buildPlayers(getIdFromUrl());
   })();
 
   </script>
-</body>
+            <center>
+    <!--LiveInternet counter-->
+    <a href="https://www.liveinternet.ru/click" target="_blank">
+      <img id="licnt3652" width="88" height="15" style="border:0"
+           title="LiveInternet: показано число посетителей за сегодня"
+           src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAEALAAAAAABAAEAAAIBTAA7"
+           alt="" />
+    </a>
+    <script>(function(d,s){
+      d.getElementById("licnt3652").src =
+        "https://counter.yadro.ru/hit?t26.6;r" + escape(d.referrer) +
+        ((typeof(s)=="undefined") ? "" : ";s" + s.width + "*" + s.height + "*" +
+        (s.colorDepth ? s.colorDepth : s.pixelDepth)) +
+        ";u" + escape(d.URL) +
+        ";h" + escape(d.title.substring(0,150)) + ";" + Math.random()
+    })(document,screen)</script>
+    <!--/LiveInternet-->
+  </center>
+<script>
+(function(){var q=new URLSearchParams(location.search), tv=q.get('tv'), ua=navigator.userAgent; if(tv==='1'||(tv!=='0'&&/SmartTV|Smart-TV|Tizen|Web0S|webOS|HbbTV|VIDAA|Android TV|GoogleTV|AFT[A-Z]|BRAVIA/i.test(ua)))document.body.classList.add('tv-mode'); if((navigator.connection&&navigator.connection.saveData)||(navigator.deviceMemory&&navigator.deviceMemory<=2))document.body.classList.add('lite-mode');})();
+</script></body>
 </html>
