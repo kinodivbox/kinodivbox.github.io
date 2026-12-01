@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex, nofollow">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <title>KinoDivBox — Embed Player</title>
+  <title>KinoDivBox 3.0 — Cinematic Embed</title>
 
   <style>
     :root {
@@ -47,7 +47,7 @@
       background: var(--bg);
     }
 
-    /* Кнопки источников располагаются по центру */
+
     .switcher {
       flex: 0 0 auto;
       display: flex;
@@ -120,44 +120,6 @@
       background: #03060c;
     }
 
-    /* Кнопка полного экрана VideoSeeD */
-    .videoseed-fullscreen {
-      position: absolute;
-      top: 12px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 10;
-      display: none;
-      align-items: center;
-      justify-content: center;
-      min-height: 38px;
-      padding: 8px 14px;
-      border: 1px solid rgba(255,255,255,.22);
-      border-radius: 10px;
-      background: rgba(8,13,24,.88);
-      color: #fff;
-      font-weight: 700;
-      cursor: pointer;
-      box-shadow: 0 4px 18px rgba(0,0,0,.28);
-      backdrop-filter: blur(8px);
-      opacity: 1;
-      visibility: visible;
-      transition: opacity .25s ease, visibility .25s ease;
-    }
-
-    .videoseed-fullscreen.auto-hidden {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
-
-    .videoseed-fullscreen:hover {
-      background: rgba(35,46,64,.96);
-    }
-
-    .videoseed-fullscreen.visible {
-      display: inline-flex;
-    }
 
     .state {
       position: absolute;
@@ -249,20 +211,13 @@
     }
 
     @media (max-width: 420px) {
-      .switcher {
-        padding: 7px;
-        gap: 6px;
-      }
-
+      .switcher { padding: 7px; gap: 6px; }
       .switch-btn {
         padding: 6px 10px;
         min-height: 32px;
         font-size: 12px;
       }
-
-      .state {
-        padding: 14px;
-      }
+      .state { padding: 14px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -270,11 +225,32 @@
         transition: none !important;
       }
     }
+  
+    /* Cinematic: compact source rail, flexible video canvas. */
+    :root { --bg:#090a0d; --text:#f7f5ef; --muted:#a9a9b3; --accent:#f4c66b; --accent-hover:#ffdf9a; --line:#ffffff20; }
+    html,body,.embed { overflow:visible; }
+    .switcher { background:#131419; padding:6px 8px; gap:4px; overflow:visible; }
+    .switch-btn { flex:1 1 88px; max-width:180px; min-height:44px; border:1px solid transparent; border-radius:4px; background:transparent; color:var(--muted); font-weight:700; padding:6px 8px; }
+    .switch-btn[aria-pressed="true"] { background:var(--accent); color:#17120b; border-color:var(--accent); }
+    .switch-btn:hover:not(:disabled):not([aria-pressed="true"]) { background:#ffffff0b; color:#fff; }
+    button:focus, a:focus { outline:2px solid var(--accent); outline-offset:-2px; }
+    .stage { isolation:auto; overflow:visible; background:#000; }
+    .video-frame { position:relative; width:100%; height:100%; background:#000; }
+    .video-frame:fullscreen { position:fixed!important; inset:0!important; width:100%!important; height:100%!important; max-width:none!important; max-height:none!important; border:0!important; border-radius:0!important; background:#000; }
+    .video-frame:-webkit-full-screen { position:fixed!important; inset:0!important; width:100%!important; height:100%!important; max-width:none!important; max-height:none!important; border:0!important; border-radius:0!important; background:#000; }
+    .state { background:#090a0d; }
+    .retry { color:#17120b; }
+    .foot { background:#131419; color:var(--muted); }
+    .brand-link { color:var(--accent); font-weight:700; }
+    @media(max-width:480px) { .switch-btn { flex-basis:28%; max-width:none; font-size:12px; min-height:40px; } .foot { font-size:10px; } }
+    @media(max-height:360px) { .switcher { flex-wrap:nowrap; justify-content:flex-start; overflow-x:auto; } .switch-btn { flex:0 0 auto; min-height:36px; } .foot { min-height:20px; padding:2px 8px; } }
+    @media(min-width:1200px) and (min-height:650px) { .switch-btn { min-height:56px; font-size:18px; max-width:220px; } .foot { font-size:14px; } }
   </style>
 </head>
 
 <body>
   <main class="embed" aria-label="KinoDivBox встроенный видеоплеер">
+
 
     <nav id="playerSwitcher"
          class="switcher"
@@ -283,13 +259,6 @@
     </nav>
 
     <section id="stage" class="stage" aria-live="polite">
-      <button id="videoSeeDFullscreen"
-              class="videoseed-fullscreen"
-              type="button"
-              aria-label="Развернуть VideoSeeD на весь экран">
-        ⛶ Полный экран
-      </button>
-
       <div id="state" class="state" role="status">
         <span id="stateIcon" class="state-icon" aria-hidden="true">▶</span>
         <div id="stateTitle" class="state-title">Подготовка плеера</div>
@@ -304,7 +273,7 @@
 
     <footer class="foot">
       <span id="footStatus" class="foot-status">
-        KinoDivBox Embed Player
+        Cinematic Embed
       </span>
       <a class="brand-link"
          href="https://kinodivbox.github.io/"
@@ -333,31 +302,9 @@
     const stateCopy = document.getElementById('stateCopy');
     const retryButton = document.getElementById('retryButton');
     const footStatus = document.getElementById('footStatus');
-    const fullscreenButton = document.getElementById('videoSeeDFullscreen');
 
     let currentId = '';
     let currentRequest = 0;
-    let fullscreenButtonHideTimer = 0;
-
-    function showFullscreenButton() {
-      fullscreenButton.classList.remove('auto-hidden');
-      window.clearTimeout(fullscreenButtonHideTimer);
-
-      fullscreenButtonHideTimer = window.setTimeout(() => {
-        if (document.activeElement === fullscreenButton) {
-          fullscreenButton.blur();
-        }
-        fullscreenButton.classList.add('auto-hidden');
-      }, 3000);
-    }
-
-    ['pointermove', 'pointerdown', 'touchstart', 'keydown', 'focusin']
-      .forEach(eventName => {
-        stage.addEventListener(eventName, showFullscreenButton, {
-          passive: eventName === 'touchstart'
-        });
-      });
-
     /*
      * Порядок массива определяет порядок кнопок.
      * HDVB всегда третий, даже пока загружается API.
@@ -397,14 +344,10 @@
 
             const data = await response.json();
             const item = Array.isArray(data) ? data[0] : data;
-            const iframeUrl =
-              item?.iframe_url || item?.data?.iframe_url || '';
+            const iframeUrl = item?.iframe_url || item?.data?.iframe_url || '';
 
             if (typeof iframeUrl !== 'string' || !iframeUrl.trim()) {
-              console.warn(
-                '[KinoDivBox] HDVB: iframe_url отсутствует в ответе API',
-                data
-              );
+              console.warn('[KinoDivBox] HDVB: iframe_url отсутствует в ответе API', data);
               return null;
             }
 
@@ -460,7 +403,7 @@
     function clearPlayer() {
       const oldFrame = stage.querySelector('iframe.video-frame');
       if (oldFrame) oldFrame.remove();
-      fullscreenButton.classList.remove('visible');
+
     }
 
     function safeHttpUrl(value) {
@@ -499,13 +442,12 @@
 
       const frame = document.createElement('iframe');
       frame.className = 'video-frame';
-      frame.src = safeSrc;
       frame.title = `Видеоплеер ${name}`;
       frame.loading = 'eager';
 
       frame.setAttribute(
         'allow',
-        'autoplay; fullscreen; picture-in-picture; encrypted-media'
+        name === 'VideoSeeD' ? 'autoplay; fullscreen *; picture-in-picture; encrypted-media' : 'autoplay; fullscreen; picture-in-picture; encrypted-media'
       );
       frame.setAttribute('allowfullscreen', '');
       frame.setAttribute('webkitallowfullscreen', '');
@@ -517,7 +459,7 @@
 
       /*
        * VideoSeeD получает iframe без sandbox.
-       * Для остальных источников сохраняется прежнее ограничение.
+       * Для других провайдеров сохраняется прежнее ограничение.
        */
       if (name !== 'VideoSeeD' && name !== 'HDVB') {
         frame.setAttribute(
@@ -526,17 +468,10 @@
         );
       }
 
+      stage.dataset.playerName = name;
       stage.insertBefore(frame, state);
-      fullscreenButton.classList.toggle('visible', name === 'VideoSeeD');
-
-      if (name === 'VideoSeeD') {
-        showFullscreenButton();
-      } else {
-        window.clearTimeout(fullscreenButtonHideTimer);
-        fullscreenButton.classList.remove('auto-hidden');
-      }
-
       hideState();
+      frame.src = safeSrc;
       footStatus.textContent = `Источник: ${name}`;
     }
 
@@ -544,10 +479,7 @@
       const button = document.createElement('button');
       button.className = 'switch-btn';
       button.type = 'button';
-      button.textContent = pending
-        ? `${provider.name}…`
-        : provider.name;
-
+      button.textContent = pending ? `${provider.name}…` : provider.name;
       button.setAttribute('aria-pressed', 'false');
       button.disabled = pending || !src;
 
@@ -579,40 +511,27 @@
         return;
       }
 
-      setState(
-        '…',
-        'Загружаем источники',
-        'Подготавливаем доступные варианты просмотра…'
-      );
-
+      setState('…', 'Загружаем источники', 'Подготавливаем доступные варианты просмотра…');
       footStatus.textContent = `ID Кинопоиска: ${id}`;
 
       const buttons = new Map();
       let hdvbSrc = '';
       let hdvbLoading = false;
+      const hdvbProvider = providers.find(provider => provider.name === 'HDVB');
 
-      const hdvbProvider = providers.find(
-        provider => provider.name === 'HDVB'
-      );
-
-      // Кнопки создаются сразу; HDVB всегда третий.
+      // Создаём кнопки сразу, строго в исходном порядке. HDVB всегда третий.
       for (const provider of providers) {
         if (provider.name === 'HDVB') {
           const button = makeButton(provider, '', true);
           button.textContent = 'HDVB · загрузка';
           buttons.set('HDVB', button);
-
           button.addEventListener('click', async () => {
             if (hdvbSrc) {
               showPlayer(hdvbSrc, 'HDVB', button);
               return;
             }
-
-            if (!hdvbLoading) {
-              await loadHDVB();
-            }
+            if (!hdvbLoading) await loadHDVB();
           });
-
           continue;
         }
 
@@ -622,17 +541,13 @@
 
       switcher.hidden = false;
 
-      const firstButton = [
-        ...switcher.querySelectorAll('.switch-btn')
-      ].find(button => !button.disabled);
-
+      const firstButton = [...switcher.querySelectorAll('.switch-btn')]
+        .find(button => !button.disabled);
       if (firstButton) firstButton.click();
 
       async function loadHDVB() {
         if (hdvbLoading || requestNumber !== currentRequest) return;
-
         hdvbLoading = true;
-
         const button = buttons.get('HDVB');
         button.disabled = true;
         button.textContent = 'HDVB · загрузка';
@@ -640,11 +555,8 @@
 
         try {
           const result = await hdvbProvider.resolve(id);
-
           if (requestNumber !== currentRequest) return;
-
           hdvbSrc = safeHttpUrl(result);
-
           if (hdvbSrc) {
             button.disabled = false;
             button.textContent = 'HDVB';
@@ -652,102 +564,68 @@
           } else {
             button.disabled = false;
             button.textContent = 'HDVB · повторить';
-            button.title =
-              'Источник не найден. Нажмите, чтобы повторить запрос.';
+            button.title = 'Источник не найден. Нажмите, чтобы повторить запрос.';
           }
         } catch (error) {
           if (requestNumber !== currentRequest) return;
-
           console.warn('[KinoDivBox] Не удалось загрузить HDVB:', error);
           button.disabled = false;
           button.textContent = 'HDVB · повторить';
-          button.title =
-            'Не удалось связаться с API HDVB. Нажмите, чтобы повторить.';
+          button.title = 'Не удалось связаться с API HDVB. Нажмите, чтобы повторить.';
         } finally {
           hdvbLoading = false;
         }
 
         if (requestNumber !== currentRequest) return;
-
         const anyReady = [...buttons.entries()].some(([name, btn]) =>
           name === 'HDVB' ? Boolean(hdvbSrc) : !btn.disabled
         );
-
         if (!anyReady) {
-          setState(
-            '×',
-            'Источники не найдены',
-            'Не удалось подготовить источники для этого ID. Проверьте ID или попробуйте позже.',
-            true
-          );
+          setState('×', 'Источники не найдены', 'Не удалось подготовить источники для этого ID. Проверьте ID или попробуйте позже.', true);
           footStatus.textContent = 'Нет доступных источников';
-        } else {
-          footStatus.textContent = `Готово · ID ${id}`;
+        } else if (!stage.querySelector("iframe.video-frame")) {
+          const ready = buttons.get("HDVB");
+          if (hdvbSrc && ready) ready.click();
         }
       }
 
-      // HDVB загружается отдельно, остальные источники доступны сразу.
+      // API HDVB запускается отдельно: остальные источники доступны сразу.
       loadHDVB();
     }
 
-    fullscreenButton.addEventListener('click', async () => {
-      showFullscreenButton();
-
-      try {
-        if (document.fullscreenElement) {
-          await document.exitFullscreen();
-          return;
-        }
-
-        if (stage.requestFullscreen) {
-          await stage.requestFullscreen();
-        } else if (stage.webkitRequestFullscreen) {
-          stage.webkitRequestFullscreen();
-        } else {
-          footStatus.textContent =
-            'Полный экран не поддерживается этим браузером';
-        }
-      } catch (error) {
-        console.warn(
-          '[KinoDivBox] Не удалось включить полный экран:',
-          error
-        );
-        footStatus.textContent = 'Браузер не разрешил полный экран';
-      }
+    switcher.addEventListener('keydown', event => {
+      if (!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(event.key)) return;
+      const buttons = Array.from(switcher.querySelectorAll('button:not(:disabled)'));
+      const i = buttons.indexOf(document.activeElement);
+      if (i < 0) return;
+      event.preventDefault();
+      const step = event.key === 'ArrowLeft' || event.key === 'ArrowUp' ? -1 : 1;
+      buttons[(i + step + buttons.length) % buttons.length].focus();
     });
-
     retryButton.addEventListener('click', () => {
       buildPlayers(currentId || getIdFromUrl());
     });
 
     buildPlayers(getIdFromUrl());
   })();
-  </script>
 
-  <center>
+  </script>
+            <center>
     <!--LiveInternet counter-->
     <a href="https://www.liveinternet.ru/click" target="_blank">
-      <img id="licnt3652"
-           width="88"
-           height="15"
-           style="border:0"
+      <img id="licnt3652" width="88" height="15" style="border:0"
            title="LiveInternet: показано число посетителей за сегодня"
            src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAEALAAAAAABAAEAAAIBTAA7"
            alt="" />
     </a>
-
-    <script>
-      (function(d, s) {
-        d.getElementById("licnt3652").src =
-          "https://counter.yadro.ru/hit?t26.6;r" + escape(d.referrer) +
-          ((typeof(s) == "undefined")
-            ? ""
-            : ";s" + s.width + "*" + s.height + "*" +
-              (s.colorDepth ? s.colorDepth : s.pixelDepth)) +
-          ";u" + escape(d.URL) +
-          ";h" + escape(d.title.substring(0, 150)) + ";" + Math.random();
-      })(document, screen);
-    </script>
+    <script>(function(d,s){
+      d.getElementById("licnt3652").src =
+        "https://counter.yadro.ru/hit?t26.6;r" + escape(d.referrer) +
+        ((typeof(s)=="undefined") ? "" : ";s" + s.width + "*" + s.height + "*" +
+        (s.colorDepth ? s.colorDepth : s.pixelDepth)) +
+        ";u" + escape(d.URL) +
+        ";h" + escape(d.title.substring(0,150)) + ";" + Math.random()
+    })(document,screen)</script>
     <!--/LiveInternet-->
   </center>
 </body>
