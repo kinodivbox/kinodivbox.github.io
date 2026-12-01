@@ -4,12 +4,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#090a0d">
-  <title>KinoDivBox — фильмы и сериалы по ID КиноПоиска</title>
+  <title>KinoDivBox — фильмы и сериалы по названию или ID</title>
   <meta name="description" content="KinoDivBox — поиск сторонних видеоплееров по ID или ссылке КиноПоиска. Адаптивный интерфейс для компьютеров, телефонов, планшетов и Smart TV.">
   <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://kinodivbox.github.io/">
   <link rel="icon" href="/css_js/favicon.svg" type="image/svg+xml">
-  <meta property="og:title" content="KinoDivBox — фильмы и сериалы по ID КиноПоиска">
+  <meta property="og:title" content="KinoDivBox — фильмы и сериалы по названию или ID">
   <meta property="og:description" content="Введите ID или ссылку КиноПоиска и проверьте доступные видеоплееры.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://kinodivbox.github.io/">
@@ -82,7 +82,9 @@ body.has-results{background:#000}
 @media(max-width:850px){.has-results main{align-items:flex-start}.has-results #playerSection{width:100%}.has-results .player-frame-wrap{width:100%}.has-results #playerSwitcher{gap:4px}.has-results .player-tab{padding:8px 12px;min-height:44px}}
 @media(orientation:landscape) and (max-height:550px){.has-results .player-frame-wrap{width:70%;width:min(100%,calc((100vh - 100px) * 1.77778))}}
 </style>
-</head>
+<style>
+#smartResults{max-width:650px;margin-top:8px;max-height: min(390px,48vh);overflow:auto;background:#111217;border:1px solid var(--line);border-radius:6px;padding:6px}#smartResults[hidden]{display:none}.smart-item{display:flex;align-items:center;text-align:left;gap:12px;width:100%;padding:9px;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);border-radius:4px}.smart-item:hover,.smart-item:focus{background:#29251f;outline:2px solid var(--accent);outline-offset:-2px}.smart-item img,.smart-poster{width:44px;height:64px;object-fit:cover;background:#27272c;border-radius:4px;flex-shrink:0}.smart-item small{display:block;color:var(--muted)}.smart-note{padding:8px;color:var(--muted);font-size:13px}.has-results #smartResults{display:none!important}.tv-mode #smartResults{max-height:42vh}
+</style></head>
 <body>
   <header class="shell topbar">
     <a class="brand" href="/" aria-label="KinoDivBox — главная">
@@ -100,22 +102,23 @@ body.has-results{background:#000}
     <section class="shell hero" id="search">
       <div class="hero-content"><div class="eyebrow">Найди своё кино</div>
       <h1>Ваш вечер.<br><span class="gradient-text">Ваше кино.</span></h1>
-      <p class="hero-copy">Найдите видеоплееры по ссылке или ID КиноПоиска. От маленького экрана до домашнего кинотеатра.</p>
+      <p class="hero-copy">Найдите фильм по названию, ссылке или ID КиноПоиска. От маленького экрана до домашнего кинотеатра.</p>
 
       <form class="search-card" id="searchForm" autocomplete="off">
         <span class="search-icon" aria-hidden="true">⌕</span>
-        <label class="sr-only" for="query">ID или ссылка КиноПоиска</label>
-        <input id="query" name="query" type="text" inputmode="url" placeholder="Например, 535341 или ссылка" aria-describedby="searchHint" maxlength="500">
+        <label class="sr-only" for="query">Название, ID или ссылка КиноПоиска</label>
+        <input id="query" name="query" type="text" inputmode="search" placeholder="Название, ID или ссылка" aria-describedby="searchHint" maxlength="500">
         <div class="search-actions">
           <button class="btn btn-primary" id="searchButton" type="submit"><span>Найти</span></button>
         </div>
       </form>
+<div id="smartResults" hidden aria-label="Результаты поиска"></div>
       <div class="helper-line" id="searchHint">
-        <span>✓ По ID или ссылке</span><span>✓ Без регистрации на KinoDivBox</span><span>✓ Несколько источников</span>
+        <span>✓ По названию, ID или ссылке</span><span>✓ Без регистрации на KinoDivBox</span><span>✓ Несколько источников</span>
       </div>
       <div class="status" id="status" role="status" aria-live="polite">
         <span class="status-icon" id="statusIcon" aria-hidden="true">i</span>
-        <div><strong id="statusTitle">Готово к поиску</strong><span id="statusMessage">Введите ID или ссылку КиноПоиска.</span></div>
+        <div><strong id="statusTitle">Готово к поиску</strong><span id="statusMessage">Введите название, ID или ссылку КиноПоиска.</span></div>
       </div>
 </div><div class="hero-art" aria-hidden="true"><svg viewBox="0 0 520 520" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="beam" x2="1" y2="1"><stop stop-color="#f4c66b" stop-opacity=".65"/><stop offset="1" stop-color="#f4c66b" stop-opacity="0"/></linearGradient><linearGradient id="screen" x2="0" y2="1"><stop stop-color="#e8b477"/><stop offset="1" stop-color="#483040"/></linearGradient></defs><path d="M35 105L470 30V390L35 155Z" fill="url(#beam)" opacity=".28"/><g transform="translate(90 70) rotate(-8 180 170)"><rect width="360" height="300" rx="8" fill="#121218" stroke="#d5b38a" stroke-opacity=".5"/><rect x="16" y="16" width="328" height="268" rx="3" fill="url(#screen)"/><circle cx="245" cy="95" r="47" fill="#ffe3ad" opacity=".8"/><path d="M16 220L110 112 186 200 245 150 344 235V284H16Z" fill="#433344"/><path d="M16 250L120 192 205 240 290 185 344 230V284H16Z" fill="#171923"/><circle cx="180" cy="150" r="39" fill="#090a0d" fill-opacity=".7" stroke="#fff" stroke-opacity=".6"/><path d="M170 132L199 150 170 168Z" fill="#fff"/></g><g fill="#111217" stroke="#8c7157" stroke-width="2"><path d="M40 405Q40 375 70 375H125Q155 375 155 405V475H40Z"/><path d="M180 425Q180 395 210 395H265Q295 395 295 425V495H180Z"/><path d="M320 405Q320 375 350 375H405Q435 375 435 405V475H320Z"/></g></svg><span class="art-label">THE BIG SCREEN / 04</span></div>
     </section>
@@ -146,7 +149,7 @@ body.has-results{background:#000}
         <article class="feature-card">
           <div class="feature-icon" aria-hidden="true">01</div>
           <h3>Быстрый поиск</h3>
-          <p>Вставьте числовой ID или ссылку на страницу фильма или сериала.</p>
+          <p>Введите название, числовой ID или ссылку на страницу фильма или сериала.</p>
         </article>
         <article class="feature-card">
           <div class="feature-icon" aria-hidden="true">02</div>
@@ -168,9 +171,9 @@ body.has-results{background:#000}
       <p>Откройте страницу фильма на КиноПоиске и скопируйте числовой ID из адреса. Например, в адресе <code>kinopoisk.ru/film/535341/</code> ID — <strong>535341</strong>. Для сериала ID также можно взять из адреса страницы.</p>
       <h3>Как начать поиск?</h3>
       <ol>
-        <li>Вставьте ID или ссылку в поле поиска.</li>
+        <li>Введите название, ID или ссылку в поле поиска.</li>
         <li>Нажмите «Найти» или клавишу Enter.</li>
-        <li>Первый найденный источник откроется автоматически. При необходимости переключите плеер.</li>
+        <li>При поиске по названию выберите фильм из списка. Первый источник откроется автоматически, кроме режима TV. При необходимости переключите плеер.</li>
       </ol>
       <p>Работа сторонних плееров зависит от их доступности, региона, браузера и сетевых ограничений. Используйте только контент и источники, доступ к которым у вас есть на законных основаниях.</p></div>
     </section>
@@ -328,6 +331,7 @@ body.has-results{background:#000}
     }
 
     function returnToSearch() {
+      stopSmart();
       ++activeSearchToken;
       if (pendingController) pendingController.abort();
       pendingController = null;
@@ -337,7 +341,7 @@ body.has-results{background:#000}
       const url = new URL(location.href);
       url.searchParams.delete("id");
       history.replaceState(null, "", url.pathname + url.search + url.hash);
-      setStatus("", "Готово к поиску", "Введите ID или ссылку КиноПоиска.");
+      setStatus("", "Готово к поиску", "Введите название, ID или ссылку КиноПоиска.");
       window.scrollTo(0, 0);
       queryInput.focus();
       queryInput.select();
@@ -553,9 +557,48 @@ body.has-results{background:#000}
         returnToSearch();
       }
     });
+
+    // Direct browser API; token is public in this configuration.
+    const SMART_TOKEN = "0c54da2301073eafd15dcefc417e20e3";
+    async function directMetadata(q,signal){
+ async function get(path,params){const u=new URL(path,'https://api.bhcesh.me');u.searchParams.set('token',SMART_TOKEN);for(const [k,v] of Object.entries(params))u.searchParams.set(k,v);const r=await fetchWithTimeout(u.href,7000,signal);if(!r.ok)throw Error('Upstream');return r.json();}
+ function rows(x){if(Array.isArray(x))return x;for(const k of ['data','results','items','list']){if(Array.isArray(x?.[k]))return x[k];if(Array.isArray(x?.data?.[k]))return x.data[k];}throw Error('Unknown response shape');}
+ function clean(x){return {kinopoisk_id:String(x.kinopoisk_id||''),name:String(x.name||''),origin_name:String(x.origin_name||x.name_eng||''),year:String(x.year||''),poster:typeof x.poster==='string'&&x.poster.startsWith('https://')?x.poster:''};}
+ const imdb=q.match(/^(tt\d+)$/i);const raw=rows(await get('/list',{...(imdb?{imdb_id:imdb[1]}:{name:q}),limit:50,join_seasons:0}));const all=[...raw];
+ // Expand related franchise IDs from the best match; failure leaves normal results intact.
+ if(raw[0]?.id){try{const d=await get('/franchise/details',{id:raw[0].id});const detail=d.data||d;const ids=Array.isArray(detail.parts)?detail.parts.slice(0,12):[];const related=await Promise.allSettled(ids.map(id=>get('/franchise/details',{id:typeof id==='object'?id.id:id})));for(const r of related)if(r.status==='fulfilled')all.push(r.value.data||r.value);}catch(_){}}
+ const seen=new Set();const items=all.map(clean).filter(x=>/^\d{1,10}$/.test(x.kinopoisk_id)&&x.name&&!seen.has(x.kinopoisk_id)&&seen.add(x.kinopoisk_id));return {items};
+    }
+
+    const smartBox = $("#smartResults");
+    let smartTimer, smartController, smartVersion = 0;
+    const smartCache = new Map();
+    function stopSmart(){clearTimeout(smartTimer);++smartVersion;if(smartController)smartController.abort();smartBox.hidden=true;smartBox.replaceChildren();}
+    function smartNote(message){smartBox.replaceChildren();const n=document.createElement('div');n.className='smart-note';n.textContent=message;smartBox.appendChild(n);smartBox.hidden=false;}
+    function showMovies(items){
+      smartBox.replaceChildren();smartBox.hidden=false;
+      if(!items.length){smartNote('Ничего не найдено. Попробуйте другое название.');return;}
+      items.forEach(item=>{const b=document.createElement('button');b.type='button';b.className='smart-item';
+        const poster=document.createElement('span');poster.className='smart-poster';
+        if(item.poster){try{const u=new URL(item.poster);if(u.protocol==='https:'){const img=document.createElement('img');img.src=u.href;img.alt='';img.loading='lazy';img.referrerPolicy='no-referrer';img.onerror=()=>img.replaceWith(poster);b.appendChild(img);}else b.appendChild(poster);}catch(_){b.appendChild(poster);}}else b.appendChild(poster);
+        const text=document.createElement('span'), title=document.createElement('strong'), sub=document.createElement('small');title.textContent=item.name;sub.textContent=[item.year,item.origin_name].filter(Boolean).join(' · ');text.append(title,sub);b.appendChild(text);
+        b.addEventListener('click',()=>{stopSmart();queryInput.value=String(item.kinopoisk_id);searchPlayer();});smartBox.appendChild(b);
+      });
+    }
+    async function smartSearch(){
+      stopSmart();const q=queryInput.value.trim();if(extractID(q)||q.length<2)return;
+      const version=smartVersion,key=q.toLowerCase(),cached=smartCache.get(key);
+      if(cached&&Date.now()-cached.time<300000){showMovies(cached.items);return;}
+      smartNote('Ищем фильмы…');smartController=typeof AbortController!=='undefined'?new AbortController():null;
+      try{const data=await directMetadata(q,smartController?smartController.signal:undefined);if(version!==smartVersion)return;if(!Array.isArray(data.items))throw Error('Invalid response');const items=data.items.filter(x=>x&&/^\d{1,10}$/.test(String(x.kinopoisk_id))&&typeof x.name==='string');if(smartCache.size>=50)smartCache.delete(smartCache.keys().next().value);smartCache.set(key,{time:Date.now(),items});showMovies(items);}catch(e){if(version===smartVersion)smartNote('Поиск временно недоступен. Повторите попытку или введите ID.');}
+    }
+    queryInput.addEventListener('input',()=>{stopSmart();++activeSearchToken;if(pendingController)pendingController.abort();setLoading(false);if(!extractID(queryInput.value)&&queryInput.value.trim().length>=2)smartTimer=setTimeout(smartSearch,450);});
+    queryInput.addEventListener('keydown',e=>{if(e.key==='ArrowDown'&&!smartBox.hidden){const b=smartBox.querySelector('button');if(b){e.preventDefault();b.focus();}}});
+    smartBox.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();stopSmart();queryInput.focus();}if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();const a=Array.from(smartBox.querySelectorAll('button')),i=a.indexOf(document.activeElement),n=i+(e.key==='ArrowDown'?1:-1);if(n<0)queryInput.focus();else if(a[n])a[n].focus();}});
+
     searchForm.addEventListener("submit", event => {
       event.preventDefault();
-      searchPlayer();
+      if(extractID(queryInput.value)){stopSmart();searchPlayer();}else smartSearch();
     });
     document.addEventListener("keydown", event => {
       if (event.defaultPrevented || !["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(event.key)) return;
