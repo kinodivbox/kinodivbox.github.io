@@ -84,6 +84,11 @@ body.has-results{background:#000}
 </style>
 <style>
 #smartResults{max-width:650px;margin-top:8px;max-height: min(390px,48vh);overflow:auto;background:#111217;border:1px solid var(--line);border-radius:6px;padding:6px}#smartResults[hidden]{display:none}.smart-item{display:flex;align-items:center;text-align:left;gap:12px;width:100%;padding:9px;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);border-radius:4px}.smart-item:hover,.smart-item:focus{background:#29251f;outline:2px solid var(--accent);outline-offset:-2px}.smart-item img,.smart-poster{width:44px;height:64px;object-fit:cover;background:#27272c;border-radius:4px;flex-shrink:0}.smart-item small{display:block;color:var(--muted)}.smart-note{padding:8px;color:var(--muted);font-size:13px}.has-results #smartResults{display:none!important}.tv-mode #smartResults{max-height:42vh}
+</style><style>
+body:not(.has-results) .hero{display:block;min-height:0;padding:clamp(24px,4vw,55px);background:radial-gradient(ellipse at 50% 0%,#30251d,#101116 65%);text-align:center;overflow:visible}
+body:not(.has-results) .hero-art{display:none} .hero-content{max-width:1180px;margin:auto} h1{font-size:clamp(40px,6vw,76px);margin:14px 0}.hero-copy{margin:0 auto}.search-card{max-width:850px;margin:24px auto 0}.helper-line,.status{justify-content:center}.status{text-align:left}.topbar{height:auto;min-height:70px}.section{margin-top:24px}.seo-panel{display:block;text-align:center;padding:18px}.seo-panel h2{font-size:20px}.seo-panel p{font-size:13px;margin:5px 0}.footer{margin-top:24px}.ad-wrap{margin-top:18px}.ad-banner img{max-height:140px}
+#smartResults{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:14px;max-width:none;max-height:none;overflow:visible;margin:24px auto 0;padding:0;border:0;background:transparent;text-align:left}.tv-mode #smartResults{max-height:none}.smart-item{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:8px;padding:8px;border:1px solid var(--line);background:#17181d;border-radius:8px;min-width:0}.smart-item img,.smart-item .smart-poster{width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;border-radius:5px}.smart-item strong{display:block;line-height:1.35;overflow-wrap:anywhere;font-size:15px}.smart-item small{font-size:13px;line-height:1.35;color:#c5b99e}.smart-note{grid-column:1/-1;text-align:center}.has-results #playerSection{max-width:1440px}.has-results .player-frame-wrap{max-width:1280px;width:min(100%,1280px,calc((100vh - 125px)*1.77778))}.tv-mode.has-results .player-frame-wrap{max-width:1440px;width:min(100%,1440px,calc((100vh - 150px)*1.77778))}.has-results main{min-height:100vh;min-height:100dvh;align-items:center}
+@media(max-width:850px){.has-results .player-frame-wrap{width:100%}.has-results main{align-items:center}}@media(max-width:540px){body:not(.has-results) .hero{padding:24px 12px}#smartResults{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.smart-item{padding:6px}.smart-item strong{font-size:14px}.search-card{flex-wrap:nowrap}.search-actions{width:auto}.search-card .btn{width:auto;padding:12px}.helper-line{font-size:11px}}@media(orientation:landscape) and (max-height:550px){.has-results .player-frame-wrap{width:min(100%,calc((100vh - 110px)*1.77778))}}
 </style></head>
 <body>
   <header class="shell topbar">
@@ -101,8 +106,8 @@ body.has-results{background:#000}
   <main>
     <section class="shell hero" id="search">
       <div class="hero-content"><div class="eyebrow">Найди своё кино</div>
-      <h1>Ваш вечер.<br><span class="gradient-text">Ваше кино.</span></h1>
-      <p class="hero-copy">Найдите фильм по названию, ссылке или ID КиноПоиска. От маленького экрана до домашнего кинотеатра.</p>
+      <h1>Ваше <span class="gradient-text">кино.</span></h1>
+      <p class="hero-copy">Название фильма, ID или ссылка КиноПоиска.</p>
 
       <form class="search-card" id="searchForm" autocomplete="off">
         <span class="search-icon" aria-hidden="true">⌕</span>
@@ -120,7 +125,7 @@ body.has-results{background:#000}
         <span class="status-icon" id="statusIcon" aria-hidden="true">i</span>
         <div><strong id="statusTitle">Готово к поиску</strong><span id="statusMessage">Введите название, ID или ссылку КиноПоиска.</span></div>
       </div>
-</div><div class="hero-art" aria-hidden="true"><svg viewBox="0 0 520 520" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="beam" x2="1" y2="1"><stop stop-color="#f4c66b" stop-opacity=".65"/><stop offset="1" stop-color="#f4c66b" stop-opacity="0"/></linearGradient><linearGradient id="screen" x2="0" y2="1"><stop stop-color="#e8b477"/><stop offset="1" stop-color="#483040"/></linearGradient></defs><path d="M35 105L470 30V390L35 155Z" fill="url(#beam)" opacity=".28"/><g transform="translate(90 70) rotate(-8 180 170)"><rect width="360" height="300" rx="8" fill="#121218" stroke="#d5b38a" stroke-opacity=".5"/><rect x="16" y="16" width="328" height="268" rx="3" fill="url(#screen)"/><circle cx="245" cy="95" r="47" fill="#ffe3ad" opacity=".8"/><path d="M16 220L110 112 186 200 245 150 344 235V284H16Z" fill="#433344"/><path d="M16 250L120 192 205 240 290 185 344 230V284H16Z" fill="#171923"/><circle cx="180" cy="150" r="39" fill="#090a0d" fill-opacity=".7" stroke="#fff" stroke-opacity=".6"/><path d="M170 132L199 150 170 168Z" fill="#fff"/></g><g fill="#111217" stroke="#8c7157" stroke-width="2"><path d="M40 405Q40 375 70 375H125Q155 375 155 405V475H40Z"/><path d="M180 425Q180 395 210 395H265Q295 395 295 425V495H180Z"/><path d="M320 405Q320 375 350 375H405Q435 375 435 405V475H320Z"/></g></svg><span class="art-label">THE BIG SCREEN / 04</span></div>
+</div><div class="hero-art" aria-hidden="true"><svg viewBox="0 0 520 520" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="beam" x2="1" y2="1"><stop stop-color="#f4c66b" stop-opacity=".65"/><stop offset="1" stop-color="#f4c66b" stop-opacity="0"/></linearGradient><linearGradient id="screen" x2="0" y2="1"><stop stop-color="#e8b477"/><stop offset="1" stop-color="#483040"/></linearGradient></defs><path d="M35 105L470 30V390L35 155Z" fill="url(#beam)" opacity=".28"/><g transform="translate(90 70) rotate(-8 180 170)"><rect width="360" height="300" rx="8" fill="#121218" stroke="#d5b38a" stroke-opacity=".5"/><rect x="16" y="16" width="328" height="268" rx="3" fill="url(#screen)"/><circle cx="245" cy="95" r="47" fill="#ffe3ad" opacity=".8"/><path d="M16 220L110 112 186 200 245 150 344 235V284H16Z" fill="#433344"/><path d="M16 250L120 192 205 240 290 185 344 230V284H16Z" fill="#171923"/><circle cx="180" cy="150" r="39" fill="#090a0d" fill-opacity=".7" stroke="#fff" stroke-opacity=".6"/><path d="M170 132L199 150 170 168Z" fill="#fff"/></g><g fill="#111217" stroke="#8c7157" stroke-width="2"><path d="M40 405Q40 375 70 375H125Q155 375 155 405V475H40Z"/><path d="M180 425Q180 395 210 395H265Q295 395 295 425V495H180Z"/><path d="M320 405Q320 375 350 375H405Q435 375 435 405V475H320Z"/></g></svg><span class="art-label">THE BIG SCREEN / 04.4.1</span></div>
     </section>
 
     <section class="shell ad-wrap" id="adWrap" aria-label="Рекламный блок">
@@ -141,60 +146,11 @@ body.has-results{background:#000}
       <div id="playerContainer"></div>
     </section>
 
-    <section class="shell section" aria-labelledby="featuresHeading">
-      <div class="section-heading">
-        <div><h2 id="featuresHeading">От поиска до экрана</h2><p>Три шага к нужному источнику.</p></div>
-      </div>
-      <div class="feature-grid">
-        <article class="feature-card">
-          <div class="feature-icon" aria-hidden="true">01</div>
-          <h3>Быстрый поиск</h3>
-          <p>Введите название, числовой ID или ссылку на страницу фильма или сериала.</p>
-        </article>
-        <article class="feature-card">
-          <div class="feature-icon" aria-hidden="true">02</div>
-          <h3>Выбор источника</h3>
-          <p>Если доступно несколько источников, переключайтесь между ними без повторного ввода ID.</p>
-        </article>
-        <article class="feature-card">
-          <div class="feature-icon" aria-hidden="true">03</div>
-          <h3>Удобная ссылка</h3>
-          <p>Скопируйте адрес страницы после поиска, чтобы открыть тот же ID на другом устройстве.</p>
-        </article>
-      </div>
-    </section>
+    
 
-    <section class="shell section seo-panel" id="how-to">
-      <div><div class="eyebrow">Руководство / 01</div><h2>Как пользоваться KinoDivBox</h2></div><div>
-      <p><strong>KinoDivBox</strong> — интерфейс для проверки доступных сторонних видеоплееров по ID КиноПоиска. Сервис не размещает собственные видеофайлы; доступность и содержание внешних источников определяются их владельцами.</p>
-      <h3>Где найти ID фильма или сериала?</h3>
-      <p>Откройте страницу фильма на КиноПоиске и скопируйте числовой ID из адреса. Например, в адресе <code>kinopoisk.ru/film/535341/</code> ID — <strong>535341</strong>. Для сериала ID также можно взять из адреса страницы.</p>
-      <h3>Как начать поиск?</h3>
-      <ol>
-        <li>Введите название, ID или ссылку в поле поиска.</li>
-        <li>Нажмите «Найти» или клавишу Enter.</li>
-        <li>При поиске по названию выберите фильм из списка. Первый источник откроется автоматически, кроме режима TV. При необходимости переключите плеер.</li>
-      </ol>
-      <p>Работа сторонних плееров зависит от их доступности, региона, браузера и сетевых ограничений. Используйте только контент и источники, доступ к которым у вас есть на законных основаниях.</p></div>
-    </section>
+    <section class="shell section seo-panel" id="how-to"><div><h2>Как пользоваться</h2></div><div><p>Введите название, ID или ссылку КиноПоиска. Выберите фильм и источник.</p><p>Используйте только источники, доступные вам на законных основаниях.</p></div></section>
 
-    <section class="shell section" aria-labelledby="faqHeading">
-      <div class="section-heading"><div><h2 id="faqHeading">Частые вопросы</h2><p>Поиск, воспроизведение и поддержка устройств.</p></div></div>
-      <div class="faq-list">
-        <details>
-          <summary>Можно вставить ссылку целиком?</summary>
-          <p>Да. Для стандартных ссылок КиноПоиска сайт извлечёт ID из адреса. Также можно ввести только цифры.</p>
-        </details>
-        <details>
-          <summary>Почему не появился плеер?</summary>
-          <p>Источник может быть временно недоступен или не поддерживать указанный ID. Попробуйте позже или проверьте ID. Если ошибка повторяется, это может быть проблема стороннего сервиса.</p>
-        </details>
-        <details>
-          <summary>Почему видео не запускается?</summary>
-          <p>Проверьте подключение к интернету и попробуйте другой доступный источник. Некоторые источники могут ограничивать встраивание или доступ в отдельных регионах.</p>
-        </details>
-      <details><summary>Как пользоваться на Smart TV?</summary><p>Откройте сайт в браузере телевизора. Используйте стрелки пульта и OK для выбора элементов. Управление внутри стороннего плеера зависит от его поддержки телевизоров.</p></details></div>
-    </section>
+    
   </main>
 
   <footer class="footer">
@@ -594,7 +550,7 @@ body.has-results{background:#000}
     }
     queryInput.addEventListener('input',()=>{stopSmart();++activeSearchToken;if(pendingController)pendingController.abort();setLoading(false);if(!extractID(queryInput.value)&&queryInput.value.trim().length>=2)smartTimer=setTimeout(smartSearch,450);});
     queryInput.addEventListener('keydown',e=>{if(e.key==='ArrowDown'&&!smartBox.hidden){const b=smartBox.querySelector('button');if(b){e.preventDefault();b.focus();}}});
-    smartBox.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();stopSmart();queryInput.focus();}if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();const a=Array.from(smartBox.querySelectorAll('button')),i=a.indexOf(document.activeElement),n=i+(e.key==='ArrowDown'?1:-1);if(n<0)queryInput.focus();else if(a[n])a[n].focus();}});
+    smartBox.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();stopSmart();queryInput.focus();}});
 
     searchForm.addEventListener("submit", event => {
       event.preventDefault();
