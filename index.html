@@ -93,6 +93,23 @@ body:not(.has-results) .hero-art{display:none} .hero-content{max-width:1180px;ma
 @media(max-width:850px){.has-results .player-frame-wrap{width:100%}.has-results main{align-items:center}}@media(max-width:540px){body:not(.has-results) .hero{padding:24px 12px}#smartResults{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.smart-item{padding:6px}.smart-item strong{font-size:14px}.search-card{flex-wrap:nowrap}.search-actions{width:auto}.search-card .btn{width:auto;padding:12px}.helper-line{font-size:11px}}@media(orientation:landscape) and (max-height:550px){.has-results .player-frame-wrap{width:min(100%,calc((100vh - 110px)*1.77778))}}
 </style><style>
 .discovery-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.discovery-head h2{margin:0;font-size:clamp(24px,4vw,36px)}#discoveryRefresh{background:#17181d;color:var(--accent);border:1px solid var(--line);border-radius:6px;padding:10px 16px}.discovery-group{margin:22px 0}.discovery-group h3{margin:0 0 4px;font-size:20px}.discovery-note{color:var(--muted);font-size:13px;margin:0 0 10px}.discovery-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}.discovery-card{display:flex;flex-direction:column;text-align:left;background:#14151a;color:var(--ink);border:1px solid var(--line);border-radius:8px;overflow:hidden;padding:0;min-width:0}.discovery-card:hover,.discovery-card:focus{border-color:var(--accent)}.discovery-poster{width:100%;aspect-ratio:2/3;background:#24252c;display:grid;place-items:center;color:var(--muted);overflow:hidden}.discovery-poster img{width:100%;height:100%;object-fit:cover}.discovery-copy{padding:10px;display:grid;gap:4px}.discovery-copy strong{overflow-wrap:anywhere;line-height:1.3}.discovery-copy small{color:var(--accent)}@media(max-width:850px){.discovery-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}@media(max-width:700px){.discovery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:540px){.discovery-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}}body.has-results #adWrap{display:none!important}
+</style><style>
+/* Cinema Minimal: homepage only */
+body:not(.has-results) .topbar{min-height:56px;height:auto;padding:8px 0;gap:12px}
+body:not(.has-results) .hero{width:min(980px,92%);padding:clamp(14px,2vw,24px);min-height:0}
+body:not(.has-results) .hero h1{font-size:clamp(30px,4vw,48px);line-height:1.12;margin:0 0 6px}
+body:not(.has-results) .hero-copy{font-size:14px;line-height:1.4}
+body:not(.has-results) .search-card{max-width:740px;margin:12px auto 0}
+body:not(.has-results) .helper-line{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
+body:not(.has-results) #status:not(.error):not(.loading):not(.success){display:none}
+body:not(.has-results) #smartResults:not([hidden]){margin-top:14px}
+body:not(.has-results) #adWrap{margin-top:14px}
+.discovery-head h2{font-size:clamp(19px,2.4vw,26px)}
+#discoveryRefresh{padding:7px 12px;font-size:13px}
+.discovery-group{margin:12px 0 22px}.discovery-group h3{margin:0 0 8px;font-size:19px}.discovery-note:empty{display:none}
+.discovery-grid{gap:12px}.discovery-copy{padding:8px}.discovery-copy strong{font-size:14px}
+.seo-panel{max-width:980px;margin-top:24px;padding:18px 22px}.seo-panel p{max-width:760px;margin:8px auto;line-height:1.65}.seo-panel h2{margin:0 0 8px}
+@media(max-width:700px){body:not(.has-results) .hero{width:94%;padding:14px 10px}body:not(.has-results) .topbar{padding:8px 0}.discovery-grid{gap:8px}.discovery-group{margin-top:10px}}
 </style></head>
 <body>
   <header class="shell topbar">
@@ -101,7 +118,7 @@ body:not(.has-results) .hero-art{display:none} .hero-content{max-width:1180px;ma
     </a>
     <nav class="top-links" aria-label="Основная навигация">
       <a href="#search">Поиск</a>
-      <a href="#how-to">Как пользоваться</a>
+      <a href="#how-to">О сайте</a>
       <a href="/contact">Контакты</a>
       <a href="https://t.me/kinodivbox_Official" target="_blank" rel="noopener noreferrer">Telegram ↗</a>
     </nav>
@@ -109,7 +126,7 @@ body:not(.has-results) .hero-art{display:none} .hero-content{max-width:1180px;ma
 
   <main>
     <section class="shell hero" id="search">
-      <div class="hero-content"><div class="eyebrow">Найди своё кино</div>
+      <div class="hero-content">
       <h1>Ваше <span class="gradient-text">кино.</span></h1>
       <p class="hero-copy">Название фильма, ID или ссылка КиноПоиска.</p>
 
@@ -123,17 +140,17 @@ body:not(.has-results) .hero-art{display:none} .hero-content{max-width:1180px;ma
       </form>
 <div id="smartResults" hidden aria-label="Результаты поиска"></div>
       <div class="helper-line" id="searchHint">
-        <span>✓ По названию, ID или ссылке</span><span>✓ Без регистрации на KinoDivBox</span><span>✓ Несколько источников</span>
+        <span>Поиск по названию или идентификатору КиноПоиска</span>
       </div>
       <div class="status" id="status" role="status" aria-live="polite">
         <span class="status-icon" id="statusIcon" aria-hidden="true">i</span>
         <div><strong id="statusTitle">Готово к поиску</strong><span id="statusMessage">Введите название, ID или ссылку КиноПоиска.</span></div>
       </div>
-</div><div class="hero-art" aria-hidden="true"><svg viewBox="0 0 520 520" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="beam" x2="1" y2="1"><stop stop-color="#f4c66b" stop-opacity=".65"/><stop offset="1" stop-color="#f4c66b" stop-opacity="0"/></linearGradient><linearGradient id="screen" x2="0" y2="1"><stop stop-color="#e8b477"/><stop offset="1" stop-color="#483040"/></linearGradient></defs><path d="M35 105L470 30V390L35 155Z" fill="url(#beam)" opacity=".28"/><g transform="translate(90 70) rotate(-8 180 170)"><rect width="360" height="300" rx="8" fill="#121218" stroke="#d5b38a" stroke-opacity=".5"/><rect x="16" y="16" width="328" height="268" rx="3" fill="url(#screen)"/><circle cx="245" cy="95" r="47" fill="#ffe3ad" opacity=".8"/><path d="M16 220L110 112 186 200 245 150 344 235V284H16Z" fill="#433344"/><path d="M16 250L120 192 205 240 290 185 344 230V284H16Z" fill="#171923"/><circle cx="180" cy="150" r="39" fill="#090a0d" fill-opacity=".7" stroke="#fff" stroke-opacity=".6"/><path d="M170 132L199 150 170 168Z" fill="#fff"/></g><g fill="#111217" stroke="#8c7157" stroke-width="2"><path d="M40 405Q40 375 70 375H125Q155 375 155 405V475H40Z"/><path d="M180 425Q180 395 210 395H265Q295 395 295 425V495H180Z"/><path d="M320 405Q320 375 350 375H405Q435 375 435 405V475H320Z"/></g></svg><span class="art-label">THE BIG SCREEN / 04.4.1</span></div>
+</div><div class="hero-art" aria-hidden="true"><svg viewBox="0 0 520 520" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="beam" x2="1" y2="1"><stop stop-color="#f4c66b" stop-opacity=".65"/><stop offset="1" stop-color="#f4c66b" stop-opacity="0"/></linearGradient><linearGradient id="screen" x2="0" y2="1"><stop stop-color="#e8b477"/><stop offset="1" stop-color="#483040"/></linearGradient></defs><path d="M35 105L470 30V390L35 155Z" fill="url(#beam)" opacity=".28"/><g transform="translate(90 70) rotate(-8 180 170)"><rect width="360" height="300" rx="8" fill="#121218" stroke="#d5b38a" stroke-opacity=".5"/><rect x="16" y="16" width="328" height="268" rx="3" fill="url(#screen)"/><circle cx="245" cy="95" r="47" fill="#ffe3ad" opacity=".8"/><path d="M16 220L110 112 186 200 245 150 344 235V284H16Z" fill="#433344"/><path d="M16 250L120 192 205 240 290 185 344 230V284H16Z" fill="#171923"/><circle cx="180" cy="150" r="39" fill="#090a0d" fill-opacity=".7" stroke="#fff" stroke-opacity=".6"/><path d="M170 132L199 150 170 168Z" fill="#fff"/></g><g fill="#111217" stroke="#8c7157" stroke-width="2"><path d="M40 405Q40 375 70 375H125Q155 375 155 405V475H40Z"/><path d="M180 425Q180 395 210 395H265Q295 395 295 425V495H180Z"/><path d="M320 405Q320 375 350 375H405Q435 375 435 405V475H320Z"/></g></svg></div>
     </section>
 
     <section class="shell ad-wrap" id="adWrap" aria-label="Подборки кино">
-<div class="discovery-head"><div><div class="eyebrow">KinoDivBox 4.5.2 · MultiSource Intelligence</div><h2>Что посмотреть?</h2></div><button type="button" id="discoveryRefresh">Обновить</button></div>
+<div class="discovery-head"><h2>Что посмотреть?</h2><button type="button" id="discoveryRefresh">Обновить</button></div>
 <div id="discoveryRows"></div></section>
 
     <section class="shell section player-shell" id="playerSection" aria-labelledby="playerHeading">
@@ -149,14 +166,14 @@ body:not(.has-results) .hero-art{display:none} .hero-content{max-width:1180px;ma
 
     
 
-    <section class="shell section seo-panel" id="how-to"><div><h2>Как пользоваться</h2></div><div><p>Введите название, ID или ссылку КиноПоиска. Выберите фильм и источник.</p><p>Используйте только источники, доступные вам на законных основаниях.</p></div></section>
+    <section class="shell section seo-panel" id="how-to"><div><h2>О KinoDivBox</h2></div><div><p>KinoDivBox — удобный поиск фильмов и сериалов в одном месте. Открывайте для себя новое кино, возвращайтесь к любимой классике и находите интересные истории по названию или ссылке КиноПоиска. Подборки меняются при каждом посещении.</p><p>Сервис объединяет сторонние источники и не хранит видеофайлы. Используйте источники, доступные вам на законных основаниях.</p></div></section>
 
     
   </main>
 
   <footer class="footer">
     <div class="shell footer-inner">
-      <div>© <span id="year"></span> KinoDivBox. Интерфейс поиска сторонних источников.</div>
+      <div>© <span id="year"></span> KinoDivBox.</div>
   <center>
     <!--LiveInternet counter-->
     <a href="https://www.liveinternet.ru/click" target="_blank">
@@ -601,30 +618,32 @@ body:not(.has-results) .hero-art{display:none} .hero-content{max-width:1180px;ma
 
     // MultiSource Intelligence: documented catalogue filters, independent of player search.
     const discoveryGroups = [
-      {title:'Фильмы 2026',note:'Подборка фильмов 2026 года',type:'films',vs:'movie'},
-      {title:'Сериалы 2026',note:'Подборка сериалов 2026 года',type:'serials',vs:'serial'}
+      {title:'Фильмы',note:'',type:'films',vs:'movie'},
+      {title:'Сериалы',note:'',type:'serials',vs:'serial'}
     ];
     const discoveryRoot = $('#discoveryRows');
     const discoveryRefresh = $('#discoveryRefresh');
     let discoveryBusy=false, discoveryTime=0;
     function discoveryRows(x){if(Array.isArray(x))return x;for(const k of ['data','results','items','list']){if(Array.isArray(x?.[k]))return x[k];if(Array.isArray(x?.data?.[k]))return x.data[k];}throw Error('Unknown response');}
-    async function discoveryFetch(type,year,page=1){const u=new URL('/list','https://api.bhcesh.me');for(const [k,v] of Object.entries({token:SMART_TOKEN,type,limit:100,join_seasons:0,year,page}))u.searchParams.set(k,v);const r=await fetchWithTimeout(u.href,12000);if(!r.ok)throw Error('HTTP '+r.status);return discoveryRows(await r.json()).map(x=>normalizeCatalog(x,'Collaps'));}
+    async function discoveryFetch(type,year,page=1){const u=new URL('/list','https://api.bhcesh.me');for(const [k,v] of Object.entries({token:SMART_TOKEN,type,limit:100,join_seasons:0,...(year?{year}:{}),page}))u.searchParams.set(k,v);const r=await fetchWithTimeout(u.href,12000);if(!r.ok)throw Error('HTTP '+r.status);return discoveryRows(await r.json()).map(x=>normalizeCatalog(x,'Collaps'));}
     function discoveryRating(x){return Number(x.kinopoisk)||Number(x.imdb)||0;}
-    function discoveryRender(group,items){const section=document.createElement('section');section.className='discovery-group';const h=document.createElement('h3');h.textContent=group.title;const note=document.createElement('p');note.className='discovery-note';note.textContent=group.note;section.append(h,note);const grid=document.createElement('div');grid.className='discovery-grid';section.appendChild(grid);if(!items.length){note.textContent+=' · Нет данных';return section;}for(const x of items){const b=document.createElement('button');b.type='button';b.className='discovery-card';const poster=document.createElement('span');poster.className='discovery-poster';poster.textContent='Нет постера';if(typeof x.poster==='string'&&x.poster.startsWith('https://')){const img=document.createElement('img');img.alt='';img.loading='lazy';img.referrerPolicy='no-referrer';img.onerror=()=>{poster.replaceChildren();poster.textContent='Нет постера';};poster.replaceChildren(img);img.src=x.poster;}const copy=document.createElement('span');copy.className='discovery-copy';const title=document.createElement('strong');title.textContent=x.name;const meta=document.createElement('small');meta.textContent=[x.year,discoveryRating(x)?'★ '+discoveryRating(x).toFixed(1):''].filter(Boolean).join(' · ');copy.append(title,meta);b.append(poster,copy);b.addEventListener('click',()=>{stopSmart();queryInput.value=String(x.kinopoisk_id);searchPlayer();});grid.appendChild(b);}return section;}
-    const discoveryCacheKey='kdb.discovery.2026.v2';
-    let lastDiscovery={};
+    function discoveryRender(group,items){const section=document.createElement('section');section.className='discovery-group';const h=document.createElement('h3');h.textContent=group.title;const note=document.createElement('p');note.className='discovery-note';note.textContent=group.note;section.append(h,note);const grid=document.createElement('div');grid.className='discovery-grid';section.appendChild(grid);if(!items.length){note.textContent='Подборка пока недоступна';return section;}for(const x of items){const b=document.createElement('button');b.type='button';b.className='discovery-card';const poster=document.createElement('span');poster.className='discovery-poster';poster.textContent='Нет постера';if(typeof x.poster==='string'&&x.poster.startsWith('https://')){const img=document.createElement('img');img.alt='';img.loading='lazy';img.referrerPolicy='no-referrer';img.onerror=()=>{poster.replaceChildren();poster.textContent='Нет постера';};poster.replaceChildren(img);img.src=x.poster;}const copy=document.createElement('span');copy.className='discovery-copy';const title=document.createElement('strong');title.textContent=x.name;const meta=document.createElement('small');meta.textContent=[x.year,discoveryRating(x)?'★ '+discoveryRating(x).toFixed(1):''].filter(Boolean).join(' · ');copy.append(title,meta);b.append(poster,copy);b.addEventListener('click',()=>{stopSmart();queryInput.value=String(x.kinopoisk_id);searchPlayer();});grid.appendChild(b);}return section;}
+    const discoveryCacheKey='kdb.discovery.dynamic.v1';
+    let lastDiscovery={}, discoveryPool={};
+    function shuffleDiscovery(items){const a=items.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+    function chooseDiscovery(g){const pool=mergeCatalog(discoveryPool[g.type]||[]);const previous=new Set((lastDiscovery[g.type]||[]).map(x=>x.kinopoisk_id));const rank=x=> (x.poster?0:2)+(previous.has(x.kinopoisk_id)?1:0);lastDiscovery[g.type]=shuffleDiscovery(pool).sort((a,b)=>rank(a)-rank(b)).slice(0,10);}
     function drawDiscovery(){discoveryRoot.replaceChildren(...discoveryGroups.map(g=>discoveryRender(g,lastDiscovery[g.type]||[])));}
-    try{const c=JSON.parse(localStorage.getItem(discoveryCacheKey)||'null');if(c&&c.rows){for(const g of discoveryGroups){if(Array.isArray(c.rows[g.type]))lastDiscovery[g.type]=mergeCatalog(c.rows[g.type]).filter(x=>x.year==='2026').slice(0,10);}if(Object.values(lastDiscovery).some(x=>x.length)){drawDiscovery();discoveryTime=Number(c.time)||0;}}}catch(e){}
+    try{const c=JSON.parse(localStorage.getItem(discoveryCacheKey)||'null');if(c?.rows){for(const g of discoveryGroups){if(Array.isArray(c.rows[g.type]))discoveryPool[g.type]=mergeCatalog(c.rows[g.type]);lastDiscovery[g.type]=(c.previous?.[g.type]||[]).map(id=>({kinopoisk_id:id}));chooseDiscovery(g);}drawDiscovery();}}catch(e){}
     async function loadDiscoveryGroup(g){
-      const valid=items=>mergeCatalog(items).filter(x=>x.year==='2026');
-      const collect=async jobs=> (await Promise.allSettled(jobs)).flatMap(r=>r.status==='fulfilled'?r.value:[]);
-      let items=valid(await collect([discoveryFetch(g.type,2026),vsCatalog({item:g.vs,release_year_from:2026,release_year_to:2026,sort_by:'post_date desc'})]));
-      if(items.filter(x=>x.poster).length<10){items=valid([...items,...await collect([discoveryFetch(g.type,2026,2),vsCatalog({item:g.vs,release_year_from:2026,release_year_to:2026,from:2,sort_by:'post_date desc'})])]);}
-      items=valid([...items,...(lastDiscovery[g.type]||[])]);
-      items.sort((a,b)=>Number(Boolean(b.poster))-Number(Boolean(a.poster))||String(b.activate_time).localeCompare(String(a.activate_time))||a.name.localeCompare(b.name,'ru'));
-      return items.slice(0,10);
+      const collect=async jobs=>(await Promise.allSettled(jobs)).flatMap(r=>r.status==='fulfilled'?r.value:[]);
+      const page=2+Math.floor(Math.random()*20);
+      let items=await collect([discoveryFetch(g.type,null,1),discoveryFetch(g.type,null,page),vsCatalog({item:g.vs,from:page,sort_by:'kp asc'})]);
+      items=mergeCatalog([...items,...(discoveryPool[g.type]||[])]);
+      if(items.filter(x=>x.poster).length<10)items=mergeCatalog([...items,...await collect([discoveryFetch(g.type,null,2),vsCatalog({item:g.vs,from:1,sort_by:'post_date desc'})])]);
+      discoveryPool[g.type]=shuffleDiscovery(items).sort((a,b)=>Number(Boolean(b.poster))-Number(Boolean(a.poster))).slice(0,600);
+      chooseDiscovery(g);
     }
-    async function refreshDiscovery(){if(discoveryBusy||document.body.classList.contains('has-results'))return;discoveryBusy=true;discoveryRefresh.disabled=true;discoveryRefresh.textContent='Обновляем…';try{await Promise.all(discoveryGroups.map(async g=>{const items=await loadDiscoveryGroup(g);if(items.length)lastDiscovery[g.type]=items;drawDiscovery();}));discoveryTime=Date.now();try{localStorage.setItem(discoveryCacheKey,JSON.stringify({time:discoveryTime,rows:lastDiscovery}));}catch(e){}discoveryRefresh.title='';}catch(e){if(!discoveryRoot.children.length)discoveryRoot.textContent='Подборки временно недоступны. Поиск работает независимо.';discoveryRefresh.title='Не удалось обновить подборки';}finally{discoveryBusy=false;discoveryRefresh.disabled=false;discoveryRefresh.textContent='Обновить';}}
+    async function refreshDiscovery(){if(discoveryBusy||document.body.classList.contains('has-results'))return;discoveryBusy=true;discoveryRefresh.disabled=true;discoveryRefresh.textContent='Обновляем…';try{await Promise.all(discoveryGroups.map(loadDiscoveryGroup));drawDiscovery();discoveryTime=Date.now();try{localStorage.setItem(discoveryCacheKey,JSON.stringify({rows:discoveryPool,previous:Object.fromEntries(discoveryGroups.map(g=>[g.type,(lastDiscovery[g.type]||[]).map(x=>x.kinopoisk_id)]))}));}catch(e){} }finally{discoveryBusy=false;discoveryRefresh.disabled=false;discoveryRefresh.textContent='Обновить';}}
     discoveryRefresh.addEventListener('click',refreshDiscovery);
     if(!initialId)refreshDiscovery();
     setInterval(()=>{if(!document.hidden&&Date.now()-discoveryTime>=3600000)refreshDiscovery();},60000);
