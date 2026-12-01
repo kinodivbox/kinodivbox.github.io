@@ -31,7 +31,58 @@
 <style>
 .tv-mode a:focus,.tv-mode button:focus,.tv-mode input:focus,.tv-mode summary:focus,.tv-mode iframe:focus{outline:3px solid #f4c66b;outline-offset:3px}.tv-mode button{min-height:56px;font-size:18px}.tv-mode .hero-art svg{filter:none}.tv-mode *{animation:none!important;scroll-behavior:auto!important}.tv-mode .shell{width:90%}.tv-mode .top-links{font-size:18px}.tv-mode .player-caption{font-size:16px}@media (orientation:landscape) and (max-height:550px){.has-results .player-shell{margin-top:8px}.has-results .hero{padding:10px}.player-tab{min-height:44px}}@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}.lite-mode .hero-art svg{filter:none}.lite-mode *{animation:none!important}.has-results .hero-art{display:none}
 </style><link rel="manifest" href="/manifest.webmanifest"><link rel="apple-touch-icon" href="/kdb-icon-192.png">
-<script>if(!Element.prototype.replaceChildren){Element.prototype.replaceChildren=function(){while(this.firstChild)this.removeChild(this.firstChild);for(var i=0;i<arguments.length;i++)this.appendChild(arguments[i]);};}</script></head>
+<script>if(!Element.prototype.replaceChildren){Element.prototype.replaceChildren=function(){while(this.firstChild)this.removeChild(this.firstChild);for(var i=0;i<arguments.length;i++)this.appendChild(arguments[i]);};}</script><style>
+/* Compact cinema: preserve aspect ratio and native fullscreen. */
+.has-results .player-shell{max-width:1120px;margin-top:12px}
+.has-results .player-toolbar{gap:8px;margin-bottom:8px}
+.has-results .player-toolbar h2{font-size:22px}
+.has-results #playerSwitcher{padding:6px;gap:6px}
+.has-results .player-frame-wrap{max-width:100%;margin:0 auto;width: min(100%, 960px, 112vh);}
+@media(min-width:851px){.has-results .player-frame-wrap{width:72%;width:min(100%,960px,calc((100vh - 185px) * 1.77778));min-width:0}.has-results .player-tab{min-height:42px}.has-results .player-caption{padding:6px 0}}
+@media(max-width:850px){.has-results .player-frame-wrap{width:100%}}
+.tv-mode.has-results .player-shell{max-width:1400px}
+.tv-mode.has-results .player-frame-wrap{width:80%;width:min(100%,1200px,calc((100vh - 220px) * 1.77778))}
+.tv-mode #playerSwitcher .player-tab{min-height:56px;max-width:none}
+.tv-wait[hidden]{display:none}.tv-wait{display:flex;align-items:center;justify-content:center;text-align:center;position:absolute;inset:0;padding:20px;color:var(--muted);background:#101116;font-size:clamp(16px,2vw,24px)}
+.tv-mode .player-tab:focus{outline:3px solid var(--accent);outline-offset:2px}
+</style>
+
+<style>
+/* Immersive cinema: only search and source selection remain after success. */
+body.has-results{background:radial-gradient(ellipse at 50% 0%,#211b16 0%,#090a0d 55%);min-height:100vh}
+.has-results .topbar,.has-results .footer,.has-results main > section:not(#search):not(#playerSection),.has-results .player-toolbar > div:first-child,.has-results .player-caption,.has-results #status.success{display:none!important}
+.has-results main{padding:12px 0 16px}
+.has-results #search{max-width:1120px;padding:8px 12px;background:#101116;border-color:#ffffff18}
+.has-results .search-card{padding:4px 6px 4px 12px;border:0;background:transparent}
+.has-results .search-card .btn{padding:8px 20px;min-height:40px}
+.has-results #query{padding:8px 0}
+.has-results #playerSection{margin-top:12px}
+.has-results #playerSwitcher{background:#111217;border-color:#f4c66b33;padding:8px;gap:6px}
+.has-results .player-tab{border-radius:5px}
+.has-results .player-frame-wrap{width:100%;max-width:960px;border-color:#f4c66b33;box-shadow:0 12px 48px #0008}
+@media(min-width:851px){.has-results .player-frame-wrap{width:72%;width:min(100%,960px,calc((100vh - 160px) * 1.77778))}}
+.tv-mode.has-results #search{max-width:1400px}
+.tv-mode.has-results .player-frame-wrap{width:80%;width:min(100%,1200px,calc((100vh - 185px) * 1.77778));max-width:1200px}
+.tv-mode.has-results .player-tab:focus{outline:3px solid #fff;outline-offset:2px}
+@media(max-width:540px){.has-results main{padding-top:8px}.has-results #search{padding:4px 6px}.has-results .search-card{flex-wrap:nowrap;gap:6px}.has-results .search-actions{width:auto}.has-results .search-card .btn{width:auto;padding:8px 12px}.has-results .player-frame-wrap{width:100%}.has-results #playerSwitcher{padding:6px}}
+</style>
+<style>
+body.has-results{background:#000}
+.has-results #search{display:none!important}
+.has-results main{padding:10px 0;min-height:100vh;display:flex;align-items:center;justify-content:center}
+.has-results #playerSection{width:96%;max-width:1120px;margin:0 auto;padding:0;border:0;background:transparent;box-shadow:none}
+.has-results .player-toolbar{margin:0 0 8px;padding:0}
+.has-results #playerSwitcher{background:transparent;border:0;padding:4px;gap:6px;justify-content:center}
+.has-results .player-frame-wrap{border:0;border-radius:4px;box-shadow:none;width:100%;max-width:960px}
+@media(min-width:851px){.has-results .player-frame-wrap{width:75%;width:min(100%,960px,calc((100vh - 110px) * 1.77778))}}
+.tv-mode.has-results #playerSection{max-width:1400px}
+.tv-mode.has-results .player-frame-wrap{width:80%;width:min(100%,1200px,calc((100vh - 145px) * 1.77778));max-width:1200px}
+.has-results .return-search{color:var(--accent);border:1px solid #f4c66b55;background:#17181d;white-space:nowrap}
+.has-results .return-search:focus{outline:3px solid #fff;outline-offset:2px}
+@media(max-width:850px){.has-results main{align-items:flex-start}.has-results #playerSection{width:100%}.has-results .player-frame-wrap{width:100%}.has-results #playerSwitcher{gap:4px}.has-results .player-tab{padding:8px 12px;min-height:44px}}
+@media(orientation:landscape) and (max-height:550px){.has-results .player-frame-wrap{width:70%;width:min(100%,calc((100vh - 100px) * 1.77778))}}
+</style>
+</head>
 <body>
   <header class="shell topbar">
     <a class="brand" href="/" aria-label="KinoDivBox — главная">
@@ -146,7 +197,7 @@
   <footer class="footer">
     <div class="shell footer-inner">
       <div>© <span id="year"></span> KinoDivBox. Интерфейс поиска сторонних источников.</div>
-        <center>
+  <center>
     <!--LiveInternet counter-->
     <a href="https://www.liveinternet.ru/click" target="_blank">
       <img id="licnt3652"
@@ -276,6 +327,22 @@
       $("#adWrap").classList.remove("hidden");
     }
 
+    function returnToSearch() {
+      ++activeSearchToken;
+      if (pendingController) pendingController.abort();
+      pendingController = null;
+      lastFailedId = null;
+      clearResults();
+      setLoading(false);
+      const url = new URL(location.href);
+      url.searchParams.delete("id");
+      history.replaceState(null, "", url.pathname + url.search + url.hash);
+      setStatus("", "Готово к поиску", "Введите ID или ссылку КиноПоиска.");
+      window.scrollTo(0, 0);
+      queryInput.focus();
+      queryInput.select();
+    }
+
     function setLoading(loading) {
       searchButton.disabled = false;
       searchButton.style.opacity = loading ? ".7" : "1";
@@ -317,7 +384,16 @@
       if (name !== "VideoSeeD" && name !== "HDVB") {
         iframe.setAttribute("sandbox", "allow-scripts allow-same-origin allow-forms allow-presentation allow-popups");
       }
-      frameWrap.appendChild(iframe);
+      if (document.body.classList.contains("tv-mode")) {
+        iframe.tabIndex = -1;
+        const hint = document.createElement("div");
+        hint.className = "tv-wait";
+        hint.textContent = "Выберите источник стрелками и нажмите OK для просмотра.";
+        frameWrap.appendChild(hint);
+      } else {
+        frameWrap.appendChild(iframe);
+      }
+      frameWrap._playerFrame = iframe;
 
 
       const caption = document.createElement("div");
@@ -334,19 +410,25 @@
       return block;
     }
 
-    function activatePlayer(index) {
+    function activatePlayer(index, open = true) {
       const selectedPanel = playerContainer.children[index];
       if (!selectedPanel) return;
       [...playerContainer.children].forEach((panel, i) => panel.classList.toggle("active", i === index));
       if(document.body.classList.contains('tv-mode') || document.body.classList.contains('lite-mode')) {
-        Array.from(playerContainer.children).forEach((panel,i)=>{if(i!==index){const f=panel.querySelector('iframe[src]');if(f)f.removeAttribute('src');}});
+        Array.from(playerContainer.children).forEach((panel,i)=>{if(i!==index){const w=panel.querySelector('.player-frame-wrap');const f=w._playerFrame;if(f){f.removeAttribute('src');if(document.body.classList.contains('tv-mode')){f.remove();const hint=w.querySelector('.tv-wait');if(hint)hint.hidden=false;}}}});
       }
-      const selectedFrame = selectedPanel.querySelector("iframe[data-src]");
-      if (selectedFrame && !selectedFrame.getAttribute("src")) {
+      const wrap = selectedPanel.querySelector(".player-frame-wrap");
+      const selectedFrame = wrap._playerFrame;
+      if (open && selectedFrame && !selectedFrame.parentNode) {
+        const hint = wrap.querySelector('.tv-wait');
+        if(hint) hint.hidden = true;
+        wrap.appendChild(selectedFrame);
+      }
+      if (open && selectedFrame && !selectedFrame.getAttribute("src")) {
         selectedFrame.src = selectedFrame.dataset.src;
       }
       
-      [...playerSwitcher.querySelectorAll("button")].forEach((button, i) => {
+      [...playerSwitcher.querySelectorAll("[role=tab]")].forEach((button, i) => {
         const active = i === index;
         button.classList.toggle("active", active);
         button.setAttribute("aria-selected", String(active));
@@ -425,7 +507,8 @@
         tab.addEventListener("keydown", event => {
           if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
             event.preventDefault();
-            const next = (index + (event.key === "ArrowRight" ? 1 : available.length - 1)) % available.length;
+            const count = playerSwitcher.children.length;
+            const next = (index + (event.key === "ArrowRight" ? 1 : count - 1)) % count;
             const nextTab = playerSwitcher.querySelectorAll("button")[next];
             nextTab.focus();
           }
@@ -438,15 +521,38 @@
         return;
       }
 
+      const back = document.createElement("button");
+      back.type = "button";
+      back.className = "player-tab return-search";
+      back.textContent = "← К поиску";
+      back.addEventListener("click", returnToSearch);
+      back.addEventListener("keydown", event => {
+        if (event.key === "ArrowLeft" || event.key === "ArrowRight") {
+          event.preventDefault();
+          const tabs = playerSwitcher.querySelectorAll("[role=tab]");
+          const target = event.key === "ArrowLeft" ? tabs[tabs.length - 1] : tabs[0];
+          if (target) target.focus();
+        }
+      });
+      playerSwitcher.appendChild(back);
       playerSection.classList.add("visible");
-      activatePlayer(0);
+      activatePlayer(0, !document.body.classList.contains("tv-mode"));
       document.body.classList.add("has-results");
       $("#playerSubheading").textContent = `Получено ссылок на источники: ${playerContainer.children.length}. Работу видео проверьте в плеере.`;
       setStatus("success", "Поиск завершён", `Получено ссылок на плееры: ${playerContainer.children.length}. Если видео не запускается, выберите другой источник.`);
-      playerSwitcher.querySelector(".active")?.focus({preventScroll:true});
-      playerSection.scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+      if (document.body.classList.contains("tv-mode")) {
+        const firstTab = playerSwitcher.querySelector(".active");
+        if (firstTab) firstTab.focus({preventScroll:true});
+      }
+      window.scrollTo(0, 0);
     }
 
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && document.body.classList.contains("has-results") && !document.fullscreenElement && !document.webkitFullscreenElement) {
+        event.preventDefault();
+        returnToSearch();
+      }
+    });
     searchForm.addEventListener("submit", event => {
       event.preventDefault();
       searchPlayer();
@@ -454,9 +560,10 @@
     document.addEventListener("keydown", event => {
       if (event.defaultPrevented || !["ArrowUp","ArrowDown","ArrowLeft","ArrowRight"].includes(event.key)) return;
       const current = document.activeElement;
+      if (document.body.classList.contains("tv-mode") && current && current.classList.contains("player-tab") && event.key === "ArrowDown") return;
       if (current === queryInput && (!document.body.classList.contains("tv-mode") || ["ArrowLeft","ArrowRight"].includes(event.key))) return;
       if (window.matchMedia && window.matchMedia("(pointer: fine)").matches && !event.target.closest("button,a,summary,input,iframe")) return;
-      const candidates = [...document.querySelectorAll('a[href],button:not([disabled]),input,summary,iframe[src]')].filter(el=>el!==current && el.getClientRects().length);
+      const candidates = [...document.querySelectorAll('a[href],button:not([disabled]),input,summary')].filter(el=>el!==current && el.getClientRects().length);
       const r=current.getBoundingClientRect(); const x=r.left+r.width/2,y=r.top+r.height/2;
       const horizontal=event.key==='ArrowLeft'||event.key==='ArrowRight'; const sign=event.key==='ArrowLeft'||event.key==='ArrowUp'?-1:1;
       let best=null, score=Infinity;
@@ -467,6 +574,7 @@
     $("#year").textContent = new Date().getFullYear();
 
     // Автоматически открываем поиск, если в URL уже есть ?id=...
+    (function(){var q=new URLSearchParams(location.search), tv=q.get('tv'), ua=navigator.userAgent; if(tv==='1'||(tv!=='0'&&/SmartTV|Smart-TV|Tizen|Web0S|webOS|HbbTV|VIDAA|Android TV|GoogleTV|AFT[A-Z]|BRAVIA/i.test(ua)))document.body.classList.add('tv-mode'); if((navigator.connection&&navigator.connection.saveData)||(navigator.deviceMemory&&navigator.deviceMemory<=2))document.body.classList.add('lite-mode');})();
     const initialId = new URLSearchParams(window.location.search).get("id");
     if (initialId && /^\d+$/.test(initialId)) {
       queryInput.value = initialId;
@@ -474,6 +582,6 @@
     }
   </script>
 <script>
-(function(){var q=new URLSearchParams(location.search), tv=q.get('tv'), ua=navigator.userAgent; if(tv==='1'||(tv!=='0'&&/SmartTV|Smart-TV|Tizen|Web0S|webOS|HbbTV|VIDAA|Android TV|GoogleTV|AFT[A-Z]|BRAVIA/i.test(ua)))document.body.classList.add('tv-mode'); if((navigator.connection&&navigator.connection.saveData)||(navigator.deviceMemory&&navigator.deviceMemory<=2))document.body.classList.add('lite-mode');})();
+
 </script><script>if('serviceWorker' in navigator && window.top===window.self && location.protocol==='https:'){window.addEventListener('load',function(){navigator.serviceWorker.register('/kdb-sw.js').catch(function(e){console.warn('PWA',e);});});}</script></body>
 </html>
