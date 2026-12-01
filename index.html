@@ -131,7 +131,7 @@ body:not(.has-results) .hero-art{display:none} .hero-content{max-width:1180px;ma
     </section>
 
     <section class="shell ad-wrap" id="adWrap" aria-label="Подборки кино">
-<div class="discovery-head"><div><div class="eyebrow">Cinema Discovery</div><h2>Что посмотреть?</h2></div><button type="button" id="discoveryRefresh">Обновить</button></div>
+<div class="discovery-head"><div><div class="eyebrow">KinoDivBox 4.5 · MultiSource Intelligence</div><h2>Что посмотреть?</h2></div><button type="button" id="discoveryRefresh">Обновить</button></div>
 <div id="discoveryRows"></div></section>
 
     <section class="shell section player-shell" id="playerSection" aria-labelledby="playerHeading">
@@ -516,7 +516,7 @@ body:not(.has-results) .hero-art{display:none} .hero-content{max-width:1180px;ma
 
     // Direct browser API; token is public in this configuration.
     const SMART_TOKEN = "0c54da2301073eafd15dcefc417e20e3";
-    async function directMetadata(q,signal){
+    async function collapsMetadata(q,signal){
  async function get(path,params){const u=new URL(path,'https://api.bhcesh.me');u.searchParams.set('token',SMART_TOKEN);for(const [k,v] of Object.entries(params))u.searchParams.set(k,v);const r=await fetchWithTimeout(u.href,7000,signal);if(!r.ok)throw Error('Upstream');return r.json();}
  function rows(x){if(Array.isArray(x))return x;for(const k of ['data','results','items','list']){if(Array.isArray(x?.[k]))return x[k];if(Array.isArray(x?.data?.[k]))return x.data[k];}throw Error('Unknown response shape');}
  function clean(x){return {kinopoisk_id:String(x.kinopoisk_id||''),name:String(x.name||''),origin_name:String(x.origin_name||x.name_eng||''),year:String(x.year||''),poster:typeof x.poster==='string'&&x.poster.startsWith('https://')?x.poster:''};}
@@ -525,6 +525,23 @@ body:not(.has-results) .hero-art{display:none} .hero-content{max-width:1180px;ma
  if(raw[0]?.id){try{const d=await get('/franchise/details',{id:raw[0].id});const detail=d.data||d;const ids=Array.isArray(detail.parts)?detail.parts.slice(0,12):[];const related=await Promise.allSettled(ids.map(id=>get('/franchise/details',{id:typeof id==='object'?id.id:id})));for(const r of related)if(r.status==='fulfilled')all.push(r.value.data||r.value);}catch(_){}}
  const seen=new Set();const items=all.map(clean).filter(x=>/^\d{1,10}$/.test(x.kinopoisk_id)&&x.name&&!seen.has(x.kinopoisk_id)&&seen.add(x.kinopoisk_id));return {items};
     }
+
+
+    // 4.5: independent catalogue adapters. VeoVeo uses the supplied player token experimentally; catalogue scope is unverified.
+    const catalogueKeys = {hdvb: "8a22f8e7684404c3815e3ffa940f00a0", videoseed: "6091e1d0bf421f73804d2f0dcc2bf1cf", veoveo: 'eyJhbGciOiJIUzI1NiJ9.eyJ3ZWJTaXRlIjoiODE1IiwiaXNzIjoiYXBpLXdlYm1hc3RlciIsInN1YiI6IjgwMyIsImlhdCI6MTc3ODI2MTE1NywianRpIjoiM2Q5MDk5NjktOTNhOC00MDA0LWEzNDItMmE0NmMxMjUyMjc1Iiwic2NvcGUiOiJETEUifQ.w9ElOwW-i07LD5tX05TGYzgiViDqh8saEWmOwLAzyGU'};
+    async function catalogGet(base,params,signal){
+      const u=new URL(base); Object.entries(params).forEach(([k,v])=>u.searchParams.set(k,v));
+      const r=await fetchWithTimeout(u.href,8000,signal); if(!r.ok)throw Error('HTTP '+r.status); return r.json();
+    }
+    function normalizeCatalog(x,source){
+      const poster=x.posterUrl||x.poster||'';
+      return {kinopoisk_id:String(x.kinopoiskId||x.id_kp||x.kinopoisk_id||''),name:String(x.title_ru||x.name||x.title||x.title_en||''),origin_name:String(x.title_en||x.original_name||x.originalTitle||x.origin_name||''),year:String(x.year||''),poster:typeof poster==='string'&&poster.startsWith('https://')?poster:'',kinopoisk:Number(x.ratings?.kinopoisk?.rating||x.kinopoisk)||0,imdb:Number(x.ratings?.imdb?.rating||x.imdb)||0,activate_time:String(x.updatedAt||x.last_content_date||x.update_date||x.activate_time||x.added_date||''),source};
+    }
+    function mergeCatalog(items){const map=new Map();for(const x of items){if(!x.name||!/^\d{1,10}$/.test(x.kinopoisk_id))continue;const old=map.get(x.kinopoisk_id);if(!old){map.set(x.kinopoisk_id,{...x});continue;}for(const k of ['poster','year','origin_name','kinopoisk','imdb'])if(!old[k]&&x[k])old[k]=x[k];if(x.activate_time>old.activate_time)old.activate_time=x.activate_time;}return [...map.values()];}
+    async function hdCatalog(params,signal){return discoveryRows(await catalogGet('https://apivb.com/api/videos.json',{token:catalogueKeys.hdvb,...params},signal)).map(x=>normalizeCatalog(x,'HDVB'));}
+    async function vsCatalog(params,signal){const d=await catalogGet('https://api.videoseed.tv/apiv2.php',{token:catalogueKeys.videoseed,items:40,from:1,...params},signal);if(d.status!=='success')throw Error('VideoSeeD API');return discoveryRows(d).map(x=>normalizeCatalog(x,'VideoSeeD'));}
+    async function vvCatalog(filter,signal){if(!catalogueKeys.veoveo)return [];const c=new AbortController();const abort=()=>c.abort();if(signal?.aborted)abort();else signal?.addEventListener('abort',abort,{once:true});const timer=setTimeout(abort,8000);try{const r=await fetch('https://catalog-sync-api.rstprgapipt.com/v1/contents/details',{method:'POST',headers:{Authorization:'Bearer '+catalogueKeys.veoveo,'Content-Type':'application/json'},body:JSON.stringify({pagination:{page:1,pageSize:40,type:'page'},...filter}),signal:c.signal});if(!r.ok)throw Error('HTTP '+r.status);return discoveryRows(await r.json()).map(x=>normalizeCatalog(x,'VeoVeo'));}finally{clearTimeout(timer);signal?.removeEventListener('abort',abort);}}
+    async function directMetadata(q,signal){const imdb=/^tt\d+$/i.test(q);const jobs=[collapsMetadata(q,signal).then(d=>d.items.map(x=>normalizeCatalog(x,'Collaps'))),...(!imdb?[hdCatalog({title:q},signal)]:[]),...['movie','serial'].map(item=>vsCatalog({item,...(imdb?{imdb:q}:{q})},signal))];if(catalogueKeys.veoveo&&!imdb)jobs.push(vvCatalog({textFilter:q},signal));const results=await Promise.allSettled(jobs);if(results.every(r=>r.status==='rejected'))throw Error('Unavailable');const items=mergeCatalog(results.flatMap(r=>r.status==='fulfilled'?r.value:[]));const norm=t=>String(t||'').toLowerCase().replace(/ё/g,'е').trim();const score=x=>Math.max(...[x.name,x.origin_name].map(t=>norm(t)===norm(q)?3:norm(t).startsWith(norm(q))?2:norm(t).includes(norm(q))?1:0));items.sort((a,b)=>score(b)-score(a));return {items:items.slice(0,100)};}
 
     const smartBox = $("#smartResults");
     let smartTimer, smartController, smartVersion = 0;
@@ -580,21 +597,22 @@ body:not(.has-results) .hero-art{display:none} .hero-content{max-width:1180px;ma
       searchPlayer();
     }
 
-    // Cinema Discovery: documented catalogue filters, independent of player search.
+    // MultiSource Intelligence: documented catalogue filters, independent of player search.
     const discoveryGroups = [
       {title:'Популярные фильмы',note:'По рейтингу среди недавних поступлений',types:['films'],rank:true},
       {title:'Новинки кино',note:'Недавно добавленные фильмы',types:['films']},
       {title:'Новинки сериалов',note:'Недавние поступления',types:['serials']},
-      {title:'Новинки мультфильмов',note:'Мультфильмы и мультсериалы',types:['cartoon','cartoon-serials']}
+      {title:'Новинки мультфильмов',note:'Мультфильмы и мультсериалы',types:['cartoon','cartoon-serials']},
+      {title:'Аниме',note:'Недавние поступления',types:['anime','anime-serials']}
     ];
     const discoveryRoot = $('#discoveryRows');
     const discoveryRefresh = $('#discoveryRefresh');
     let discoveryBusy=false, discoveryTime=0;
     function discoveryRows(x){if(Array.isArray(x))return x;for(const k of ['data','results','items','list']){if(Array.isArray(x?.[k]))return x[k];if(Array.isArray(x?.data?.[k]))return x.data[k];}throw Error('Unknown response');}
-    async function discoveryFetch(type){const u=new URL('/list','https://api.bhcesh.me');u.searchParams.set('token',SMART_TOKEN);u.searchParams.set('type',type);u.searchParams.set('limit','100');u.searchParams.set('join_seasons','0');const date=new Date(Date.now()-30*86400000).toISOString().slice(0,10);u.searchParams.set('activate_time',date);const r=await fetchWithTimeout(u.href,12000);if(!r.ok)throw Error('HTTP '+r.status);return discoveryRows(await r.json());}
+    async function discoveryFetch(type){const u=new URL('/list','https://api.bhcesh.me');u.searchParams.set('token',SMART_TOKEN);u.searchParams.set('type',type);u.searchParams.set('limit','100');u.searchParams.set('join_seasons','0');const date=new Date(Date.now()-90*86400000).toISOString().slice(0,10);u.searchParams.set('activate_time',date);const r=await fetchWithTimeout(u.href,12000);if(!r.ok)throw Error('HTTP '+r.status);return discoveryRows(await r.json());}
     function discoveryRating(x){return Number(x.kinopoisk)||Number(x.imdb)||0;}
     function discoveryRender(group,items){const section=document.createElement('section');section.className='discovery-group';const h=document.createElement('h3');h.textContent=group.title;const note=document.createElement('p');note.className='discovery-note';note.textContent=group.note;section.append(h,note);const grid=document.createElement('div');grid.className='discovery-grid';section.appendChild(grid);if(!items.length){note.textContent+=' · Нет данных';return section;}for(const x of items){const b=document.createElement('button');b.type='button';b.className='discovery-card';const poster=document.createElement('span');poster.className='discovery-poster';poster.textContent='Нет постера';if(typeof x.poster==='string'&&x.poster.startsWith('https://')){const img=document.createElement('img');img.alt='';img.loading='lazy';img.referrerPolicy='no-referrer';img.onerror=()=>{poster.replaceChildren();poster.textContent='Нет постера';};poster.replaceChildren(img);img.src=x.poster;}const copy=document.createElement('span');copy.className='discovery-copy';const title=document.createElement('strong');title.textContent=x.name;const meta=document.createElement('small');meta.textContent=[x.year,discoveryRating(x)?'★ '+discoveryRating(x).toFixed(1):''].filter(Boolean).join(' · ');copy.append(title,meta);b.append(poster,copy);b.addEventListener('click',()=>{stopSmart();queryInput.value=String(x.kinopoisk_id);searchPlayer();});grid.appendChild(b);}return section;}
-    async function refreshDiscovery(){if(discoveryBusy||document.body.classList.contains('has-results'))return;discoveryBusy=true;discoveryRefresh.disabled=true;discoveryRefresh.textContent='Обновляем…';try{const types=['films','serials','cartoon','cartoon-serials'];const results=await Promise.allSettled(types.map(discoveryFetch));const data=new Map(types.map((t,i)=>[t,results[i].status==='fulfilled'?results[i].value:[]]));if(results.every(r=>r.status==='rejected'))throw Error('Unavailable');const sections=discoveryGroups.map(g=>{const seen=new Set();let items=g.types.flatMap(t=>data.get(t)||[]).filter(x=>x&&x.name&&/^\d{1,10}$/.test(String(x.kinopoisk_id))&&!seen.has(String(x.kinopoisk_id))&&seen.add(String(x.kinopoisk_id)));items.sort((a,b)=>g.rank?discoveryRating(b)-discoveryRating(a):String(b.activate_time||'').localeCompare(String(a.activate_time||'')));if(g.rank)items=items.filter(x=>discoveryRating(x)>0);return discoveryRender(g,items.slice(0,12));});discoveryRoot.replaceChildren(...sections);discoveryTime=Date.now();}catch(e){if(!discoveryRoot.children.length)discoveryRoot.textContent='Подборки временно недоступны. Поиск работает независимо.';discoveryRefresh.title='Не удалось обновить подборки';}finally{discoveryBusy=false;discoveryRefresh.disabled=false;discoveryRefresh.textContent='Обновить';}}
+    async function refreshDiscovery(){if(discoveryBusy||document.body.classList.contains('has-results'))return;discoveryBusy=true;discoveryRefresh.disabled=true;discoveryRefresh.textContent='Обновляем…';try{const types=['films','serials','cartoon','cartoon-serials','anime','anime-serials'];const results=await Promise.allSettled(types.map(discoveryFetch));const data=new Map(types.map((t,i)=>[t,results[i].status==='fulfilled'?results[i].value:[]]));if(results.every(r=>r.status==='rejected'))throw Error('Unavailable');const sections=discoveryGroups.map(g=>{const seen=new Set();let items=g.types.flatMap(t=>data.get(t)||[]).filter(x=>x&&x.name&&/^\d{1,10}$/.test(String(x.kinopoisk_id))&&!seen.has(String(x.kinopoisk_id))&&seen.add(String(x.kinopoisk_id)));items.sort((a,b)=>g.rank?discoveryRating(b)-discoveryRating(a):String(b.activate_time||'').localeCompare(String(a.activate_time||'')));if(g.rank)items=items.filter(x=>discoveryRating(x)>0);return discoveryRender(g,items.slice(0,24));});discoveryRoot.replaceChildren(...sections);discoveryTime=Date.now();}catch(e){if(!discoveryRoot.children.length)discoveryRoot.textContent='Подборки временно недоступны. Поиск работает независимо.';discoveryRefresh.title='Не удалось обновить подборки';}finally{discoveryBusy=false;discoveryRefresh.disabled=false;discoveryRefresh.textContent='Обновить';}}
     discoveryRefresh.addEventListener('click',refreshDiscovery);
     if(!initialId)refreshDiscovery();
     setInterval(()=>{if(!document.hidden&&Date.now()-discoveryTime>=3600000)refreshDiscovery();},60000);
