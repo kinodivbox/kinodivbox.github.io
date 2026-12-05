@@ -110,7 +110,7 @@ body:not(.has-results) #catalogWrap{margin-top:14px}
 .discovery-grid{gap:12px}.discovery-copy{padding:8px}.discovery-copy strong{font-size:14px}
 .seo-panel{max-width:980px;margin-top:24px;padding:18px 22px}.seo-panel p{max-width:760px;margin:8px auto;line-height:1.65}.seo-panel h2{margin:0 0 8px}
 @media(max-width:700px){body:not(.has-results) .hero{width:94%;padding:14px 10px}body:not(.has-results) .topbar{padding:8px 0}.discovery-grid{gap:8px}.discovery-group{margin-top:10px}}
-</style><meta name="application-version" content="4.6"><style>.tv-mode .player-tab:focus{outline:3px solid white;outline-offset:3px}.tv-controls{display:none}.tv-mode .tv-controls{display:flex;justify-content:center;gap:8px;margin:6px 0}.tv-controls button{background:#17181d;color:var(--accent);border:1px solid var(--line);border-radius:5px;padding:8px 16px}.access-notice{padding:12px;border:1px solid var(--line);border-radius:6px;color:var(--muted);font-size:13px;margin:12px auto}.access-notice button{margin-left:8px}.access-notice[hidden]{display:none!important}.has-results .access-notice{position:fixed;top:8px;left:5%;width:90%;z-index:20;background:#17181d}.discovery-poster img{display:block}</style></head>
+</style><meta name="application-version" content="4.6.1"><style>.tv-mode .player-tab:focus{outline:3px solid white;outline-offset:3px}.tv-controls{display:none}.tv-mode .tv-controls{display:flex;justify-content:center;gap:8px;margin:6px 0}.tv-controls button{background:#17181d;color:var(--accent);border:1px solid var(--line);border-radius:5px;padding:8px 16px}.access-notice{padding:12px;border:1px solid var(--line);border-radius:6px;color:var(--muted);font-size:13px;margin:12px auto}.access-notice button{margin-left:8px}.access-notice[hidden]{display:none!important}.has-results .access-notice{position:fixed;top:8px;left:5%;width:90%;z-index:20;background:#17181d}.discovery-poster img{display:block}</style><style>.category-refresh{background:#17181d;color:var(--accent);border:1px solid var(--line);border-radius:6px;padding:7px 12px}.category-refresh:disabled{opacity:.55}.category-refresh:focus-visible{outline:2px solid var(--accent)}</style></head>
 <body>
   <header class="shell topbar">
     <a class="brand" href="/" aria-label="KinoDivBox — главная">
@@ -151,7 +151,7 @@ body:not(.has-results) #catalogWrap{margin-top:14px}
     </section>
 
     <section class="shell catalog-wrap" id="catalogWrap" aria-label="Подборки кино">
-<div class="discovery-head"><h2>Что посмотреть?</h2><button type="button" id="discoveryRefresh">Обновить</button></div>
+<div class="discovery-head"><h2>Что посмотреть?</h2></div>
 <div id="discoveryRows"></div></section>
 
     <section class="shell section player-shell" id="playerSection" aria-labelledby="playerHeading">
@@ -167,7 +167,7 @@ body:not(.has-results) #catalogWrap{margin-top:14px}
 
     
 
-    <section class="shell section seo-panel" id="how-to"><div><h2>О KinoDivBox</h2></div><div><p>KinoDivBox — удобный поиск фильмов и сериалов в одном месте. Открывайте для себя новое кино, возвращайтесь к любимой классике и находите интересные истории по названию или ссылке КиноПоиска. Подборки меняются при каждом посещении.</p><p>Сервис объединяет сторонние источники и не хранит видеофайлы. Используйте источники, доступные вам на законных основаниях.</p></div></section>
+    <section class="shell section seo-panel" id="how-to"><div><h2>О KinoDivBox</h2></div><div><p>KinoDivBox — удобный поиск фильмов и сериалов в одном месте. Открывайте для себя новое кино, возвращайтесь к любимой классике и находите интересные истории по названию или ссылке КиноПоиска. Подборки обновляются каждые пять минут или вручную.</p><p>Сервис объединяет сторонние источники и не хранит видеофайлы. Используйте источники, доступные вам на законных основаниях.</p></div></section>
 
     
   </main>
@@ -251,15 +251,17 @@ body:not(.has-results) #catalogWrap{margin-top:14px}
     const playerContainer = $("#playerContainer");
     const playerSwitcher = $("#playerSwitcher");
     let activeSearchToken = 0;
-    let accessBlocked=false;
+    let accessBlocked=false, networkBlocked=false, probeBusy=false;
+    async function probeAccess(){if(probeBusy||document.hidden)return;probeBusy=true;try{const base=new URL(location.pathname,location.origin);const control=new URL(base), test=new URL(base);control.searchParams.set('kdb_probe','1');test.searchParams.set('adblock_probe','1');test.searchParams.set('advertisement','banner');const probe=u=>fetch(u.href,{cache:'no-store',credentials:'same-origin'}).then(r=>r.ok).catch(()=>false);const [ok,ad]=await Promise.all([probe(control),probe(test)]);if(ok)networkBlocked=!ad;checkAccess();}finally{probeBusy=false;}}
+
     function checkAccess(){
       const bait=document.createElement('div');bait.className='adsbox ad-banner advertisement';bait.setAttribute('aria-hidden','true');bait.style.cssText='position:absolute;left:-9999px;top:0;width:10px;height:10px;pointer-events:none';document.body.appendChild(bait);
       const style=getComputedStyle(bait);const first=style.display==='none'||style.visibility==='hidden'||bait.offsetHeight===0;bait.remove();
-      const second=document.createElement('div');second.className='ad-placement pub_300x250 text-ad';second.style.cssText='position:absolute;left:-9999px;width:20px;height:20px';document.body.appendChild(second);const blocked=first||(getComputedStyle(second).display==='none'||second.offsetHeight===0);second.remove();
+      const second=document.createElement('div');second.className='ad-placement pub_300x250 text-ad';second.style.cssText='position:absolute;left:-9999px;width:20px;height:20px';document.body.appendChild(second);const blocked=networkBlocked||first||(getComputedStyle(second).display==='none'||second.offsetHeight===0);second.remove();
       accessBlocked=blocked;$('#accessNotice').hidden=!blocked;if(blocked&&document.body.classList.contains('has-results')){returnToSearch();setStatus('error','Просмотр ограничен','Отключите блокировщик и повторите проверку.');$('#accessRetry').focus();}return !blocked;
     }
-    $('#accessRetry').addEventListener('click',()=>{if(checkAccess()){setStatus('', 'Готово к поиску','Повторите поиск для просмотра.');}});
-    window.addEventListener('load',checkAccess);setInterval(()=>{if(!document.hidden)checkAccess();},5000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkAccess();});
+    $('#accessRetry').addEventListener('click',async()=>{await probeAccess();if(checkAccess()){setStatus('', 'Готово к поиску','Повторите поиск для просмотра.');}});
+    window.addEventListener('load',()=>{checkAccess();probeAccess();});setInterval(probeAccess,30000);setInterval(()=>{if(!document.hidden)checkAccess();},5000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkAccess();});
     $('#tvEnter').addEventListener('click',()=>{const tab=playerSwitcher.querySelector('.active');if(!tab)return;const index=Array.from(playerSwitcher.querySelectorAll('[role=tab]')).indexOf(tab);activatePlayer(index);const frame=playerContainer.children[index]?.querySelector('iframe');if(frame){frame.style.pointerEvents='auto';frame.tabIndex=0;frame.focus();}});
     $('#tvSwitch').addEventListener('click',()=>{const tab=playerSwitcher.querySelector('.active');if(tab){const f=playerContainer.querySelector('.active iframe');if(f){f.tabIndex=-1;f.style.pointerEvents='none';}tab.focus();}});
 
@@ -323,6 +325,7 @@ body:not(.has-results) #catalogWrap{margin-top:14px}
       if (pendingController) pendingController.abort();
       pendingController = null;
       lastFailedId = null;
+      try{sessionStorage.removeItem("kdb.current");}catch(_){}
       clearResults();
       setLoading(false);
       const url = new URL(location.href);
@@ -332,7 +335,7 @@ body:not(.has-results) #catalogWrap{margin-top:14px}
       window.scrollTo(0, 0);
       queryInput.focus();
       queryInput.select();
-      if(Date.now()-discoveryTime>=3600000)refreshDiscovery();
+      refreshDiscovery();
     }
 
     function setLoading(loading) {
@@ -431,6 +434,7 @@ body:not(.has-results) #catalogWrap{margin-top:14px}
     }
 
     async function searchPlayer() {
+      await probeAccess();
       if(!checkAccess()){setStatus("error","Просмотр ограничен","Отключите блокировщик рекламы и повторите проверку.");return;}
       const id = extractID(queryInput.value);
       if (!id) {
@@ -450,7 +454,8 @@ body:not(.has-results) #catalogWrap{margin-top:14px}
       $("#catalogWrap").classList.add("hidden");
 
       const url = new URL(window.location.href);
-      url.searchParams.set("id", id);
+      url.searchParams.delete("id");
+      try{sessionStorage.setItem("kdb.current",id);}catch(_){}
       history.replaceState(null, "", url.pathname + url.search + url.hash);
 
       const entries = Object.entries(players);
@@ -628,7 +633,7 @@ body:not(.has-results) #catalogWrap{margin-top:14px}
 
     // Автоматически открываем поиск, если в URL уже есть ?id=...
     (function(){var q=new URLSearchParams(location.search), tv=q.get('tv'), ua=navigator.userAgent; if(tv==='1'||(tv!=='0'&&/SmartTV|Smart-TV|Tizen|Web0S|webOS|HbbTV|VIDAA|Android TV|GoogleTV|AFT[A-Z]|BRAVIA/i.test(ua)))document.body.classList.add('tv-mode'); if((navigator.connection&&navigator.connection.saveData)||(navigator.deviceMemory&&navigator.deviceMemory<=2))document.body.classList.add('lite-mode');})();
-    const initialId = new URLSearchParams(window.location.search).get("id");
+    const initialId = (()=>{const u=new URL(location.href);u.searchParams.delete("id");history.replaceState(null,"",u.pathname+u.search+u.hash);try{return sessionStorage.getItem("kdb.current");}catch(_){return null;}})();
     if (initialId && /^\d+$/.test(initialId)) {
       queryInput.value = initialId;
       setTimeout(searchPlayer,0);
@@ -641,25 +646,28 @@ body:not(.has-results) #catalogWrap{margin-top:14px}
       {title:'Мультфильмы',note:'',type:'animation',vs:null}
     ];
     const discoveryRoot = $('#discoveryRows');
-    const discoveryRefresh = $('#discoveryRefresh');
-    let discoveryBusy=false, discoveryTime=0;
+    const discoveryBusy=new Set(), discoveryTimes={};
+    const discoveryTTL=300000;
     function discoveryRows(x){if(Array.isArray(x))return x;for(const k of ['data','results','items','list']){if(Array.isArray(x?.[k]))return x[k];if(Array.isArray(x?.data?.[k]))return x.data[k];}throw Error('Unknown response');}
     async function discoveryFetch(type,year,page=1){const u=new URL('/list','https://api.bhcesh.me');for(const [k,v] of Object.entries({token:SMART_TOKEN,type,limit:100,join_seasons:0,...(year?{year}:{}),page}))u.searchParams.set(k,v);const r=await fetchWithTimeout(u.href,12000);if(!r.ok)throw Error('HTTP '+r.status);return discoveryRows(await r.json()).map(x=>normalizeCatalog(x,'Collaps'));}
     function discoveryRating(x){return Number(x.kinopoisk)||Number(x.imdb)||0;}
-    function discoveryRender(group,items){const section=document.createElement('section');section.className='discovery-group';const h=document.createElement('h3');h.textContent=group.title;const note=document.createElement('p');note.className='discovery-note';note.textContent=group.note;section.append(h,note);const grid=document.createElement('div');grid.className='discovery-grid';section.appendChild(grid);if(!items.length){note.textContent='Подборка пока недоступна';return section;}for(const x of items){const b=document.createElement('button');b.type='button';b.className='discovery-card';const poster=document.createElement('span');poster.className='discovery-poster';poster.textContent='Нет постера';if(typeof x.poster==='string'&&x.poster.startsWith('https://')){const img=document.createElement('img');img.alt='';img.loading='lazy';img.decoding='async';img.referrerPolicy='no-referrer';img.onerror=()=>{poster.replaceChildren();poster.textContent='Нет постера';};poster.replaceChildren(img);img.src=x.poster;}const copy=document.createElement('span');copy.className='discovery-copy';const title=document.createElement('strong');title.textContent=x.name;const meta=document.createElement('small');meta.textContent=[x.year,discoveryRating(x)?'★ '+discoveryRating(x).toFixed(1):''].filter(Boolean).join(' · ');copy.append(title,meta);b.append(poster,copy);b.addEventListener('click',()=>{stopSmart();queryInput.value=String(x.kinopoisk_id);searchPlayer();});grid.appendChild(b);}return section;}
-    const discoveryCacheKey='kdb.discovery.dynamic.v1';
-    const cartoonFallback=[['447301','ВАЛЛ·И',2008],['77548','Рататуй',2007],['89514','Вверх',2009],['3498','Шрэк',2001],['328','Король Лев',1994],['2122','Ледниковый период',2002],['462682','Холодное сердце',2013],['775273','Зверополис',2016],['679486','Головоломка',2015],['280172','Кунг-фу Панда',2008],['468904','Как приручить дракона',2010],['706655','Город героев',2014],['258687','Мадагаскар',2005],['2081','В поисках Немо',2003]].filter(x=>/^\d+$/.test(x[0])).map(x=>({kinopoisk_id:x[0],name:x[1],year:String(x[2]),poster:''}));
+    function discoveryRender(group,items){const section=document.createElement('section');section.className='discovery-group';const h=document.createElement('h3');h.textContent=group.title;const note=document.createElement('p');note.className='discovery-note';note.textContent=group.note;const head=document.createElement("div");head.className="discovery-head";const refresh=document.createElement("button");refresh.type="button";refresh.className="category-refresh";refresh.textContent="↻ Обновить";refresh.disabled=discoveryBusy.has(group.type);refresh.onclick=()=>refreshGroup(group,true);head.append(h,refresh);section.dataset.category=group.type;section.append(head,note);const grid=document.createElement('div');grid.className='discovery-grid';section.appendChild(grid);if(!items.length){note.textContent='Подборка пока недоступна';return section;}for(const x of items){const b=document.createElement('button');b.type='button';b.className='discovery-card';const poster=document.createElement('span');poster.className='discovery-poster';poster.textContent='Нет постера';if(typeof x.poster==='string'&&x.poster.startsWith('https://')){const img=document.createElement('img');img.alt='';img.loading='lazy';img.decoding='async';img.referrerPolicy='no-referrer';img.onerror=()=>{if(!img.dataset.fallback){img.dataset.fallback='1';img.src='https://st.kp.yandex.net/images/film_iphone/iphone360_'+x.kinopoisk_id+'.jpg';}else{poster.replaceChildren();poster.textContent='Нет постера';}};poster.replaceChildren(img);img.src=x.poster;}const copy=document.createElement('span');copy.className='discovery-copy';const title=document.createElement('strong');title.textContent=x.name;const meta=document.createElement('small');meta.textContent=[x.year,discoveryRating(x)?'★ '+discoveryRating(x).toFixed(1):''].filter(Boolean).join(' · ');copy.append(title,meta);b.append(poster,copy);b.addEventListener('click',()=>{stopSmart();queryInput.value=String(x.kinopoisk_id);searchPlayer();});grid.appendChild(b);}return section;}
+    const discoveryCacheKey='kdb.discovery.dynamic.v461';
+    const cartoonFallback=[['447301','ВАЛЛ·И',2008],['77548','Рататуй',2007],['89514','Вверх',2009],['3498','Шрэк',2001],['328','Король Лев',1994],['2122','Ледниковый период',2002],['462682','Холодное сердце',2013],['775273','Зверополис',2016],['679486','Головоломка',2015],['280172','Кунг-фу Панда',2008],['468904','Как приручить дракона',2010],['706655','Город героев',2014],['258687','Мадагаскар',2005],['2081','В поисках Немо',2003]].filter(x=>/^\d+$/.test(x[0])).map(x=>({kinopoisk_id:x[0],name:x[1],year:String(x[2]),poster:'https://st.kp.yandex.net/images/film_iphone/iphone360_'+x[0]+'.jpg'}));
     let lastDiscovery={}, discoveryPool={};
     function shuffleDiscovery(items){const a=items.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
     function chooseDiscovery(g){const pool=mergeCatalog(discoveryPool[g.type]||[]);const previous=new Set((lastDiscovery[g.type]||[]).map(x=>x.kinopoisk_id));const rank=x=> (x.poster?0:2)+(previous.has(x.kinopoisk_id)?1:0);lastDiscovery[g.type]=shuffleDiscovery(pool).sort((a,b)=>rank(a)-rank(b)).slice(0,10);}
     function drawDiscovery(){discoveryRoot.replaceChildren(...discoveryGroups.map(g=>discoveryRender(g,lastDiscovery[g.type]||[])));}
-    try{const c=JSON.parse(localStorage.getItem(discoveryCacheKey)||'null');if(c?.rows){for(const g of discoveryGroups){if(Array.isArray(c.rows[g.type]))discoveryPool[g.type]=mergeCatalog(c.rows[g.type]);lastDiscovery[g.type]=(c.previous?.[g.type]||[]).map(id=>({kinopoisk_id:id}));chooseDiscovery(g);}drawDiscovery();discoveryTime=Number(c.time)||0;}}catch(e){}
+    function drawGroup(g){const next=discoveryRender(g,lastDiscovery[g.type]||[]);const old=discoveryRoot.querySelector('[data-category="'+g.type+'"]');if(old)old.replaceWith(next);else discoveryRoot.append(next);}
+    try{const c=JSON.parse(localStorage.getItem(discoveryCacheKey)||'null');if(c){for(const g of discoveryGroups){discoveryPool[g.type]=mergeCatalog(c.rows?.[g.type]||[]);lastDiscovery[g.type]=c.selected?.[g.type]||[];discoveryTimes[g.type]=Number(c.times?.[g.type])||0;}}}catch(_){}
+    drawDiscovery();
     async function loadDiscoveryGroup(g){
       const collect=async jobs=>(await Promise.allSettled(jobs)).flatMap(r=>r.status==='fulfilled'?r.value:[]);
       if(g.type==='animation'){
-        const seeds=shuffleDiscovery(cartoonFallback).slice(0,5);
-        const live=await collect(seeds.map(async seed=>{const d=await directMetadata(seed.name);return d.items.filter(x=>x.kinopoisk_id===seed.kinopoisk_id);}));
-        discoveryPool[g.type]=mergeCatalog([...live,...(discoveryPool[g.type]||[]),...cartoonFallback]);chooseDiscovery(g);return;}
+        const seeds=shuffleDiscovery(cartoonFallback), live=[];
+        for(let i=0;i<seeds.length;i+=3){live.push(...await collect(seeds.slice(i,i+3).map(async seed=>{const d=await directMetadata(seed.name);const norm=t=>String(t||'').toLowerCase().replace(/ё/g,'е').replace(/[^а-яa-z0-9]/g,'');return d.items.filter(x=>norm(x.name)===norm(seed.name)&&(!x.year||x.year===seed.year)).slice(0,1);})));}
+        const matched=new Set(live.map(x=>x.name.toLowerCase()));
+        discoveryPool[g.type]=mergeCatalog([...live,...(discoveryPool[g.type]||[]),...seeds.filter(x=>!matched.has(x.name.toLowerCase()))]).map(x=>({...x,poster:x.poster||'https://st.kp.yandex.net/images/film_iphone/iphone360_'+x.kinopoisk_id+'.jpg'}));chooseDiscovery(g);return;}
 
       const page=2+Math.floor(Math.random()*20);
       let items=await collect([discoveryFetch(g.type,null,1),discoveryFetch(g.type,null,page),vsCatalog({item:g.vs,from:page,sort_by:'kp asc'})]);
@@ -668,11 +676,11 @@ body:not(.has-results) #catalogWrap{margin-top:14px}
       discoveryPool[g.type]=shuffleDiscovery(items).sort((a,b)=>Number(Boolean(b.poster))-Number(Boolean(a.poster))).slice(0,600);
       chooseDiscovery(g);
     }
-    async function refreshDiscovery(){if(discoveryBusy||document.body.classList.contains('has-results'))return;discoveryBusy=true;discoveryRefresh.disabled=true;discoveryRefresh.textContent='Обновляем…';try{await Promise.all(discoveryGroups.map(loadDiscoveryGroup));drawDiscovery();discoveryTime=Date.now();try{localStorage.setItem(discoveryCacheKey,JSON.stringify({time:discoveryTime,rows:discoveryPool,previous:Object.fromEntries(discoveryGroups.map(g=>[g.type,(lastDiscovery[g.type]||[]).map(x=>x.kinopoisk_id)]))}));}catch(e){} }finally{discoveryBusy=false;discoveryRefresh.disabled=false;discoveryRefresh.textContent='Обновить';}}
-    discoveryRefresh.addEventListener('click',refreshDiscovery);
-    if(!initialId){if(!lastDiscovery.animation){discoveryPool.animation=cartoonFallback;chooseDiscovery(discoveryGroups[2]);drawDiscovery();}if(Date.now()-discoveryTime>=3600000||discoveryGroups.some(g=>(discoveryPool[g.type]||[]).length<10))setTimeout(refreshDiscovery,100);}
-    setInterval(()=>{if(!document.hidden&&Date.now()-discoveryTime>=3600000)refreshDiscovery();},60000);
-    document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-discoveryTime>=3600000)refreshDiscovery();});
+    async function refreshGroup(g,manual=false){if(discoveryBusy.has(g.type)||document.body.classList.contains('has-results')||(!manual&&Date.now()-(discoveryTimes[g.type]||0)<discoveryTTL))return;discoveryBusy.add(g.type);const btn=discoveryRoot.querySelector('[data-category="'+g.type+'"] button.category-refresh');if(btn){btn.disabled=true;btn.textContent='Обновляем…';}try{await loadDiscoveryGroup(g);discoveryTimes[g.type]=Date.now();try{localStorage.setItem(discoveryCacheKey,JSON.stringify({times:discoveryTimes,rows:discoveryPool,selected:lastDiscovery}));}catch(_){} }catch(_){}finally{discoveryBusy.delete(g.type);drawGroup(g);}}
+    function refreshDiscovery(){if(!document.hidden)discoveryGroups.forEach(g=>refreshGroup(g));}
+    if(!initialId)setTimeout(refreshDiscovery,100);
+    setInterval(refreshDiscovery,15000);
+    document.addEventListener('visibilitychange',refreshDiscovery);
   </script>
 <script>
 
