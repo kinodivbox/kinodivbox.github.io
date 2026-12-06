@@ -164,12 +164,18 @@ body:not(.has-results) #catalogWrap{margin-top:30px;padding-top:26px;border-top:
 </style><style>
 body:not(.has-results) .topbar{justify-content:center;height:auto;min-height:0;padding:12px 0;margin-bottom:12px}.top-links{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:8px 18px}.top-links #tvModeToggle{border:1px solid #d4ae6566;border-radius:10px;background:#19191d;color:#efd39a;padding:8px 14px;font-weight:650}.center-brand{display:flex;align-items:center;justify-content:center;gap:14px;font-size:clamp(34px,6vw,72px);letter-spacing:-.045em;color:#f7f5ef}.center-brand .brand-mark{display:grid;place-items:center;width:1.15em;height:1.15em;font-size:.8em;color:#17120b;background:linear-gradient(135deg,#efd39a,#c39a50);border-radius:.23em;flex:none}.has-results .center-brand{display:none!important}.cinema-tools{justify-content:center;margin:10px auto}.tv-mode #query:focus{outline:3px solid #d4ae65;outline-offset:3px}.tv-mode .top-links{font-size:16px}@media(max-width:600px){.top-links{gap:6px 12px}.center-brand{gap:9px}}
 </style><style id="nav542">
-.topbar .top-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) auto repeat(2,minmax(0,1fr));align-items:center;justify-items:center;gap:8px 18px;width:max-content;max-width:100%;margin-inline:auto}
-.topbar .top-links a{white-space:nowrap;text-align:center}
-.topbar .top-links #tvModeToggle{background:linear-gradient(135deg,#efd39a,#d4ae65);color:#17120b;border:1px solid #efd39a;border-radius:12px;padding:10px 18px;font-weight:750;white-space:nowrap;box-shadow:0 3px 14px #d4ae6525}
-.topbar .top-links #tvModeToggle:hover{background:#f4d99e;color:#17120b}
-.topbar .top-links #tvModeToggle:focus-visible{outline:3px solid #fff;outline-offset:3px}
-@media(max-width:600px){.topbar .top-links{grid-template-columns:repeat(2,minmax(0,1fr));width:100%;gap:6px 12px}.topbar .top-links #tvModeToggle{grid-column:1/-1;grid-row:1;justify-self:center}.topbar .top-links a{font-size:13px}}
+/* Shared visual language — Installation Center / Contact Center. */
+.topbar .top-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) auto repeat(2,minmax(0,1fr));align-items:stretch;justify-items:stretch;gap:10px;width:100%;max-width:890px;margin-inline:auto}
+.topbar .top-links a,.topbar .top-links #tvModeToggle{display:flex;align-items:center;justify-content:center;min-height:44px;min-width:0;padding:10px 17px;border:1px solid #ffffff25;border-radius:10px;background:#17171c;color:#f4f4f5;font-size:14px;font-weight:650;line-height:1.35;text-align:center;white-space:nowrap;transition:border-color .18s,color .18s,background .18s}
+.topbar .top-links a:hover{border-color:#d4ae65;color:#efd39a}
+.topbar .top-links #tvModeToggle{background:linear-gradient(135deg,#efd39a,#c39a50);color:#17120b;border-color:#e4c480;font-weight:800;box-shadow:0 3px 14px #d4ae6525}
+.topbar .top-links #tvModeToggle:hover{background:#efd39a;color:#17120b}
+.topbar .top-links a:focus-visible,.topbar .top-links #tvModeToggle:focus-visible,.tv-mode .topbar .top-links a:focus,.tv-mode .topbar .top-links #tvModeToggle:focus{outline:3px solid #efd39a;outline-offset:3px}
+.tv-mode .topbar .top-links{max-width:1080px;gap:12px}
+.tv-mode .topbar .top-links a,.tv-mode .topbar .top-links #tvModeToggle{min-height:56px;font-size:17px}
+@media(max-width:820px){.topbar .top-links,.tv-mode .topbar .top-links{grid-template-columns:repeat(2,minmax(0,1fr));max-width:560px;gap:9px}.topbar .top-links #tvModeToggle{grid-column:1/-1;grid-row:1;justify-self:center;min-width:0;max-width:100%}.topbar .top-links a{white-space:normal;overflow-wrap:anywhere;padding:10px 11px}}
+@media(max-width:380px){.topbar .top-links a,.topbar .top-links #tvModeToggle{font-size:13px;padding:9px 10px}}
+@media(prefers-reduced-motion:reduce){.topbar .top-links a,.topbar .top-links #tvModeToggle,.tv-mode .topbar .top-links a,.tv-mode .topbar .top-links #tvModeToggle{transition:none}}
 </style><style>#favoriteCurrent[aria-pressed="true"]{color:#f4c66b;border-color:#d4ae65;background:#30271c}#favoriteCurrent{white-space:nowrap}</style></head>
 <body>
   <header class="shell topbar">
