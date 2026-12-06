@@ -1,5 +1,5 @@
 {
-  "name": "KinoDivBox MSX",
-  "version": "1.0.0",
-  "parameter": "content:json:eyJuYW1lIjoiS2lub0RpdkJveCBNU1giLCJ2ZXJzaW9uIjoiMS4wLjAiLCJ0eXBlIjoicGFnZXMiLCJoZWFkbGluZSI6Iktpbm9EaXZCb3ggfCBTbWFydCBUViIsImFjdGlvbiI6Imxpbms6aHR0cHM6Ly9raW5vZGl2Ym94LmdpdGh1Yi5pby8/dHY9MSIsInBhZ2VzIjpbeyJpdGVtcyI6W3sidHlwZSI6ImRlZmF1bHQiLCJsYXlvdXQiOiIzLDIsNiwyIiwibGFiZWwiOiJcdTA0MWVcdTA0NDJcdTA0M2FcdTA0NDBcdTA0NGJcdTA0NDJcdTA0NGMgS2lub0RpdkJveCIsImljb24iOiJwbGF5LWNpcmNsZS1vdXRsaW5lIiwiYWN0aW9uIjoibGluazpodHRwczovL2tpbm9kaXZib3guZ2l0aHViLmlvLz90dj0xIn1dfV19"
+  "name": "KinoDivBox Launcher",
+  "version": "2.0.0",
+  "parameter": "content:https://kinodivbox.github.io/msx/launcher.json"
 }
