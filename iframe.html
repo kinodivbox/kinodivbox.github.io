@@ -252,7 +252,8 @@
 :root{--bg:#09090b;--text:#f4f4f5;--muted:#b5b1ad;--accent:#d4ae65;--accent-hover:#f0cc83;--line:#ffffff20}
 html,body,.embed{overflow:hidden}.switcher,.foot{background:#17171c}.switch-btn{border-radius:10px;border:1px solid #d4ae6530;background:#101014}.switch-btn:focus,.tools button:focus,.gate button:focus{outline:3px solid #f0cc83;outline-offset:-3px}.stage{overflow:hidden}.video-frame{position:absolute;inset:0}.tools{display:flex;justify-content:center;gap:8px;padding:5px;background:#101014}.tools[hidden],.gate[hidden],.tools button[hidden]{display:none!important}.tools button,.gate button{border:1px solid #d4ae6580;border-radius:10px;background:#292319;color:#f0cc83;padding:7px 14px;cursor:pointer;font-weight:700}.gate{position:fixed;inset:0;z-index:100;background:#09090bf5;display:flex;align-items:center;justify-content:center;padding:12px;overflow:auto}.gate-card{width:100%;max-width:440px;max-height:100%;overflow:auto;background:#17171c;border:1px solid #d4ae6580;border-radius:18px;padding:20px;text-align:center}.gate-card h2{font-size:20px;margin:8px 0}.gate-card p{color:var(--muted);margin:8px 0}.gate-card button{background:var(--accent);color:#17120b;width:100%;margin-top:8px}.gate-icon{color:var(--accent);font-size:30px}.tv-mode .tools button{min-height:44px;font-size:16px}.tv-mode .switch-btn{min-height:48px}.foot{min-height:24px}.counter{display:flex;align-items:center}.counter img{display:block}.stage:fullscreen,.stage:-webkit-full-screen{width:100%;height:100%;background:#000}.state{background:#09090b}.state-icon{color:var(--accent)}
 @media(max-height:360px){.gate-card{padding:10px}.gate-card h2{font-size:16px}.gate-icon{display:none}.tools button{padding:4px 10px}.tv-mode .switch-btn{min-height:36px}}
-</style></head>
+</style><style>#smartAdNotice[hidden]{display:none!important}#smartAdRetry:focus{outline:2px solid #d4ae65;outline-offset:3px}</style>
+</head>
 
 <body>
   <main class="embed" aria-label="KinoDivBox встроенный видеоплеер">
@@ -278,6 +279,7 @@ html,body,.embed{overflow:hidden}.switcher,.foot{background:#17171c}.switch-btn{
       </div>
     </section>
 
+<div id="smartAdNotice" hidden role="status" aria-live="polite" style="margin:10px auto;padding:10px 14px;border:1px solid #d4ae6544;border-radius:10px;background:#17171c;color:#ded6c8;font-size:13px;line-height:1.5;overflow-wrap:anywhere;max-width:100%"><strong>Диагностика рекламы: результат неоднозначен</strong><div id="smartAdText"></div><span>Просмотр не ограничен этой проверкой. Не отключайте антивирус. </span><button type="button" id="smartAdRetry" style="background:#24221e;color:#efd39a;border:1px solid #d4ae6566;border-radius:7px;padding:7px 12px;cursor:pointer">Проверить снова</button></div>
     <footer class="foot">
       <span id="footStatus" class="foot-status">
         Universal Player
@@ -305,7 +307,7 @@ html,body,.embed{overflow:hidden}.switcher,.foot{background:#17171c}.switch-btn{
   </span></footer>
 
   </main>
-  <div id="accessGate" class="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle" hidden><div class="gate-card"><div class="gate-icon" aria-hidden="true">⚠</div><h2 id="gateTitle">Отключите блокировщик рекламы</h2><p>Для просмотра разрешите рекламу на KinoDivBox. Если плеер встроен на другом сайте, проверьте настройки блокировщика и для этого сайта.</p><p>Затем нажмите кнопку повторной проверки.</p><button id="gateRetry" type="button">↻ Проверить снова</button><p id="gateFeedback" role="status" aria-live="polite"></p></div></div>
+  <div id="accessGate" class="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle" hidden><div class="gate-card"><div class="gate-icon" aria-hidden="true">⚠</div><h2 id="gateTitle">Разрешите рекламу на KinoDivBox</h2><p>Рекламные элементы скрыты при повторной проверке. Если используется блокировщик рекламы, разрешите рекламу для KinoDivBox и сайта, на котором встроен плеер.</p><p>Не отключайте антивирус или защиту от угроз. При сохранении проблемы: kinodivbox@gmail.com.</p><button id="gateRetry" type="button">↻ Проверить снова</button><p id="gateFeedback" role="status" aria-live="polite"></p></div></div>
 
 <script>
 (function(){var q=new URLSearchParams(location.search), tv=q.get('tv'), ua=navigator.userAgent; if(tv==='1'||(tv!=='0'&&/SmartTV|Smart-TV|Tizen|Web0S|webOS|HbbTV|VIDAA|Android TV|GoogleTV|AFT[A-Z]|BRAVIA/i.test(ua)))document.body.classList.add('tv-mode'); if((navigator.connection&&navigator.connection.saveData)||(navigator.deviceMemory&&navigator.deviceMemory<=2))document.body.classList.add('lite-mode');})();
@@ -713,7 +715,8 @@ html,body,.embed{overflow:hidden}.switcher,.foot{background:#17171c}.switch-btn{
     const gate = document.getElementById('accessGate');
     const gateRetry = document.getElementById('gateRetry');
     const gateFeedback = document.getElementById('gateFeedback');
-    let blocked = false, accessReady = false, probePromise = null, networkBlocked = false;
+    let blocked = false, accessReady = false, probePromise = null;
+    let adResult={state:'clear',text:'Проверка ещё не выполнена.'};
     const initialId = getIdFromUrl();
     function activeButton(){return switcher.querySelector('[aria-pressed="true"]') || switcher.querySelector('button:not(:disabled)');}
     function focusSources(){const f=stage.querySelector('iframe.video-frame');if(f&&isTV){f.tabIndex=-1;f.style.pointerEvents='none';}const b=activeButton();if(b)b.focus();}
@@ -725,16 +728,62 @@ html,body,.embed{overflow:hidden}.switcher,.foot{background:#17171c}.switch-btn{
     document.addEventListener('fullscreenchange',updateFull);document.addEventListener('webkitfullscreenchange',updateFull);
     document.addEventListener('keydown',e=>{if(blocked){if(['Tab','Escape','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();e.stopImmediatePropagation();gateRetry.focus();}return;}if(isTV && ['Escape','GoBack','BrowserBack'].includes(e.key)&&!document.fullscreenElement&&!document.webkitFullscreenElement){e.preventDefault();focusSources();}},true);
     document.addEventListener('focusin',e=>{if(blocked&&!gate.contains(e.target))gateRetry.focus();});
-    function baitBlocked(){return ['adsbox ad-banner advertisement','ad-placement pub_300x250 text-ad'].some(name=>{const b=document.createElement('div');b.className=name;b.setAttribute('aria-hidden','true');b.style.cssText='position:absolute;left:-9999px;top:0;width:20px;height:20px;pointer-events:none';document.body.appendChild(b);const c=getComputedStyle(b);const result=c.display==='none'||c.visibility==='hidden'||b.offsetHeight===0;b.remove();return result;});}
+    // Smart Anti-AdBlock 2.1 — network failures alone are not proof of ad blocking.
+    const smartAdUrls = [
+      'https://www.google.com/favicon.ico',
+      'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js',
+      'https://www.googletagservices.com/tag/js/gpt.js',
+      'https://securepubads.g.doubleclick.net/tag/js/gpt.js',
+      'https://googleads.g.doubleclick.net/pagead/id'
+    ];
+    const smartAdClasses=['adsbox ad-banner advertisement','ad-placement pub_300x250 text-ad'];
+    function smartAdDelay(ms){return new Promise(resolve=>setTimeout(resolve,ms));}
+    function smartAdSample(){
+      const pairs=smartAdClasses.map(name=>{
+        function make(cls){const el=document.createElement('div');el.className=cls;el.setAttribute('aria-hidden','true');el.style.cssText='position:absolute;left:-10000px;top:0;width:24px;height:24px;min-width:0;min-height:0;margin:0;padding:0;pointer-events:none;';document.body.appendChild(el);return el;}
+        return [make('kdb-probe-neutral'),make(name)];
+      });
+      function hidden(el){if(!document.documentElement.contains(el))return true;const s=getComputedStyle(el);return s.display==='none'||s.visibility==='hidden'||s.visibility==='collapse'||Number(s.opacity)===0||el.offsetWidth===0||el.offsetHeight===0;}
+      return smartAdDelay(180).then(()=>{try{return pairs.map(pair=>hidden(pair[0])?null:hidden(pair[1]));}finally{pairs.forEach(pair=>pair.forEach(el=>el.remove()));}});
+    }
+    function smartAdVerdict(a,b,net){
+      const confirmed=a.some((v,i)=>v===true&&b[i]===true);
+      if(confirmed)return 'blocked';
+      if(a.some(v=>v!==false)||b.some(v=>v!==false)||!net||net.some(v=>v!==true))return 'uncertain';
+      return 'clear';
+    }
+    function smartAdRequest(url,ms){return new Promise(resolve=>{
+      let done=false;const c=typeof AbortController==='function'?new AbortController():null;
+      function finish(v){if(done)return;done=true;clearTimeout(timer);resolve(v);}
+      const timer=setTimeout(()=>{if(c)c.abort();finish(false);},ms);
+      try{const opts={mode:'no-cors',cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'};if(c)opts.signal=c.signal;
+        fetch(url+'?kdb='+Date.now()+'-'+Math.random().toString(36).slice(2),opts).then(()=>finish(true),()=>finish(false));
+      }catch(_){finish(false);}
+    });}
+    async function smartAdRun(){
+      const a=await smartAdSample(), b=await smartAdSample();
+      if(smartAdVerdict(a,b,null)==='blocked')return {state:'blocked',text:'Рекламные элементы скрыты в двух последовательных проверках. Причина может быть в фильтре рекламы; антивирус отключать не нужно.'};
+      let net=await Promise.all(smartAdUrls.map(u=>smartAdRequest(u,3500)));
+      let repeated=false;
+      if(net.some(v=>!v)){repeated=true;await smartAdDelay(250);net=await Promise.all(smartAdUrls.map(u=>smartAdRequest(u,7000)));}
+      const c=await smartAdSample();
+      const state=smartAdVerdict(b,c,net);
+      const text='Контрольное соединение: '+(net[0]?'доступно':'нет ответа')+'. Рекламные адреса: '+net.slice(1).filter(Boolean).length+' из 4 ответили. '+(repeated?'Выполнена повторная проверка. ':'')+(state==='blocked'?'Рекламные элементы скрыты повторно.':state==='uncertain'?'Причина не подтверждена; это не доказательство блокировки.':'Проверка завершена.');
+      return {state,text};
+    }
+    function smartAdDiagnostic(result){
+      const box=document.getElementById('smartAdNotice'), text=document.getElementById('smartAdText');
+      box.hidden=result.state!=='uncertain';text.textContent=result.text;
+    }
     function applyAccess(value){const changed=blocked!==value;blocked=value;gate.hidden=!value;if(value){if(changed){++currentRequest;clearPlayer();switcher.hidden=true;report('access-blocked');gateRetry.focus();}return;}if(changed||!accessReady){accessReady=true;buildPlayers(initialId);if(isTV)focusSources();}}
-    function test(url){return new Promise(resolve=>{let done=false;const c=typeof AbortController!=='undefined'?new AbortController():null;const finish=v=>{if(done)return;done=true;clearTimeout(timer);resolve(v);};const timer=setTimeout(()=>{if(c)c.abort();finish(false);},3500);try{fetch(url,{mode:'no-cors',cache:'no-store',...(c?{signal:c.signal}:{})}).then(()=>finish(true),()=>finish(false));}catch(_){finish(false);}});}
-    function probeAccess(){if(probePromise)return probePromise;probePromise=(async()=>{const stamp='?kdb='+Date.now();const results=await Promise.all(['https://www.google.com/favicon.ico','https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js','https://www.googletagservices.com/tag/js/gpt.js','https://securepubads.g.doubleclick.net/tag/js/gpt.js','https://googleads.g.doubleclick.net/pagead/id'].map(u=>test(u+stamp)));if(results[0])networkBlocked=results.slice(1).some(v=>!v);applyAccess(networkBlocked||baitBlocked());return !blocked;})().finally(()=>{probePromise=null;});return probePromise;}
-    gateRetry.addEventListener('click',async()=>{if(gateRetry.getAttribute('aria-disabled')==='true')return;gateRetry.setAttribute('aria-disabled','true');gateRetry.textContent='Проверяем…';gateFeedback.textContent='Проверяем доступность просмотра…';try{const ok=await probeAccess();gateFeedback.textContent=ok?'Просмотр доступен.':'Блокировка всё ещё обнаружена.';}catch(_){gateFeedback.textContent='Не удалось завершить проверку.';}finally{gateRetry.removeAttribute('aria-disabled');gateRetry.textContent='↻ Проверить снова';}});
+    function probeAccess(){if(probePromise)return probePromise;probePromise=smartAdRun().catch(()=>({state:'uncertain',text:'Не удалось выполнить диагностику рекламы.'})).then(result=>{adResult=result;smartAdDiagnostic(result);applyAccess(result.state==='blocked');if(blocked)gateFeedback.textContent=result.text;return !blocked;}).finally(()=>{probePromise=null;});return probePromise;}
+    document.getElementById('smartAdRetry').addEventListener('click',async()=>{const b=document.getElementById('smartAdRetry');if(b.disabled)return;b.disabled=true;b.textContent='Проверяем…';try{await probeAccess();}finally{b.disabled=false;b.textContent='Проверить снова';if(document.getElementById('smartAdNotice').hidden&&!blocked)focusSources();}});
+    gateRetry.addEventListener('click',async()=>{if(gateRetry.getAttribute('aria-disabled')==='true')return;gateRetry.setAttribute('aria-disabled','true');gateRetry.textContent='Проверяем…';gateFeedback.textContent='Проверяем доступность просмотра…';try{const ok=await probeAccess();gateFeedback.textContent=ok?'Просмотр доступен.':adResult.text;}catch(_){gateFeedback.textContent='Не удалось завершить проверку.';}finally{gateRetry.removeAttribute('aria-disabled');gateRetry.textContent='↻ Проверить снова';}});
     setInterval(()=>{if(initialId&&!document.hidden)copyrightLoad(true);},30000);
     document.addEventListener('visibilitychange',()=>{if(initialId&&!document.hidden)copyrightLoad(true);});
     window.addEventListener('online',()=>{if(initialId)copyrightLoad(true);});
     window.addEventListener('pageshow',e=>{if(initialId&&e.persisted)copyrightLoad(true);});
-    if(initialId){setState('…','Подготовка плеера','Проверяем доступность просмотра…');probeAccess();setInterval(()=>{if(!document.hidden&&!blocked)probeAccess();},15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)probeAccess();});}else{accessReady=true;buildPlayers('');}
+    if(initialId){setState('…','Подготовка плеера','Проверяем доступность просмотра…');probeAccess();setInterval(()=>{if(!document.hidden)probeAccess();},30000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)probeAccess();});}else{accessReady=true;buildPlayers('');}
   })();
 
   </script>
