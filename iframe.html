@@ -265,7 +265,7 @@ html,body,.embed{overflow:hidden}.switcher,.foot{background:#17171c}.switch-btn{
          hidden>
     </nav>
 
-    <div class="tools" id="playerTools" hidden><button type="button" id="fullButton">⛶ На весь экран</button><button type="button" id="enterButton" hidden>▶ Войти в плеер</button><button type="button" id="switchButton" hidden>↶ Источники</button></div>
+    <div class="tools" id="playerTools" hidden><button type="button" id="enterButton" hidden>▶ Войти в плеер</button><button type="button" id="switchButton" hidden>↶ Источники</button></div>
     <section id="stage" class="stage" aria-live="polite">
       <div id="state" class="state" role="status">
         <span id="stateIcon" class="state-icon" aria-hidden="true">▶</span>
@@ -561,7 +561,7 @@ html,body,.embed{overflow:hidden}.switcher,.foot{background:#17171c}.switch-btn{
       stage.insertBefore(frame, state);
       hideState();
       frame.src = safeSrc;
-      tools.hidden = false;
+      tools.hidden = !isTV;
       enterButton.hidden = !isTV;
       switchButton.hidden = !isTV;
       report('source-selected',name);
@@ -708,7 +708,6 @@ html,body,.embed{overflow:hidden}.switcher,.foot{background:#17171c}.switch-btn{
     switcher.addEventListener('click',event=>{if(event.isTrusted)interacted=true;},true);
     window.addEventListener('online',()=>{const b=Array.from(switcher.querySelectorAll('button')).find(b=>b.textContent==='HDVB · повторить');if(b && !stage.querySelector('iframe.video-frame'))b.click();});
     const tools = document.getElementById('playerTools');
-    const fullButton = document.getElementById('fullButton');
     const enterButton = document.getElementById('enterButton');
     const switchButton = document.getElementById('switchButton');
     const isTV = document.body.classList.contains('tv-mode');
@@ -723,9 +722,6 @@ html,body,.embed{overflow:hidden}.switcher,.foot{background:#17171c}.switch-btn{
     enterButton.addEventListener('click',()=>{const f=stage.querySelector('iframe.video-frame');if(f){f.tabIndex=0;f.style.pointerEvents='auto';f.focus();}});
     switchButton.addEventListener('click',focusSources);
     tools.addEventListener('keydown',e=>{if(e.key==='ArrowUp'){e.preventDefault();focusSources();}else if(e.key==='ArrowDown'&&isTV){e.preventDefault();enterButton.click();}else if(e.key==='ArrowLeft'||e.key==='ArrowRight'){const a=Array.from(tools.querySelectorAll('button:not([hidden])'));const i=a.indexOf(document.activeElement);if(i>=0){e.preventDefault();a[(i+(e.key==='ArrowRight'?1:-1)+a.length)%a.length].focus();}}});
-    fullButton.addEventListener('click',async()=>{const f=stage.querySelector('iframe.video-frame');if(!f)return;try{const exit=document.exitFullscreen||document.webkitExitFullscreen;if(document.fullscreenElement||document.webkitFullscreenElement){if(exit)await exit.call(document);return;}const target=stage;const request=target.requestFullscreen||target.webkitRequestFullscreen;if(!request)throw Error('unsupported');await request.call(target);}catch(_){footStatus.textContent='Полноэкранный режим недоступен в этом браузере или на сайте';}});
-    function updateFull(){fullButton.textContent=(document.fullscreenElement||document.webkitFullscreenElement)?'⛶ Выйти из полного экрана':'⛶ На весь экран';}
-    document.addEventListener('fullscreenchange',updateFull);document.addEventListener('webkitfullscreenchange',updateFull);
     document.addEventListener('keydown',e=>{if(blocked){if(['Tab','Escape','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();e.stopImmediatePropagation();gateRetry.focus();}return;}if(isTV && ['Escape','GoBack','BrowserBack'].includes(e.key)&&!document.fullscreenElement&&!document.webkitFullscreenElement){e.preventDefault();focusSources();}},true);
     document.addEventListener('focusin',e=>{if(blocked&&!gate.contains(e.target))gateRetry.focus();});
     // Smart Anti-AdBlock 2.2 — repeated selective network rejection and cosmetic checks.
