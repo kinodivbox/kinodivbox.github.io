@@ -316,6 +316,47 @@ body:not(.has-results) .topbar{justify-content:center;height:auto;min-height:0;p
     const playerSection = $("#playerSection");
     const playerContainer = $("#playerContainer");
     const playerSwitcher = $("#playerSwitcher");
+    // Copyright Control 1.0 — shared policy, checked before playback.
+    let copyrightIds = new Set(), copyrightReady = false, copyrightTime = 0, copyrightPending = null;
+    function copyrightKey(id){return String(id == null ? '' : id).trim().replace(/^0+(?=\d)/,'');}
+    function copyrightAllowed(id){return copyrightReady && /^\d{1,10}$/.test(String(id)) && !copyrightIds.has(copyrightKey(id));}
+    function copyrightLoad(force=false){
+      if(copyrightPending)return copyrightPending;
+      if(!force && copyrightReady && Date.now()-copyrightTime<5000)return Promise.resolve(true);
+      const task=(async()=>{
+        const wasReady=copyrightReady, previous=Array.from(copyrightIds).sort().join(',');
+        let timer; const controller=typeof AbortController!=='undefined'?new AbortController():null;
+        try{
+          const response=await Promise.race([ (async()=>{
+            const r=await fetch('/blocked.json?kdb_policy='+Date.now()+'-'+Math.random().toString(36).slice(2),{cache:'no-store',...(controller?{signal:controller.signal}:{})});
+            if(!r.ok)throw Error('HTTP '+r.status); return r.json();
+          })(),new Promise((_,reject)=>{timer=setTimeout(()=>{if(controller)controller.abort();reject(Error('Policy timeout'));},7000);})]);
+          if(!response||!Array.isArray(response.blocked)||!response.blocked.every(id=>typeof id==='string'&&/^\d{1,10}$/.test(id)))throw Error('Invalid policy');
+          copyrightIds=new Set(response.blocked.map(copyrightKey));copyrightReady=true;copyrightTime=Date.now();
+        }catch(e){copyrightReady=false;console.warn('Copyright Control: policy unavailable',e);}
+        finally{clearTimeout(timer);}
+        if(wasReady!==copyrightReady||previous!==Array.from(copyrightIds).sort().join(','))copyrightChanged();
+        return copyrightReady;
+      })();
+      copyrightPending=task.finally(()=>{copyrightPending=null;});return copyrightPending;
+    }
+    function copyrightText(){return copyrightReady?'Доступ к данному материалу ограничен администрацией KinoDivBox. По вопросам ограничения: kinodivbox@gmail.com.':'Не удалось проверить список ограничений. Повторите попытку позже.';}
+    let copyrightCurrent=null;
+    function copyrightDeny(){
+      const title=copyrightReady?'Контент недоступен':'Проверка ограничений недоступна';
+      const message=copyrightText();returnToSearch();personalCurrent=null;setStatus('error',title,message);
+    }
+    function copyrightChanged(){
+      if(copyrightCurrent && !copyrightAllowed(copyrightCurrent))copyrightDeny();
+      drawDiscovery();
+      if(personalView)renderPersonal(personalView);
+      if(!smartBox.hidden){
+        const buttons=Array.from(smartBox.querySelectorAll('[data-kdb-id]'));
+        buttons.forEach(b=>{if(!copyrightAllowed(b.dataset.kdbId))b.remove();});
+        if(buttons.length&&!smartBox.querySelector('[data-kdb-id]'))smartNote(copyrightReady?'Ничего не найдено.':'Проверка ограничений недоступна. Повторите поиск.');
+      }
+      if(copyrightReady && !document.body.classList.contains('has-results'))refreshDiscovery();
+    }
     let activeSearchToken = 0;
     let accessBlocked=false, networkBlocked=false, probeBusy=false;
     let probePromise=null, lastProbe=0;
@@ -404,6 +445,7 @@ body:not(.has-results) .topbar{justify-content:center;height:auto;min-height:0;p
     function personalOpened(id){personalCurrent=personalSelected&&personalSelected.id===id?personalSelected:{id,name:'ID '+id,poster:''};const old=personalRead('history');personalWrite('history',[personalCurrent,...old.filter(x=>x.id!==id)].slice(0,50));personalFavoriteLabel();}
     function personalFavoriteLabel(){const b=favoriteCurrent;const yes=!!personalCurrent&&personalRead('favorites').some(x=>x.id===personalCurrent.id);b.setAttribute('aria-pressed',String(yes));b.textContent=yes?'★ В избранном':'☆ В избранное';}
     function clearResults() {
+      copyrightCurrent=null;
       favoriteCurrent.remove();
       playerContainer.replaceChildren();
       playerSwitcher.replaceChildren();
@@ -501,7 +543,12 @@ body:not(.has-results) .topbar{justify-content:center;height:auto;min-height:0;p
     }
 
     async function activatePlayer(index, open = true) {
+      const policyId=copyrightCurrent, policyToken=activeSearchToken;
+      if(!policyId)return;
       if(open && (!await probeAccess(true) || !checkAccess()))return;
+      if(open)await copyrightLoad();
+      if(policyToken!==activeSearchToken||policyId!==copyrightCurrent)return;
+      if(!copyrightAllowed(policyId)){copyrightDeny();return;}
       const selectedPanel = playerContainer.children[index];
       if (!selectedPanel) return;
       [...playerContainer.children].forEach((panel, i) => panel.classList.toggle("active", i === index));
@@ -544,7 +591,12 @@ body:not(.has-results) .topbar{justify-content:center;height:auto;min-height:0;p
       const signal = pendingController ? pendingController.signal : undefined;
       lastFailedId = null;
       clearResults();
+      copyrightCurrent=id;
       setLoading(true);
+      setStatus('loading','Проверяем ограничения…','Проверка доступности материала.');
+      await copyrightLoad(true);
+      if(searchToken!==activeSearchToken)return;
+      if(!copyrightAllowed(id)){copyrightDeny();return;}
       setStatus("loading", "Проверяем источники…", "Это может занять несколько секунд. Источники без корректного адреса будут пропущены.");
       $("#catalogWrap").classList.add("hidden");
 
@@ -575,6 +627,7 @@ body:not(.has-results) .topbar{justify-content:center;height:auto;min-height:0;p
       }));
 
       if (searchToken !== activeSearchToken) return; if(!checkAccess()){setLoading(false);$('#catalogWrap').classList.remove('hidden');return;}
+      if(!copyrightAllowed(id)){copyrightDeny();return;}
       const available = results.filter(Boolean);
       setLoading(false);
 
@@ -712,6 +765,7 @@ body:not(.has-results) .topbar{justify-content:center;height:auto;min-height:0;p
     function stopSmart(){clearTimeout(smartTimer);++smartVersion;if(smartController)smartController.abort();smartBox.hidden=true;smartBox.replaceChildren();}
     function smartNote(message){smartBox.replaceChildren();const n=document.createElement('div');n.className='smart-note';n.textContent=message;smartBox.appendChild(n);smartBox.hidden=false;}
     function showMovies(items){
+      items=items.filter(x=>copyrightAllowed(x.kinopoisk_id));
       smartBox.replaceChildren();smartBox.hidden=false;
       if(!items.length){smartNote('Ничего не найдено. Попробуйте другое название.');return;}
       items.forEach(item=>{const b=document.createElement('button');b.type='button';b.className='smart-item';
@@ -724,6 +778,8 @@ body:not(.has-results) .topbar{justify-content:center;height:auto;min-height:0;p
     async function smartSearch(){
       stopSmart();const q=queryInput.value.trim();if(extractID(q)||q.length<2)return;
       const version=smartVersion,key=q.toLowerCase(),cached=smartCache.get(key);
+      await copyrightLoad(true);if(version!==smartVersion)return;
+      if(!copyrightReady){smartNote('Проверка ограничений недоступна. Повторите поиск.');return;}
       if(cached&&Date.now()-cached.time<300000){showMovies(cached.items);return;}
       smartNote('Ищем по вашему запросу: «'+q+'»');smartBox.firstElementChild.classList.add('kdb-searching');smartController=typeof AbortController!=='undefined'?new AbortController():null;
       try{const data=await directMetadata(q,smartController?smartController.signal:undefined);if(version!==smartVersion)return;if(!Array.isArray(data.items))throw Error('Invalid response');const items=data.items.filter(x=>x&&/^\d{1,10}$/.test(String(x.kinopoisk_id))&&typeof x.name==='string');if(smartCache.size>=50)smartCache.delete(smartCache.keys().next().value);smartCache.set(key,{time:Date.now(),items});try{sessionStorage.setItem("kdb.search462",JSON.stringify([...smartCache].slice(-10)));}catch(_){}showMovies(items);}catch(e){if(version===smartVersion)smartNote('Поиск временно недоступен. Повторите попытку или введите ID.');}
@@ -753,7 +809,7 @@ body:not(.has-results) .topbar{justify-content:center;height:auto;min-height:0;p
 
     // Автоматически открываем поиск, если в URL уже есть ?id=...
     (function(){var q=new URLSearchParams(location.search), tv=q.get('tv'), ua=navigator.userAgent; if(tv==='1'||(tv!=='0'&&/SmartTV|Smart-TV|Tizen|Web0S|webOS|HbbTV|VIDAA|Android TV|GoogleTV|AFT[A-Z]|BRAVIA/i.test(ua)))document.body.classList.add('tv-mode'); if((navigator.connection&&navigator.connection.saveData)||(navigator.deviceMemory&&navigator.deviceMemory<=2))document.body.classList.add('lite-mode');})();
-    const initialId = (()=>{const u=new URL(location.href);u.searchParams.delete("id");history.replaceState(null,"",u.pathname+u.search);try{return sessionStorage.getItem("kdb.current");}catch(_){return null;}})();
+    const initialId = (()=>{const u=new URL(location.href),explicit=u.searchParams.get("id");u.searchParams.delete("id");history.replaceState(null,"",u.pathname+u.search);if(explicit!==null){try{sessionStorage.removeItem("kdb.current");}catch(_){}return /^\d{1,10}$/.test(explicit)?explicit:null;}try{return sessionStorage.getItem("kdb.current");}catch(_){return null;}})();
     if (!initialId) queryInput.value = "";
     if (!initialId && document.body.classList.contains("tv-mode")) { setTimeout(()=>{if($("#accessNotice").hidden && !document.body.classList.contains("has-results"))queryInput.focus();},0); }
     if (initialId && /^\d+$/.test(initialId)) {
@@ -773,7 +829,7 @@ body:not(.has-results) .topbar{justify-content:center;height:auto;min-height:0;p
     function discoveryRows(x){if(Array.isArray(x))return x;for(const k of ['data','results','items','list']){if(Array.isArray(x?.[k]))return x[k];if(Array.isArray(x?.data?.[k]))return x.data[k];}throw Error('Unknown response');}
     async function discoveryFetch(type,year,page=1){const u=new URL('/list','https://api.bhcesh.me');for(const [k,v] of Object.entries({token:SMART_TOKEN,type,limit:100,join_seasons:0,...(year?{year}:{}),page}))u.searchParams.set(k,v);const r=await fetchWithTimeout(u.href,12000);if(!r.ok)throw Error('HTTP '+r.status);return discoveryRows(await r.json()).map(x=>{const r=normalizeCatalog(x,'Collaps');if(!r.category)r.category=type;return r;});}
     function discoveryRating(x){return Number(x.kinopoisk)||Number(x.imdb)||0;}
-    function discoveryRender(group,items){const section=document.createElement('section');section.className='discovery-group';const h=document.createElement('h3');h.textContent=group.title;const note=document.createElement('p');note.className='discovery-note';note.textContent=group.note;const head=document.createElement("div");head.className="discovery-head";const refresh=document.createElement("button");refresh.type="button";refresh.className="category-refresh";refresh.textContent="↻ Обновить";refresh.disabled=discoveryBusy.has(group.type);refresh.onclick=()=>refreshGroup(group,true);head.append(h,refresh);section.dataset.category=group.type;section.append(head,note);const grid=document.createElement('div');grid.className='discovery-grid';section.appendChild(grid);if(!items.length){note.textContent='Подборка пока недоступна';return section;}for(const x of items){const b=document.createElement('button');b.type='button';b.className='discovery-card';const poster=document.createElement('span');poster.className='discovery-poster';poster.textContent='Нет постера';if(typeof x.poster==='string'&&x.poster.startsWith('https://')){const img=document.createElement('img');img.alt=x.name;img.loading='lazy';img.decoding='async';img.referrerPolicy='no-referrer';img.onerror=()=>{if(!img.dataset.fallback){img.dataset.fallback='1';img.src='https://st.kp.yandex.net/images/film_iphone/iphone360_'+x.kinopoisk_id+'.jpg';}else{poster.replaceChildren();poster.textContent='Нет постера';}};poster.replaceChildren(img);img.src=x.poster;}const copy=document.createElement('span');copy.className='discovery-copy';const title=document.createElement('strong');title.textContent=x.name;const meta=document.createElement('small');meta.textContent=[x.year,discoveryRating(x)?'★ '+discoveryRating(x).toFixed(1):''].filter(Boolean).join(' · ');copy.append(title,meta);b.append(poster,copy);b.dataset.kdbId=String(x.kinopoisk_id);b.addEventListener('click',()=>{personalRecord(x,b);stopSmart();queryInput.value=String(x.kinopoisk_id);searchPlayer();});grid.appendChild(b);}return section;}
+    function discoveryRender(group,items){items=items.filter(x=>copyrightAllowed(x.kinopoisk_id));const section=document.createElement('section');section.className='discovery-group';const h=document.createElement('h3');h.textContent=group.title;const note=document.createElement('p');note.className='discovery-note';note.textContent=group.note;const head=document.createElement("div");head.className="discovery-head";const refresh=document.createElement("button");refresh.type="button";refresh.className="category-refresh";refresh.textContent="↻ Обновить";refresh.disabled=discoveryBusy.has(group.type);refresh.onclick=()=>refreshGroup(group,true);head.append(h,refresh);section.dataset.category=group.type;section.append(head,note);const grid=document.createElement('div');grid.className='discovery-grid';section.appendChild(grid);if(!items.length){note.textContent='Подборка пока недоступна';return section;}for(const x of items){const b=document.createElement('button');b.type='button';b.className='discovery-card';const poster=document.createElement('span');poster.className='discovery-poster';poster.textContent='Нет постера';if(typeof x.poster==='string'&&x.poster.startsWith('https://')){const img=document.createElement('img');img.alt=x.name;img.loading='lazy';img.decoding='async';img.referrerPolicy='no-referrer';img.onerror=()=>{if(!img.dataset.fallback){img.dataset.fallback='1';img.src='https://st.kp.yandex.net/images/film_iphone/iphone360_'+x.kinopoisk_id+'.jpg';}else{poster.replaceChildren();poster.textContent='Нет постера';}};poster.replaceChildren(img);img.src=x.poster;}const copy=document.createElement('span');copy.className='discovery-copy';const title=document.createElement('strong');title.textContent=x.name;const meta=document.createElement('small');meta.textContent=[x.year,discoveryRating(x)?'★ '+discoveryRating(x).toFixed(1):''].filter(Boolean).join(' · ');copy.append(title,meta);b.append(poster,copy);b.dataset.kdbId=String(x.kinopoisk_id);b.addEventListener('click',()=>{personalRecord(x,b);stopSmart();queryInput.value=String(x.kinopoisk_id);searchPlayer();});grid.appendChild(b);}return section;}
     const discoveryCacheKey='kdb.discovery.v466';
     function validCategory(rows,type){const ids=new Set(),posters=new Set();return rows.filter(x=>{if(x.category!==type||!x.name||!/^\d{1,10}$/.test(x.kinopoisk_id)||!x.poster||ids.has(x.kinopoisk_id)||posters.has(x.poster))return false;ids.add(x.kinopoisk_id);posters.add(x.poster);return true;});}
     const cartoonSeeds=[['ВАЛЛ·И',2008],['Рататуй',2007],['Вверх',2009],['Шрэк',2001],['Король Лев',1994],['Ледниковый период',2002],['Холодное сердце',2013],['Зверополис',2016],['Головоломка',2015],['Кунг-фу Панда',2008],['Как приручить дракона',2010],['Город героев',2014],['Мадагаскар',2005],['В поисках Немо',2003]];
@@ -784,7 +840,7 @@ body:not(.has-results) .topbar{justify-content:center;height:auto;min-height:0;p
     function shuffleDiscovery(items){const a=items.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
     let lastDiscovery={}, discoveryPool={}, networkTimes={}, shown={}, pages={};
     const limits={films:2000,serials:2000,animation:1000};
-    function chooseDiscovery(g){const t=g.type,pool=validCategory(discoveryPool[t]||[],t),history=shown[t]||[],rank=new Map(history.map((id,i)=>[id,i+1]));lastDiscovery[t]=shuffleDiscovery(pool).sort((a,b)=>(rank.get(a.kinopoisk_id)||0)-(rank.get(b.kinopoisk_id)||0)).slice(0,10);const ids=lastDiscovery[t].map(x=>x.kinopoisk_id);shown[t]=history.filter(id=>!ids.includes(id)).concat(ids).slice(-limits[t]);}
+    function chooseDiscovery(g){const t=g.type,pool=validCategory(discoveryPool[t]||[],t).filter(x=>copyrightAllowed(x.kinopoisk_id)),history=shown[t]||[],rank=new Map(history.map((id,i)=>[id,i+1]));lastDiscovery[t]=shuffleDiscovery(pool).sort((a,b)=>(rank.get(a.kinopoisk_id)||0)-(rank.get(b.kinopoisk_id)||0)).slice(0,10);const ids=lastDiscovery[t].map(x=>x.kinopoisk_id);shown[t]=history.filter(id=>!ids.includes(id)).concat(ids).slice(-limits[t]);}
     function drawDiscovery(){discoveryRoot.replaceChildren(...discoveryGroups.map(g=>discoveryRender(g,lastDiscovery[g.type]||[])));}
     function drawGroup(g){const next=discoveryRender(g,lastDiscovery[g.type]||[]);const old=discoveryRoot.querySelector('[data-category="'+g.type+'"]');if(old)old.replaceWith(next);else discoveryRoot.append(next);}
     function saveGroup(g){const t=g.type;try{localStorage.setItem(discoveryCacheKey+'.'+t,JSON.stringify({rows:discoveryPool[t],selected:lastDiscovery[t],time:discoveryTimes[t],network:networkTimes[t],shown:shown[t],page:pages[t]}));}catch(_){try{localStorage.setItem(discoveryCacheKey+'.'+t,JSON.stringify({rows:(discoveryPool[t]||[]).slice(0,300),selected:lastDiscovery[t],time:discoveryTimes[t],network:networkTimes[t],shown:shown[t],page:pages[t]}));}catch(_){}}}
@@ -792,15 +848,20 @@ body:not(.has-results) .topbar{justify-content:center;height:auto;min-height:0;p
     for(const g of discoveryGroups){const t=g.type;try{const c=JSON.parse(localStorage.getItem(discoveryCacheKey+'.'+t)||'null');const legacy=legacyDiscovery;const anim=t==='animation'?JSON.parse(localStorage.getItem('kdb.animation.465')||'null'):null;discoveryPool[t]=validCategory([...(c?.rows||[]),...(anim?.rows||[]),...(legacy?.rows?.[t]||[])],t);lastDiscovery[t]=validCategory((c?.selected?.length?c.selected:anim?.selected?.length?anim.selected:legacy?.selected?.[t]||[]),t);shown[t]=c?.shown||lastDiscovery[t].map(x=>x.kinopoisk_id);pages[t]=Number(c?.page)||1;discoveryTimes[t]=Number(c?.time)||0;networkTimes[t]=Number(c?.network)||0;}catch(_){}}
     drawDiscovery();
     async function loadDiscoveryGroup(g){const t=g.type;const page=pages[t]||1;pages[t]=page>=100?1:page+1;const random=1+Math.floor(Math.random()*100);const types=t==='animation'?['films','serials']:[t];const jobs=types.flatMap(type=>[discoveryFetch(type,null,page),discoveryFetch(type,null,random)]);if(g.vs)jobs.push(vsCatalog({item:g.vs,from:page,sort_by:'kp asc'}));const results=await Promise.allSettled(jobs);const incoming=results.flatMap(r=>r.status==='fulfilled'?r.value:[]);if(t==='animation' && validCategory([...incoming,...(discoveryPool[t]||[])],t).length<10){const seeds=shuffleDiscovery(cartoonSeeds);for(let i=0;i<seeds.length;i+=4){const batch=await Promise.allSettled(seeds.slice(i,i+4).map(([name,year])=>animationSearch(name,year)));incoming.push(...batch.flatMap(r=>r.status==='fulfilled'?r.value:[]));if(validCategory([...incoming,...(discoveryPool[t]||[])],t).length>=10)break;}}const pool=validCategory([...incoming,...(discoveryPool[t]||[])],t);discoveryPool[t]=pool.slice(0,limits[t]);if(results.some(r=>r.status==='fulfilled'))networkTimes[t]=Date.now();}
-    async function refreshGroup(g,manual=false){const t=g.type;if(discoveryBusy.has(t)||document.body.classList.contains('has-results')||(!manual&&Date.now()-(discoveryTimes[t]||0)<discoveryTTL))return;discoveryBusy.add(t);const btn=discoveryRoot.querySelector('[data-category="'+t+'"] button.category-refresh');if(btn){btn.disabled=true;btn.textContent='Обновляем…';}try{const pool=discoveryPool[t]||[];const seen=new Set(shown[t]||[]);const unseen=pool.filter(x=>!seen.has(x.kinopoisk_id)).length;const need=pool.length<10||unseen<10;const due=Date.now()-(networkTimes[t]||0)>(manual?30000:300000);if(!need){chooseDiscovery(g);discoveryTimes[t]=Date.now();drawGroup(g);saveGroup(g);}if(need||due){await loadDiscoveryGroup(g);}if(need){chooseDiscovery(g);discoveryTimes[t]=Date.now();}saveGroup(g);}catch(_){}finally{discoveryBusy.delete(t);drawGroup(g);}}
+    async function refreshGroup(g,manual=false){if(!copyrightReady)return;const t=g.type;if(discoveryBusy.has(t)||document.body.classList.contains('has-results')||(!manual&&Date.now()-(discoveryTimes[t]||0)<discoveryTTL))return;discoveryBusy.add(t);const btn=discoveryRoot.querySelector('[data-category="'+t+'"] button.category-refresh');if(btn){btn.disabled=true;btn.textContent='Обновляем…';}try{const pool=(discoveryPool[t]||[]).filter(x=>copyrightAllowed(x.kinopoisk_id));const seen=new Set(shown[t]||[]);const unseen=pool.filter(x=>!seen.has(x.kinopoisk_id)).length;const need=pool.length<10||unseen<10;const due=Date.now()-(networkTimes[t]||0)>(manual?30000:300000);if(!need){chooseDiscovery(g);discoveryTimes[t]=Date.now();drawGroup(g);saveGroup(g);}if(need||due){await loadDiscoveryGroup(g);}if(need){chooseDiscovery(g);discoveryTimes[t]=Date.now();}saveGroup(g);}catch(_){}finally{discoveryBusy.delete(t);drawGroup(g);}}
     function refreshDiscovery(){if(!document.hidden&&!document.body.classList.contains("has-results"))discoveryGroups.forEach((g,i)=>setTimeout(()=>{if(!document.hidden)refreshGroup(g);},i*350));}
     let personalView='';
-    function renderPersonal(key){const root=$('#personalList');root.replaceChildren();root.hidden=false;personalView=key;const head=document.createElement('div');head.className='personal-head';const h=document.createElement('h3');h.textContent=key==='history'?'Недавно открытые фильмы':'Избранное';const clear=document.createElement('button');clear.type='button';clear.textContent='Очистить';clear.onclick=()=>{if(confirm('Очистить этот список?')&&personalWrite(key,[]))renderPersonal(key);};head.append(h,clear);root.appendChild(head);const list=personalRead(key);if(!list.length){const p=document.createElement('p');p.textContent='Список пока пуст.';root.appendChild(p);return;}const grid=document.createElement('div');grid.className='personal-grid';list.forEach(item=>{const cell=document.createElement('div');cell.className='personal-entry';const b=document.createElement('button');b.type='button';b.dataset.kdbId=item.id;if(typeof item.poster==='string'&&item.poster.startsWith('https://')){const img=document.createElement('img');img.loading='lazy';img.decoding='async';img.alt='';img.src=item.poster;img.onerror=()=>img.remove();b.appendChild(img);}const label=document.createElement('span');label.textContent=item.name||'ID '+item.id;b.appendChild(label);b.onclick=()=>{personalRecord({kinopoisk_id:item.id,name:item.name,poster:item.poster},b);queryInput.value=item.id;stopSmart();searchPlayer();};const remove=document.createElement('button');remove.type='button';remove.textContent='Удалить';remove.onclick=()=>{if(personalWrite(key,personalRead(key).filter(x=>x.id!==item.id)))renderPersonal(key);};cell.append(b,remove);grid.appendChild(cell);});root.appendChild(grid);}
+    function renderPersonal(key){const root=$('#personalList');root.replaceChildren();root.hidden=false;personalView=key;const head=document.createElement('div');head.className='personal-head';const h=document.createElement('h3');h.textContent=key==='history'?'Недавно открытые фильмы':'Избранное';const clear=document.createElement('button');clear.type='button';clear.textContent='Очистить';clear.onclick=()=>{if(confirm('Очистить этот список?')&&personalWrite(key,[]))renderPersonal(key);};head.append(h,clear);root.appendChild(head);const list=personalRead(key).filter(x=>copyrightAllowed(x.id));if(!list.length){const p=document.createElement('p');p.textContent='Список пока пуст.';root.appendChild(p);return;}const grid=document.createElement('div');grid.className='personal-grid';list.forEach(item=>{const cell=document.createElement('div');cell.className='personal-entry';const b=document.createElement('button');b.type='button';b.dataset.kdbId=item.id;if(typeof item.poster==='string'&&item.poster.startsWith('https://')){const img=document.createElement('img');img.loading='lazy';img.decoding='async';img.alt='';img.src=item.poster;img.onerror=()=>img.remove();b.appendChild(img);}const label=document.createElement('span');label.textContent=item.name||'ID '+item.id;b.appendChild(label);b.onclick=()=>{personalRecord({kinopoisk_id:item.id,name:item.name,poster:item.poster},b);queryInput.value=item.id;stopSmart();searchPlayer();};const remove=document.createElement('button');remove.type='button';remove.textContent='Удалить';remove.onclick=()=>{if(personalWrite(key,personalRead(key).filter(x=>x.id!==item.id)))renderPersonal(key);};cell.append(b,remove);grid.appendChild(cell);});root.appendChild(grid);}
     ['history','favorites'].forEach(key=>$('#'+key+'Toggle').onclick=()=>{const root=$('#personalList');if(!root.hidden&&personalView===key){root.hidden=true;personalView='';}else renderPersonal(key);});
-    favoriteCurrent.onclick=()=>{if(!personalCurrent)return;const a=personalRead('favorites'),exists=a.some(x=>x.id===personalCurrent.id);if(personalWrite('favorites',exists?a.filter(x=>x.id!==personalCurrent.id):[personalCurrent,...a].slice(0,100))){personalFavoriteLabel();if(personalView)renderPersonal(personalView);}};
+    favoriteCurrent.onclick=()=>{if(!personalCurrent||!copyrightAllowed(personalCurrent.id))return;const a=personalRead('favorites'),exists=a.some(x=>x.id===personalCurrent.id);if(personalWrite('favorites',exists?a.filter(x=>x.id!==personalCurrent.id):[personalCurrent,...a].slice(0,100))){personalFavoriteLabel();if(personalView)renderPersonal(personalView);}};
     $('#tvModeToggle').onclick=()=>{const u=new URL(location.href);u.searchParams.set('tv',document.body.classList.contains('tv-mode')?'0':'1');location.href=u.href;};
     setTimeout(()=>{const active=document.body.classList.contains('tv-mode');const toggle=$('#tvModeToggle');toggle.textContent=active?'Выключить ТВ режим':'Включить ТВ режим';toggle.setAttribute('aria-pressed',String(active));},0);
     document.addEventListener('keydown',e=>{if(!document.body.classList.contains('tv-mode')||!$('#accessNotice').hidden||!['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key))return;const c=document.activeElement;if(c===queryInput&&e.key==='ArrowRight'){const b=$('#voiceTrigger').hidden?searchButton:$('#voiceTrigger');e.preventDefault();e.stopImmediatePropagation();b.focus();return;}if(c===queryInput&&e.key==='ArrowLeft')return;if(c&&c.closest('#playerSwitcher')&&['ArrowLeft','ArrowRight'].includes(e.key))return;if(c&&c.matches('.player-tab[role=tab]')&&e.key==='ArrowDown'){const f=playerContainer.querySelector('.active iframe[tabindex="0"]');if(f){e.preventDefault();e.stopImmediatePropagation();f.focus();return;}}const candidates=Array.from(document.querySelectorAll('button:not(:disabled),a[href],input,summary,iframe[tabindex="0"]')).filter(b=>b!==c&&b.getClientRects().length&&getComputedStyle(b).visibility!=='hidden');if(!c||c===document.body){queryInput.focus();e.preventDefault();e.stopImmediatePropagation();return;}const r=c.getBoundingClientRect(),horizontal=/Left|Right/.test(e.key),sign=/Left|Up/.test(e.key)?-1:1;let best=null,score=Infinity;for(const b of candidates){const q=b.getBoundingClientRect(),dx=(q.left+q.right-r.left-r.right)/2,dy=(q.top+q.bottom-r.top-r.bottom)/2,primary=(horizontal?dx:dy)*sign,cross=Math.abs(horizontal?dy:dx);if(primary<=5)continue;const overlap=horizontal?Math.min(r.bottom,q.bottom)-Math.max(r.top,q.top):Math.min(r.right,q.right)-Math.max(r.left,q.left);const cost=primary+cross*(overlap>0?0.35:3)+ (overlap>0?0:80);if(cost<score){score=cost;best=b;}}if(best){e.preventDefault();e.stopImmediatePropagation();best.focus();best.scrollIntoView({block:'nearest',inline:'nearest'});}},true);
+    copyrightLoad(true).then(()=>{if(!initialId)refreshDiscovery();});
+    setInterval(()=>{if(!document.hidden)copyrightLoad(true);},30000);
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden)copyrightLoad(true);});
+    window.addEventListener('online',()=>copyrightLoad(true));
+    window.addEventListener('pageshow',e=>{if(e.persisted)copyrightLoad(true);});
     if(!initialId)setTimeout(refreshDiscovery,250);
     setInterval(refreshDiscovery,30000);
     document.addEventListener('visibilitychange',refreshDiscovery);
