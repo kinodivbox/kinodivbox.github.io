@@ -1,72 +1,37 @@
 {
   "type": "pages",
-  "headline": "KinoDivBox Launcher",
+  "headline": "KinoDivBox",
   "restore": true,
+  "cache": false,
+  "action": "link:https://kinodivbox.github.io/msx/custom.html?v=2.3",
   "pages": [
     {
       "items": [
         {
           "type": "default",
+          "id": "launcher",
+          "layout": "0,0,12,3",
+          "label": "Открыть лаунчер",
+          "color": "#72552C",
+          "action": "link:https://kinodivbox.github.io/msx/custom.html?v=2.3"
+        },
+        {
+          "type": "default",
           "id": "kino",
-          "layout": "0,0,12,2",
-          "label": "Кинотеатр",
-          "icon": "#D4AE65:play-circle-outline",
-          "iconSize": "large",
+          "layout": "0,3,6,3",
+          "label": "KinoDivBox",
           "color": "#292218",
-          "action": "link:https://kinodivbox.github.io/?tv=1",
-          "focus": true,
-          "headline": "{txt:#D4AE65:KinoDivBox}",
-          "alignment": "center"
-        },
-        {
-          "type": "space",
-          "layout": "0,2,12,1",
-          "headline": "Другие ресурсы",
-          "alignment": "left",
-          "color": "#09090B"
-        },
-        {
-          "type": "default",
-          "id": "lampa",
-          "layout": "0,3,6,1",
-          "label": "Lampa",
-          "icon": "lightbulb-outline",
-          "iconSize": "small",
-          "color": "#222228",
-          "action": "link:https://lampa.mx/"
-        },
-        {
-          "type": "default",
-          "id": "zona",
-          "layout": "6,3,6,1",
-          "label": "ZONA MX",
-          "icon": "movie",
-          "iconSize": "small",
-          "color": "#222228",
-          "action": "link:https://m.zona.ms/"
+          "action": "link:https://kinodivbox.github.io/msx/custom.html?v=2.3&open=kino"
         },
         {
           "type": "default",
           "id": "youtube",
-          "layout": "0,4,6,2",
+          "layout": "6,3,6,3",
           "label": "YouTube",
-          "icon": "msx-red:play-circle-outline",
-          "iconSize": "large",
-          "color": "#222228",
-          "action": "link:https://www.youtube.com/tv"
-        },
-        {
-          "type": "default",
-          "id": "custom",
-          "layout": "6,4,6,2",
-          "label": "Добавить сайт / Мои сайты",
-          "icon": "#D4AE65:add-circle-outline",
-          "iconSize": "large",
-          "color": "#222228",
-          "action": "link:https://kinodivbox.github.io/msx/custom.html"
+          "color": "#292218",
+          "action": "link:https://kinodivbox.github.io/msx/custom.html?v=2.3&open=youtube"
         }
       ]
     }
-  ],
-  "cache": false
+  ]
 }
