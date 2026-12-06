@@ -307,7 +307,7 @@ html,body,.embed{overflow:hidden}.switcher,.foot{background:#17171c}.switch-btn{
   </span></footer>
 
   </main>
-  <div id="accessGate" class="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle" hidden><div class="gate-card"><div class="gate-icon" aria-hidden="true">⚠</div><h2 id="gateTitle">Разрешите рекламу на KinoDivBox</h2><p>Рекламные элементы скрыты при повторной проверке. Если используется блокировщик рекламы, разрешите рекламу для KinoDivBox и сайта, на котором встроен плеер.</p><p>Не отключайте антивирус или защиту от угроз. При сохранении проблемы: kinodivbox@gmail.com.</p><button id="gateRetry" type="button">↻ Проверить снова</button><p id="gateFeedback" role="status" aria-live="polite"></p></div></div>
+  <div id="accessGate" class="gate" role="dialog" aria-modal="true" aria-labelledby="gateTitle" hidden><div class="gate-card"><div class="gate-icon" aria-hidden="true">⚠</div><h2 id="gateTitle">Разрешите рекламу на KinoDivBox</h2><p>При повторной проверке обнаружены признаки фильтрации рекламы. Если используется блокировщик рекламы, разрешите рекламу для KinoDivBox и сайта, на котором встроен плеер.</p><p>Не отключайте антивирус или защиту от угроз. При сохранении проблемы: kinodivbox@gmail.com.</p><button id="gateRetry" type="button">↻ Проверить снова</button><p id="gateFeedback" role="status" aria-live="polite"></p></div></div>
 
 <script>
 (function(){var q=new URLSearchParams(location.search), tv=q.get('tv'), ua=navigator.userAgent; if(tv==='1'||(tv!=='0'&&/SmartTV|Smart-TV|Tizen|Web0S|webOS|HbbTV|VIDAA|Android TV|GoogleTV|AFT[A-Z]|BRAVIA/i.test(ua)))document.body.classList.add('tv-mode'); if((navigator.connection&&navigator.connection.saveData)||(navigator.deviceMemory&&navigator.deviceMemory<=2))document.body.classList.add('lite-mode');})();
@@ -728,7 +728,7 @@ html,body,.embed{overflow:hidden}.switcher,.foot{background:#17171c}.switch-btn{
     document.addEventListener('fullscreenchange',updateFull);document.addEventListener('webkitfullscreenchange',updateFull);
     document.addEventListener('keydown',e=>{if(blocked){if(['Tab','Escape','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();e.stopImmediatePropagation();gateRetry.focus();}return;}if(isTV && ['Escape','GoBack','BrowserBack'].includes(e.key)&&!document.fullscreenElement&&!document.webkitFullscreenElement){e.preventDefault();focusSources();}},true);
     document.addEventListener('focusin',e=>{if(blocked&&!gate.contains(e.target))gateRetry.focus();});
-    // Smart Anti-AdBlock 2.1 — network failures alone are not proof of ad blocking.
+    // Smart Anti-AdBlock 2.2 — repeated selective network rejection and cosmetic checks.
     const smartAdUrls = [
       'https://www.google.com/favicon.ico',
       'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js',
@@ -746,30 +746,42 @@ html,body,.embed{overflow:hidden}.switcher,.foot{background:#17171c}.switch-btn{
       function hidden(el){if(!document.documentElement.contains(el))return true;const s=getComputedStyle(el);return s.display==='none'||s.visibility==='hidden'||s.visibility==='collapse'||Number(s.opacity)===0||el.offsetWidth===0||el.offsetHeight===0;}
       return smartAdDelay(180).then(()=>{try{return pairs.map(pair=>hidden(pair[0])?null:hidden(pair[1]));}finally{pairs.forEach(pair=>pair.forEach(el=>el.remove()));}});
     }
-    function smartAdVerdict(a,b,net){
-      const confirmed=a.some((v,i)=>v===true&&b[i]===true);
-      if(confirmed)return 'blocked';
-      if(a.some(v=>v!==false)||b.some(v=>v!==false)||!net||net.some(v=>v!==true))return 'uncertain';
-      return 'clear';
+    function smartAdVerdict(a,b,first,second){
+      if(a.some((v,i)=>v===true&&b[i]===true))return {state:'blocked',reason:'cosmetic',count:0};
+      // A timeout is not equivalent to a rejected request. Require the same two
+      // or more ad endpoints to reject on both rounds, with a working control.
+      const count=first&&second&&first[0]==='ok'&&second[0]==='ok'
+        ? first.slice(1).filter((v,i)=>v==='rejected'&&second[i+1]==='rejected').length : 0;
+      if(count>=2)return {state:'blocked',reason:'network',count};
+      if(a.some(v=>v!==false)||b.some(v=>v!==false)||!second||second.some(v=>v!=='ok'))return {state:'uncertain',reason:'inconclusive',count};
+      return {state:'clear',reason:'clear',count};
     }
     function smartAdRequest(url,ms){return new Promise(resolve=>{
       let done=false;const c=typeof AbortController==='function'?new AbortController():null;
       function finish(v){if(done)return;done=true;clearTimeout(timer);resolve(v);}
-      const timer=setTimeout(()=>{if(c)c.abort();finish(false);},ms);
-      try{const opts={mode:'no-cors',cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'};if(c)opts.signal=c.signal;
-        fetch(url+'?kdb='+Date.now()+'-'+Math.random().toString(36).slice(2),opts).then(()=>finish(true),()=>finish(false));
-      }catch(_){finish(false);}
+      const timer=setTimeout(()=>{finish('timeout');if(c)c.abort();},ms);
+      try{const opts={mode:'no-cors',cache:'no-store',credentials:'omit',referrerPolicy:'strict-origin-when-cross-origin'};if(c)opts.signal=c.signal;
+        fetch(url+'?kdb='+Date.now()+'-'+Math.random().toString(36).slice(2),opts).then(()=>finish('ok'),()=>finish('rejected'));
+      }catch(_){finish('rejected');}
     });}
-    async function smartAdRun(){
-      const a=await smartAdSample(), b=await smartAdSample();
-      if(smartAdVerdict(a,b,null)==='blocked')return {state:'blocked',text:'Рекламные элементы скрыты в двух последовательных проверках. Причина может быть в фильтре рекламы; антивирус отключать не нужно.'};
-      let net=await Promise.all(smartAdUrls.map(u=>smartAdRequest(u,3500)));
-      let repeated=false;
-      if(net.some(v=>!v)){repeated=true;await smartAdDelay(250);net=await Promise.all(smartAdUrls.map(u=>smartAdRequest(u,7000)));}
-      const c=await smartAdSample();
-      const state=smartAdVerdict(b,c,net);
-      const text='Контрольное соединение: '+(net[0]?'доступно':'нет ответа')+'. Рекламные адреса: '+net.slice(1).filter(Boolean).length+' из 4 ответили. '+(repeated?'Выполнена повторная проверка. ':'')+(state==='blocked'?'Рекламные элементы скрыты повторно.':state==='uncertain'?'Причина не подтверждена; это не доказательство блокировки.':'Проверка завершена.');
-      return {state,text};
+    async function smartAdRun(isCurrent=()=>true){
+      const cancelled={state:'cancelled',text:''};
+      if(!isCurrent())return cancelled;
+      const a=await smartAdSample();if(!isCurrent())return cancelled;
+      const b=await smartAdSample();if(!isCurrent())return cancelled;
+      if(smartAdVerdict(a,b,null,null).state==='blocked')return {state:'blocked',text:'Рекламные элементы скрыты в двух последовательных проверках. Не отключайте антивирус.'};
+      const first=await Promise.all(smartAdUrls.map(u=>smartAdRequest(u,3500)));
+      if(!isCurrent())return cancelled;
+      let second=first, repeated=false;
+      if(first.some(v=>v!=='ok')){
+        repeated=true;await smartAdDelay(250);if(!isCurrent())return cancelled;
+        second=await Promise.all(smartAdUrls.map(u=>smartAdRequest(u,7000)));
+      }
+      if(!isCurrent())return cancelled;
+      const c=await smartAdSample();if(!isCurrent())return cancelled;
+      const verdict=smartAdVerdict(b,c,repeated?first:null,second);
+      const text='Контрольное соединение: '+(second[0]==='ok'?'доступно':'нет ответа')+'. Рекламные адреса: '+second.slice(1).filter(v=>v==='ok').length+' из 4 ответили. '+(repeated?'Выполнена повторная проверка. ':'')+(verdict.reason==='network'?'Повторно отклонены запросы к '+verdict.count+' рекламным адресам при доступном контрольном соединении. Возможна фильтрация рекламы.':verdict.reason==='cosmetic'?'Рекламные элементы скрыты повторно.':verdict.state==='uncertain'?'Причина не подтверждена; это не доказательство блокировки.':'Проверка завершена.');
+      return {state:verdict.state,text};
     }
     function smartAdDiagnostic(result){
       const box=document.getElementById('smartAdNotice'), text=document.getElementById('smartAdText');
