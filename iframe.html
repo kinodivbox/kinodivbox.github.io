@@ -335,6 +335,41 @@ html,body,.embed{overflow:hidden}.switcher,.foot{background:#17171c}.switch-btn{
     let interacted = false;
     if(options.get('theme')==='transparent')document.body.classList.add('transparent');
     function report(status,name){try{const origin=new URL(options.get('parentOrigin')||'');if(origin.protocol==='https:' && origin.origin===options.get('parentOrigin') && window.parent!==window)window.parent.postMessage({type:'kinodivbox:status',status:status,player:name||null,id:currentId},origin.origin);}catch(e){}}
+    // Copyright Control 1.0 — shared policy, checked before playback.
+    let copyrightIds = new Set(), copyrightReady = false, copyrightTime = 0, copyrightPending = null;
+    function copyrightKey(id){return String(id == null ? '' : id).trim().replace(/^0+(?=\d)/,'');}
+    function copyrightAllowed(id){return copyrightReady && /^\d{1,10}$/.test(String(id)) && !copyrightIds.has(copyrightKey(id));}
+    function copyrightLoad(force=false){
+      if(copyrightPending)return copyrightPending;
+      if(!force && copyrightReady && Date.now()-copyrightTime<5000)return Promise.resolve(true);
+      const task=(async()=>{
+        const wasReady=copyrightReady, previous=Array.from(copyrightIds).sort().join(',');
+        let timer; const controller=typeof AbortController!=='undefined'?new AbortController():null;
+        try{
+          const response=await Promise.race([ (async()=>{
+            const r=await fetch('/blocked.json?kdb_policy='+Date.now()+'-'+Math.random().toString(36).slice(2),{cache:'no-store',...(controller?{signal:controller.signal}:{})});
+            if(!r.ok)throw Error('HTTP '+r.status); return r.json();
+          })(),new Promise((_,reject)=>{timer=setTimeout(()=>{if(controller)controller.abort();reject(Error('Policy timeout'));},7000);})]);
+          if(!response||!Array.isArray(response.blocked)||!response.blocked.every(id=>typeof id==='string'&&/^\d{1,10}$/.test(id)))throw Error('Invalid policy');
+          copyrightIds=new Set(response.blocked.map(copyrightKey));copyrightReady=true;copyrightTime=Date.now();
+        }catch(e){copyrightReady=false;console.warn('Copyright Control: policy unavailable',e);}
+        finally{clearTimeout(timer);}
+        if(wasReady!==copyrightReady||previous!==Array.from(copyrightIds).sort().join(','))copyrightChanged();
+        return copyrightReady;
+      })();
+      copyrightPending=task.finally(()=>{copyrightPending=null;});return copyrightPending;
+    }
+    function copyrightText(){return copyrightReady?'Доступ к данному материалу ограничен администрацией KinoDivBox. По вопросам ограничения: kinodivbox@gmail.com.':'Не удалось проверить список ограничений. Повторите попытку позже.';}
+    function copyrightDeny(){
+      ++currentRequest;clearPlayer();switcher.replaceChildren();switcher.hidden=true;
+      setState('!',copyrightReady?'Контент недоступен':'Проверка ограничений недоступна',copyrightText(),true);
+      footStatus.textContent=copyrightReady?'Доступ ограничен':'Проверка недоступна';
+      report(copyrightReady?'copyright-blocked':'copyright-unavailable');
+      if(isTV&&!blocked)retryButton.focus();
+    }
+    function copyrightChanged(){
+      if(currentId&&!copyrightAllowed(currentId))copyrightDeny();
+    }
     let currentId = '';
     let currentRequest = 0;
     /*
@@ -471,6 +506,7 @@ html,body,.embed{overflow:hidden}.switcher,.foot{background:#17171c}.switch-btn{
 
     function showPlayer(src, name, button) {
       if (blocked || !accessReady) return;
+      if(!copyrightAllowed(currentId)){copyrightDeny();return;}
       const safeSrc = safeHttpUrl(src);
 
       if (!safeSrc) {
@@ -567,6 +603,10 @@ html,body,.embed{overflow:hidden}.switcher,.foot{background:#17171c}.switch-btn{
         return;
       }
 
+      setState('…','Проверяем ограничения','Проверяем доступность материала…');
+      await copyrightLoad(true);
+      if(requestNumber!==currentRequest || blocked)return;
+      if(!copyrightAllowed(id)){copyrightDeny();return;}
       setState('…', 'Загружаем источники', 'Подготавливаем доступные варианты просмотра…');
       footStatus.textContent = 'Подготовка источников';
 
@@ -601,7 +641,7 @@ html,body,.embed{overflow:hidden}.switcher,.foot{background:#17171c}.switch-btn{
       if (firstButton) firstButton.click();
 
       async function loadHDVB() {
-        if (hdvbLoading || requestNumber !== currentRequest) return;
+        if (hdvbLoading || requestNumber !== currentRequest || !copyrightAllowed(id)) return;
         hdvbLoading = true;
         const button = buttons.get('HDVB');
         button.disabled = true;
@@ -690,6 +730,10 @@ html,body,.embed{overflow:hidden}.switcher,.foot{background:#17171c}.switch-btn{
     function test(url){return new Promise(resolve=>{let done=false;const c=typeof AbortController!=='undefined'?new AbortController():null;const finish=v=>{if(done)return;done=true;clearTimeout(timer);resolve(v);};const timer=setTimeout(()=>{if(c)c.abort();finish(false);},3500);try{fetch(url,{mode:'no-cors',cache:'no-store',...(c?{signal:c.signal}:{})}).then(()=>finish(true),()=>finish(false));}catch(_){finish(false);}});}
     function probeAccess(){if(probePromise)return probePromise;probePromise=(async()=>{const stamp='?kdb='+Date.now();const results=await Promise.all(['https://www.google.com/favicon.ico','https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js','https://www.googletagservices.com/tag/js/gpt.js','https://securepubads.g.doubleclick.net/tag/js/gpt.js','https://googleads.g.doubleclick.net/pagead/id'].map(u=>test(u+stamp)));if(results[0])networkBlocked=results.slice(1).some(v=>!v);applyAccess(networkBlocked||baitBlocked());return !blocked;})().finally(()=>{probePromise=null;});return probePromise;}
     gateRetry.addEventListener('click',async()=>{if(gateRetry.getAttribute('aria-disabled')==='true')return;gateRetry.setAttribute('aria-disabled','true');gateRetry.textContent='Проверяем…';gateFeedback.textContent='Проверяем доступность просмотра…';try{const ok=await probeAccess();gateFeedback.textContent=ok?'Просмотр доступен.':'Блокировка всё ещё обнаружена.';}catch(_){gateFeedback.textContent='Не удалось завершить проверку.';}finally{gateRetry.removeAttribute('aria-disabled');gateRetry.textContent='↻ Проверить снова';}});
+    setInterval(()=>{if(initialId&&!document.hidden)copyrightLoad(true);},30000);
+    document.addEventListener('visibilitychange',()=>{if(initialId&&!document.hidden)copyrightLoad(true);});
+    window.addEventListener('online',()=>{if(initialId)copyrightLoad(true);});
+    window.addEventListener('pageshow',e=>{if(initialId&&e.persisted)copyrightLoad(true);});
     if(initialId){setState('…','Подготовка плеера','Проверяем доступность просмотра…');probeAccess();setInterval(()=>{if(!document.hidden&&!blocked)probeAccess();},15000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)probeAccess();});}else{accessReady=true;buildPlayers('');}
   })();
 
