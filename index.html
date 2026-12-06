@@ -247,7 +247,7 @@ html[data-kdb-theme="violet"]{--bg:#181622;--ink:#f8f6ff;--muted:#c5bfd8;--accen
     <div class="access-symbol" aria-hidden="true">!</div>
     <div class="access-kicker">KINODIVBOX</div>
     <h2 id="accessTitle">Разрешите рекламу для просмотра</h2>
-    <p id="accessDescription">Рекламные элементы скрыты при повторной проверке. Если используется блокировщик рекламы, разрешите рекламу для этого сайта.</p>
+    <p id="accessDescription">При повторной проверке обнаружены признаки фильтрации рекламы. Если используется блокировщик рекламы, разрешите рекламу для этого сайта.</p>
     <div class="access-steps">Не отключайте антивирус, веб-защиту или защиту от угроз. Если предупреждение сохраняется, обратитесь в поддержку: kinodivbox@gmail.com.</div>
     <button type="button" class="category-refresh" id="accessRetry"><span aria-hidden="true">↻</span> Проверить снова</button>
     <p id="accessFeedback" role="status" aria-live="polite">Просмотр временно недоступен. Поиск и каталоги доступны.</p>
@@ -378,7 +378,7 @@ html[data-kdb-theme="violet"]{--bg:#181622;--ink:#f8f6ff;--muted:#c5bfd8;--accen
       if(copyrightReady && !document.body.classList.contains('has-results'))refreshDiscovery();
     }
     let activeSearchToken = 0;
-    // Smart Anti-AdBlock 2.1 — network failures alone are not proof of ad blocking.
+    // Smart Anti-AdBlock 2.2 — repeated selective network rejection and cosmetic checks.
     const smartAdUrls = [
       'https://www.google.com/favicon.ico',
       'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js',
@@ -396,38 +396,42 @@ html[data-kdb-theme="violet"]{--bg:#181622;--ink:#f8f6ff;--muted:#c5bfd8;--accen
       function hidden(el){if(!document.documentElement.contains(el))return true;const s=getComputedStyle(el);return s.display==='none'||s.visibility==='hidden'||s.visibility==='collapse'||Number(s.opacity)===0||el.offsetWidth===0||el.offsetHeight===0;}
       return smartAdDelay(180).then(()=>{try{return pairs.map(pair=>hidden(pair[0])?null:hidden(pair[1]));}finally{pairs.forEach(pair=>pair.forEach(el=>el.remove()));}});
     }
-    function smartAdVerdict(a,b,net){
-      const confirmed=a.some((v,i)=>v===true&&b[i]===true);
-      if(confirmed)return 'blocked';
-      if(a.some(v=>v!==false)||b.some(v=>v!==false)||!net||net.some(v=>v!==true))return 'uncertain';
-      return 'clear';
+    function smartAdVerdict(a,b,first,second){
+      if(a.some((v,i)=>v===true&&b[i]===true))return {state:'blocked',reason:'cosmetic',count:0};
+      // A timeout is not equivalent to a rejected request. Require the same two
+      // or more ad endpoints to reject on both rounds, with a working control.
+      const count=first&&second&&first[0]==='ok'&&second[0]==='ok'
+        ? first.slice(1).filter((v,i)=>v==='rejected'&&second[i+1]==='rejected').length : 0;
+      if(count>=2)return {state:'blocked',reason:'network',count};
+      if(a.some(v=>v!==false)||b.some(v=>v!==false)||!second||second.some(v=>v!=='ok'))return {state:'uncertain',reason:'inconclusive',count};
+      return {state:'clear',reason:'clear',count};
     }
     function smartAdRequest(url,ms){return new Promise(resolve=>{
       let done=false;const c=typeof AbortController==='function'?new AbortController():null;
       function finish(v){if(done)return;done=true;clearTimeout(timer);resolve(v);}
-      const timer=setTimeout(()=>{if(c)c.abort();finish(false);},ms);
-      try{const opts={mode:'no-cors',cache:'no-store',credentials:'omit',referrerPolicy:'no-referrer'};if(c)opts.signal=c.signal;
-        fetch(url+'?kdb='+Date.now()+'-'+Math.random().toString(36).slice(2),opts).then(()=>finish(true),()=>finish(false));
-      }catch(_){finish(false);}
+      const timer=setTimeout(()=>{finish('timeout');if(c)c.abort();},ms);
+      try{const opts={mode:'no-cors',cache:'no-store',credentials:'omit',referrerPolicy:'strict-origin-when-cross-origin'};if(c)opts.signal=c.signal;
+        fetch(url+'?kdb='+Date.now()+'-'+Math.random().toString(36).slice(2),opts).then(()=>finish('ok'),()=>finish('rejected'));
+      }catch(_){finish('rejected');}
     });}
     async function smartAdRun(isCurrent=()=>true){
       const cancelled={state:'cancelled',text:''};
       if(!isCurrent())return cancelled;
-      const a=await smartAdSample();
+      const a=await smartAdSample();if(!isCurrent())return cancelled;
+      const b=await smartAdSample();if(!isCurrent())return cancelled;
+      if(smartAdVerdict(a,b,null,null).state==='blocked')return {state:'blocked',text:'Рекламные элементы скрыты в двух последовательных проверках. Не отключайте антивирус.'};
+      const first=await Promise.all(smartAdUrls.map(u=>smartAdRequest(u,3500)));
       if(!isCurrent())return cancelled;
-      const b=await smartAdSample();
+      let second=first, repeated=false;
+      if(first.some(v=>v!=='ok')){
+        repeated=true;await smartAdDelay(250);if(!isCurrent())return cancelled;
+        second=await Promise.all(smartAdUrls.map(u=>smartAdRequest(u,7000)));
+      }
       if(!isCurrent())return cancelled;
-      if(smartAdVerdict(a,b,null)==='blocked')return {state:'blocked',text:'Рекламные элементы скрыты в двух последовательных проверках. Причина может быть в фильтре рекламы; антивирус отключать не нужно.'};
-      let net=await Promise.all(smartAdUrls.map(u=>smartAdRequest(u,3500)));
-      let repeated=false;
-      if(!isCurrent())return cancelled;
-      if(net.some(v=>!v)){repeated=true;await smartAdDelay(250);if(!isCurrent())return cancelled;net=await Promise.all(smartAdUrls.map(u=>smartAdRequest(u,7000)));}
-      if(!isCurrent())return cancelled;
-      const c=await smartAdSample();
-      if(!isCurrent())return cancelled;
-      const state=smartAdVerdict(b,c,net);
-      const text='Контрольное соединение: '+(net[0]?'доступно':'нет ответа')+'. Рекламные адреса: '+net.slice(1).filter(Boolean).length+' из 4 ответили. '+(repeated?'Выполнена повторная проверка. ':'')+(state==='blocked'?'Рекламные элементы скрыты повторно.':state==='uncertain'?'Причина не подтверждена; это не доказательство блокировки.':'Проверка завершена.');
-      return {state,text};
+      const c=await smartAdSample();if(!isCurrent())return cancelled;
+      const verdict=smartAdVerdict(b,c,repeated?first:null,second);
+      const text='Контрольное соединение: '+(second[0]==='ok'?'доступно':'нет ответа')+'. Рекламные адреса: '+second.slice(1).filter(v=>v==='ok').length+' из 4 ответили. '+(repeated?'Выполнена повторная проверка. ':'')+(verdict.reason==='network'?'Повторно отклонены запросы к '+verdict.count+' рекламным адресам при доступном контрольном соединении. Возможна фильтрация рекламы.':verdict.reason==='cosmetic'?'Рекламные элементы скрыты повторно.':verdict.state==='uncertain'?'Причина не подтверждена; это не доказательство блокировки.':'Проверка завершена.');
+      return {state:verdict.state,text};
     }
     // Cinema-only ad check. No probes or gate on the search/home screen.
     let adEpoch=0, adRequest=0, adPending=null, adLast=0, adWanted=null, adOpened=null;
