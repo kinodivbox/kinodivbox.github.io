@@ -1,5 +1,5 @@
 {
   "name": "KinoDivBox Launcher",
-  "version": "2.0.0",
-  "parameter": "content:https://kinodivbox.github.io/msx/launcher.json"
+  "version": "2.3.0",
+  "parameter": "content:https://kinodivbox.github.io/msx/launcher.json?v=2.3"
 }
