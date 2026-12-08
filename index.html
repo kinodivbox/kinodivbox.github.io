@@ -257,6 +257,37 @@ html[data-kdb-theme=aurora] #catalogPanel{background:var(--aurora-panel);border-
 @media(max-width:540px){#catalogPanel .catalog60-button{min-height:44px;font-size:13px;padding:8px 10px}.catalog60-chips{gap:6px}}
 </style>
 
+<style id="searchAlignment72">
+/* Beta 7.2: one horizontal control row on desktop, mobile and Smart TV.
+   Explicit margins are intentional for older TV browsers without flex-gap. */
+#searchForm{display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;gap:0;min-width:0}
+#searchForm .search-icon{flex:0 0 auto;margin-right:10px}
+#searchForm .query-field{flex:1 1 0;min-width:0;margin-right:12px}
+#searchForm .search-actions{display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;justify-content:flex-end;flex:0 0 auto;width:auto;gap:0;min-width:0}
+#searchForm #voiceTrigger.btn.voice-trigger,#searchForm #searchButton.btn{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;align-self:center;flex:0 0 auto;height:48px;min-height:48px;max-height:48px;border-radius:12px;margin:0;line-height:1.2}
+#searchForm #voiceTrigger.btn.voice-trigger{width:48px;min-width:48px;padding:0!important}
+#searchForm #voiceTrigger.btn.voice-trigger[hidden]{display:none!important}
+#searchForm #voiceTrigger.btn.voice-trigger:hover{transform:none}
+#searchForm #searchButton.btn{width:auto;min-width:92px;padding:0 18px;white-space:nowrap}
+#searchForm #voiceTrigger:not([hidden]) + #searchButton{margin-left:10px}
+@media(max-width:540px){
+ #searchForm .search-icon{margin-right:6px}
+ #searchForm .query-field{margin-right:8px}
+ #searchForm #voiceTrigger.btn.voice-trigger,#searchForm #searchButton.btn{height:44px;min-height:44px;max-height:44px;border-radius:11px}
+ #searchForm #voiceTrigger.btn.voice-trigger{width:44px;min-width:44px}
+ #searchForm #searchButton.btn{min-width:72px;padding:0 12px}
+ #searchForm #voiceTrigger:not([hidden]) + #searchButton{margin-left:8px}
+}
+@media(max-width:360px){
+ #searchForm .search-icon{margin-right:4px;font-size:20px}
+ #searchForm .query-field{margin-right:6px}
+ #searchForm #searchButton.btn{min-width:64px;padding:0 9px;font-size:14px}
+ #searchForm #voiceTrigger:not([hidden]) + #searchButton{margin-left:6px}
+}
+.tv-mode #searchForm #voiceTrigger.btn.voice-trigger,.tv-mode #searchForm #searchButton.btn{height:56px;min-height:56px;max-height:56px}
+.tv-mode #searchForm #voiceTrigger.btn.voice-trigger{width:56px;min-width:56px}
+@media(max-width:540px){.tv-mode #searchForm #voiceTrigger.btn.voice-trigger,.tv-mode #searchForm #searchButton.btn{height:48px;min-height:48px;max-height:48px}.tv-mode #searchForm #voiceTrigger.btn.voice-trigger{width:48px;min-width:48px}.tv-mode #searchForm #searchButton.btn{font-size:14px}}
+</style>
 </head>
 <body>
   <header class="shell topbar">
