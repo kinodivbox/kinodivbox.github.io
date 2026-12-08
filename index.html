@@ -110,7 +110,7 @@ body:not(.has-results) #catalogWrap{margin-top:14px}
 .discovery-grid{gap:12px}.discovery-copy{padding:8px}.discovery-copy strong{font-size:14px}
 .seo-panel{max-width:980px;margin-top:24px;padding:18px 22px}.seo-panel p{max-width:760px;margin:8px auto;line-height:1.65}.seo-panel h2{margin:0 0 8px}
 @media(max-width:700px){body:not(.has-results) .hero{width:94%;padding:14px 10px}body:not(.has-results) .topbar{padding:8px 0}.discovery-grid{gap:8px}.discovery-group{margin-top:10px}}
-</style><meta name="application-version" content="6.0.0-beta.7"><style>.tv-mode .player-tab:focus{outline:3px solid white;outline-offset:3px}.tv-controls{display:none}.tv-mode .tv-controls{display:flex;justify-content:center;gap:8px;margin:6px 0}.tv-controls button{background:#17181d;color:var(--accent);border:1px solid var(--line);border-radius:5px;padding:8px 16px}.access-notice{padding:12px;border:1px solid var(--line);border-radius:6px;color:var(--muted);font-size:13px;margin:12px auto}.access-notice button{margin-left:8px}.access-notice[hidden]{display:none!important}.has-results .access-notice{position:fixed;top:8px;left:5%;width:90%;z-index:20;background:#17181d}.discovery-poster img{display:block}</style><style>.category-refresh{background:#17181d;color:var(--accent);border:1px solid var(--line);border-radius:6px;padding:7px 12px}.category-refresh:disabled{opacity:.55}.category-refresh:focus-visible{outline:2px solid var(--accent)}</style><style>body:not(.has-results) .hero{display:block;padding:clamp(14px,3vw,36px);min-height:0;background:linear-gradient(150deg,#19171a,#101116 45%);overflow:visible}.hero-content{width:100%;max-width:none}.search-card{max-width:none;width:100%}.catalog-wrap{border-top:1px solid var(--line);padding-top:24px;text-align:left}.discovery-grid,#smartResults{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}.discovery-copy strong,.smart-item strong{white-space:normal;overflow-wrap:anywhere;line-height:1.35;display:block;-webkit-line-clamp:unset}.discovery-copy{min-height:72px}.smart-item{min-width:0}.smart-item img,.smart-poster{width:100%;aspect-ratio:2/3;object-fit:cover;height:auto}.footer{margin-top:24px;padding:16px 0}.has-results #catalogWrap{display:none!important}.discovery-group:focus-within{scroll-margin:20px}@media(max-width:1000px){.discovery-grid,#smartResults{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:650px){.discovery-grid,#smartResults{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}}@media(max-width:420px){.discovery-grid,#smartResults{grid-template-columns:repeat(2,minmax(0,1fr))}}.tv-mode .discovery-grid,.tv-mode #smartResults{grid-template-columns:repeat(5,minmax(0,1fr))}</style><style>
+</style><meta name="application-version" content="6.0.0-beta.7.1"><style>.tv-mode .player-tab:focus{outline:3px solid white;outline-offset:3px}.tv-controls{display:none}.tv-mode .tv-controls{display:flex;justify-content:center;gap:8px;margin:6px 0}.tv-controls button{background:#17181d;color:var(--accent);border:1px solid var(--line);border-radius:5px;padding:8px 16px}.access-notice{padding:12px;border:1px solid var(--line);border-radius:6px;color:var(--muted);font-size:13px;margin:12px auto}.access-notice button{margin-left:8px}.access-notice[hidden]{display:none!important}.has-results .access-notice{position:fixed;top:8px;left:5%;width:90%;z-index:20;background:#17181d}.discovery-poster img{display:block}</style><style>.category-refresh{background:#17181d;color:var(--accent);border:1px solid var(--line);border-radius:6px;padding:7px 12px}.category-refresh:disabled{opacity:.55}.category-refresh:focus-visible{outline:2px solid var(--accent)}</style><style>body:not(.has-results) .hero{display:block;padding:clamp(14px,3vw,36px);min-height:0;background:linear-gradient(150deg,#19171a,#101116 45%);overflow:visible}.hero-content{width:100%;max-width:none}.search-card{max-width:none;width:100%}.catalog-wrap{border-top:1px solid var(--line);padding-top:24px;text-align:left}.discovery-grid,#smartResults{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}.discovery-copy strong,.smart-item strong{white-space:normal;overflow-wrap:anywhere;line-height:1.35;display:block;-webkit-line-clamp:unset}.discovery-copy{min-height:72px}.smart-item{min-width:0}.smart-item img,.smart-poster{width:100%;aspect-ratio:2/3;object-fit:cover;height:auto}.footer{margin-top:24px;padding:16px 0}.has-results #catalogWrap{display:none!important}.discovery-group:focus-within{scroll-margin:20px}@media(max-width:1000px){.discovery-grid,#smartResults{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:650px){.discovery-grid,#smartResults{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}}@media(max-width:420px){.discovery-grid,#smartResults{grid-template-columns:repeat(2,minmax(0,1fr))}}.tv-mode .discovery-grid,.tv-mode #smartResults{grid-template-columns:repeat(5,minmax(0,1fr))}</style><style>
 .discovery-card{border-radius:12px;transition:border-color .18s,box-shadow .18s;background:linear-gradient(160deg,#1b1b20,#111216)}
 .discovery-card:focus-visible{outline:2px solid #e8c67f;outline-offset:3px;box-shadow:0 0 16px #d4ae6540}
 @media(hover:hover){.discovery-card:hover{box-shadow:0 0 18px #d4ae6533;border-color:#d4ae65}}
@@ -325,6 +325,7 @@ html[data-kdb-theme=aurora] #catalogPanel{background:var(--aurora-panel);border-
         </div>
         <div id="playerSwitcher" role="tablist" aria-label="Выбор видеоплеера"></div>
       </div>
+      <div id="connectionRecovery" hidden role="status" aria-live="polite" style="padding:16px;text-align:center;border:1px solid #d4ae6544;border-radius:12px;margin:12px auto;background:var(--aurora-panel,#17171c);color:inherit"><strong>Восстанавливаем соединение…</strong><p id="connectionRecoveryText">Ожидаем восстановления подключения и повторной проверки ограничений.</p><button id="connectionRetry" type="button" class="category-refresh">↻ Повторить проверку</button></div>
       <div id="cinemaAdChecking" hidden role="status" aria-live="polite">Проверяем доступность рекламы перед просмотром…</div>
 <div class="access-notice" id="accessNotice" hidden role="region" aria-labelledby="accessTitle" aria-describedby="accessDescription">
   <div class="access-panel">
@@ -428,10 +429,68 @@ html[data-kdb-theme=aurora] #catalogPanel{background:var(--aurora-panel);border-
     const playerSwitcher = $("#playerSwitcher");
     // Copyright Control 1.0 — shared policy, checked before playback.
     let copyrightIds = new Set(), copyrightReady = false, copyrightTime = 0, copyrightPending = null;
+    // Beta 7.1 — keep the cinema session, but unload all frames until policy is verified again.
+    let copyrightRecovery=null, copyrightRetryTimer=null;
+    const copyrightRetryDelays=[1000,3000,7000,15000,30000];
+    function copyrightRecoveryReset(){
+      clearTimeout(copyrightRetryTimer);copyrightRetryTimer=null;copyrightRecovery=null;
+      $('#connectionRecovery').hidden=true;
+    }
+    function copyrightScheduleRetry(){
+      if(!copyrightRecovery||copyrightRetryTimer!==null||document.hidden||navigator.onLine===false)return;
+      const state=copyrightRecovery, delay=copyrightRetryDelays[Math.min(state.attempt++,copyrightRetryDelays.length-1)];
+      copyrightRetryTimer=setTimeout(()=>{copyrightRetryTimer=null;if(copyrightRecovery===state)copyrightLoad(true);},delay);
+    }
+    function copyrightSuspend(){
+      if(!copyrightCurrent)return;
+      if(!copyrightRecovery){
+        const cinema=cinemaAdActive();
+        const index=adWanted!==null?adWanted:adOpened;
+        if(!cinema){++activeSearchToken;if(pendingController)pendingController.abort();pendingController=null;}
+        copyrightRecovery={id:copyrightCurrent,token:activeSearchToken,cinema,index,attempt:0};
+        ++adEpoch;++adRequest;adPending=null;adLast=0;adResult={state:'idle',text:''};
+        cinemaAdStopFrames();
+        $('#accessNotice').hidden=true;$('#smartAdNotice').hidden=true;$('#cinemaAdChecking').hidden=true;
+        $('#accessRetry').disabled=false;$('#accessRetry').textContent='↻ Проверить снова';
+        $('#smartAdRetry').disabled=false;$('#smartAdRetry').textContent='Проверить снова';
+        playerContainer.hidden=true;
+      }
+      const message=navigator.onLine===false?'Соединение потеряно. Ожидаем восстановления подключения…':'Не удалось проверить ограничения. Повторяем проверку автоматически…';
+      $('#connectionRecoveryText').textContent=message;
+      $('#connectionRecovery').hidden=!copyrightRecovery.cinema;
+      setLoading(false);setStatus('loading','Восстанавливаем соединение…',message);
+      copyrightScheduleRetry();
+    }
+    function copyrightRecover(){
+      const state=copyrightRecovery;
+      if(!state)return;
+      if(!copyrightReady){copyrightScheduleRetry();return;}
+      if(document.hidden)return;
+      if(state.id!==copyrightCurrent||state.token!==activeSearchToken){copyrightRecoveryReset();return;}
+      if(!copyrightAllowed(state.id)){copyrightDeny();return;}
+      copyrightRecoveryReset();
+      if(!state.cinema||!cinemaAdActive()){
+        queryInput.value=state.id;searchPlayer();return;
+      }
+      setStatus('success','Соединение восстановлено','Проверка ограничений завершена. Восстанавливаем выбранный источник.');
+      if(state.index!==null&&playerContainer.children[state.index]&&!playerContainer.children[state.index].classList.contains('kdb-pending'))activatePlayer(state.index,true);
+      else probeAccess(true); // TV mode: preserve manual selection if playback was not opened.
+    }
+    function copyrightConnectionCheck(){
+      if(document.hidden)return;
+      clearTimeout(copyrightRetryTimer);copyrightRetryTimer=null;
+      copyrightLoad(true);
+    }
+    function copyrightConnectionLost(){
+      const wasReady=copyrightReady;copyrightReady=false;
+      clearTimeout(copyrightRetryTimer);copyrightRetryTimer=null;
+      if(wasReady)copyrightChanged();else if(copyrightCurrent)copyrightSuspend();
+    }
     function copyrightKey(id){return String(id == null ? '' : id).trim().replace(/^0+(?=\d)/,'');}
     function copyrightAllowed(id){return copyrightReady && /^\d{1,10}$/.test(String(id)) && !copyrightIds.has(copyrightKey(id));}
     function copyrightLoad(force=false){
       if(copyrightPending)return copyrightPending;
+      if(navigator.onLine===false){copyrightConnectionLost();return Promise.resolve(false);}
       if(!force && copyrightReady && Date.now()-copyrightTime<5000)return Promise.resolve(true);
       const task=(async()=>{
         const wasReady=copyrightReady, previous=Array.from(copyrightIds).sort().join(',');
@@ -442,17 +501,19 @@ html[data-kdb-theme=aurora] #catalogPanel{background:var(--aurora-panel);border-
             if(!r.ok)throw Error('HTTP '+r.status); return r.json();
           })(),new Promise((_,reject)=>{timer=setTimeout(()=>{if(controller)controller.abort();reject(Error('Policy timeout'));},7000);})]);
           if(!response||!Array.isArray(response.blocked)||!response.blocked.every(id=>typeof id==='string'&&/^\d{1,10}$/.test(id)))throw Error('Invalid policy');
+          if(navigator.onLine===false)throw Error('Offline');
           copyrightIds=new Set(response.blocked.map(copyrightKey));copyrightReady=true;copyrightTime=Date.now();
         }catch(e){copyrightReady=false;console.warn('Copyright Control: policy unavailable',e);}
         finally{clearTimeout(timer);}
         if(wasReady!==copyrightReady||previous!==Array.from(copyrightIds).sort().join(','))copyrightChanged();
         return copyrightReady;
       })();
-      copyrightPending=task.finally(()=>{copyrightPending=null;});return copyrightPending;
+      copyrightPending=task.finally(()=>{copyrightPending=null;copyrightRecover();});return copyrightPending;
     }
     function copyrightText(){return copyrightReady?'Доступ к данному материалу ограничен администрацией KinoDivBox. По вопросам ограничения: kinodivbox@gmail.com.':'Не удалось проверить список ограничений. Повторите попытку позже.';}
     let copyrightCurrent=null;
     function copyrightDeny(){
+      if(!copyrightReady&&copyrightCurrent){copyrightSuspend();return;}
       const title=copyrightReady?'Контент недоступен':'Проверка ограничений недоступна';
       const message=copyrightText();returnToSearch();personalCurrent=null;setStatus('error',title,message);
     }
@@ -546,7 +607,7 @@ html[data-kdb-theme=aurora] #catalogPanel{background:var(--aurora-panel);border-
       adOpened=null;
     }
     function cinemaAdRender(result){
-      if(!cinemaAdActive())return false;
+      if(!cinemaAdActive()||copyrightRecovery)return false;
       const blocked=result.state==='blocked';
       const notice=$('#accessNotice');const wasBlocked=!notice.hidden;
       $('#smartAdNotice').hidden=result.state!=='uncertain';$('#smartAdText').textContent=result.text;
@@ -560,7 +621,7 @@ html[data-kdb-theme=aurora] #catalogPanel{background:var(--aurora-panel);border-
       return !blocked;
     }
     function probeAccess(force=false){
-      if(!cinemaAdActive())return Promise.resolve(false);
+      if(!cinemaAdActive()||copyrightRecovery)return Promise.resolve(false);
       if(adPending)return adPending;
       if(!force&&adLast&&Date.now()-adLast<15000)return Promise.resolve(adResult.state!=='blocked');
       const epoch=adEpoch;
@@ -580,7 +641,7 @@ html[data-kdb-theme=aurora] #catalogPanel{background:var(--aurora-panel);border-
     }
     $('#accessRetry').addEventListener('click',()=>cinemaAdRetry($('#accessRetry')));
     $('#smartAdRetry').addEventListener('click',()=>cinemaAdRetry($('#smartAdRetry')));
-    function cinemaAdRecheck(){if(!document.hidden&&cinemaAdActive()&&adResult.state!=='blocked'&&(adOpened!==null||adWanted!==null))probeAccess(true);}
+    function cinemaAdRecheck(){if(!document.hidden&&!copyrightRecovery&&navigator.onLine!==false&&cinemaAdActive()&&adResult.state!=='blocked'&&(adOpened!==null||adWanted!==null))probeAccess(true);}
     setInterval(cinemaAdRecheck,30000);
     document.addEventListener('visibilitychange',cinemaAdRecheck);
     window.addEventListener('online',cinemaAdRecheck);
@@ -646,6 +707,7 @@ html[data-kdb-theme=aurora] #catalogPanel{background:var(--aurora-panel);border-
     function wrapFavoriteCard(card,item,ids){const root=document.createElement('div');root.className='kdb-card';const button=document.createElement('button');button.type='button';button.className='kdb-card-favorite';button.dataset.favoriteId=copyrightKey(item.kinopoisk_id);button.dataset.favoriteName=String(item.name||'');button.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78Z"/></svg>';syncCardFavorite(button,ids);button.addEventListener('click',e=>{e.stopPropagation();toggleFavorite(item);});root.append(card,button);return root;}
     window.addEventListener('storage',e=>{if(e.key==='kdb.personal.favorites'||e.key===null){personalFavoriteLabel();if(personalView==='favorites')renderPersonal(personalView);backupReminderUpdate();}});
     function clearResults() {
+      copyrightRecoveryReset();
       cinemaAdReset();
       clearCinemaRecommendations();
       copyrightCurrent=null;
@@ -747,7 +809,7 @@ html[data-kdb-theme=aurora] #catalogPanel{background:var(--aurora-panel);border-
 
     async function activatePlayer(index, open = true) {
       const policyId=copyrightCurrent, policyToken=activeSearchToken;
-      if(!policyId||!cinemaAdActive())return;
+      if(!policyId||!cinemaAdActive()||copyrightRecovery)return;
       const requested=playerContainer.children[index];if(!requested||requested.classList.contains('kdb-pending'))return;
       const request=++adRequest, epoch=adEpoch;
       if(open){adWanted=index;if(!await probeAccess())return;await copyrightLoad();}
@@ -882,7 +944,7 @@ html[data-kdb-theme=aurora] #catalogPanel{background:var(--aurora-panel);border-
 
       const pendingSlot=available.findIndex(x=>x.pending);
       if(pendingSlot>=0)jobs[hdIndex].then(item=>{
-        if(searchToken!==activeSearchToken||copyrightCurrent!==id||!copyrightAllowed(id)||!cinemaAdActive())return;
+        if(searchToken!==activeSearchToken||copyrightCurrent!==id||(!copyrightAllowed(id)&&!(copyrightRecovery&&copyrightRecovery.id===id))||!cinemaAdActive())return;
         const tab=playerSwitcher.querySelectorAll('[role=tab]')[pendingSlot], old=playerContainer.children[pendingSlot];if(!tab||!old)return;
         const block=item&&createPlayerBlock(item.name,id,item.url,pendingSlot);
         if(block){old.replaceWith(block);tab.disabled=false;tab.textContent='HDVB';}
@@ -1338,9 +1400,11 @@ html[data-kdb-theme=aurora] #catalogPanel{background:var(--aurora-panel);border-
 
     copyrightLoad(true).then(()=>{if(!initialId)refreshDiscovery();});
     setInterval(()=>{if(!document.hidden)copyrightLoad(true);},30000);
-    document.addEventListener('visibilitychange',()=>{if(!document.hidden)copyrightLoad(true);});
-    window.addEventListener('online',()=>copyrightLoad(true));
-    window.addEventListener('pageshow',e=>{if(e.persisted)copyrightLoad(true);});
+    document.addEventListener('visibilitychange',copyrightConnectionCheck);
+    window.addEventListener('online',copyrightConnectionCheck);
+    window.addEventListener('offline',copyrightConnectionLost);
+    window.addEventListener('pageshow',e=>{if(e.persisted||copyrightRecovery)copyrightConnectionCheck();});
+    $('#connectionRetry').addEventListener('click',copyrightConnectionCheck);
     if(!initialId)setTimeout(refreshDiscovery,250);
     setInterval(refreshDiscovery,30000);
     document.addEventListener('visibilitychange',refreshDiscovery);
