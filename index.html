@@ -110,7 +110,7 @@ body:not(.has-results) #catalogWrap{margin-top:14px}
 .discovery-grid{gap:12px}.discovery-copy{padding:8px}.discovery-copy strong{font-size:14px}
 .seo-panel{max-width:980px;margin-top:24px;padding:18px 22px}.seo-panel p{max-width:760px;margin:8px auto;line-height:1.65}.seo-panel h2{margin:0 0 8px}
 @media(max-width:700px){body:not(.has-results) .hero{width:94%;padding:14px 10px}body:not(.has-results) .topbar{padding:8px 0}.discovery-grid{gap:8px}.discovery-group{margin-top:10px}}
-</style><meta name="application-version" content="6.0.0-beta.9"><style>.tv-mode .player-tab:focus{outline:3px solid white;outline-offset:3px}.tv-controls{display:none}.tv-mode .tv-controls{display:flex;justify-content:center;gap:8px;margin:6px 0}.tv-controls button{background:#17181d;color:var(--accent);border:1px solid var(--line);border-radius:5px;padding:8px 16px}.access-notice{padding:12px;border:1px solid var(--line);border-radius:6px;color:var(--muted);font-size:13px;margin:12px auto}.access-notice button{margin-left:8px}.access-notice[hidden]{display:none!important}.has-results .access-notice{position:fixed;top:8px;left:5%;width:90%;z-index:20;background:#17181d}.discovery-poster img{display:block}</style><style>.category-refresh{background:#17181d;color:var(--accent);border:1px solid var(--line);border-radius:6px;padding:7px 12px}.category-refresh:disabled{opacity:.55}.category-refresh:focus-visible{outline:2px solid var(--accent)}</style><style>body:not(.has-results) .hero{display:block;padding:clamp(14px,3vw,36px);min-height:0;background:linear-gradient(150deg,#19171a,#101116 45%);overflow:visible}.hero-content{width:100%;max-width:none}.search-card{max-width:none;width:100%}.catalog-wrap{border-top:1px solid var(--line);padding-top:24px;text-align:left}.discovery-grid,#smartResults{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}.discovery-copy strong,.smart-item strong{white-space:normal;overflow-wrap:anywhere;line-height:1.35;display:block;-webkit-line-clamp:unset}.discovery-copy{min-height:72px}.smart-item{min-width:0}.smart-item img,.smart-poster{width:100%;aspect-ratio:2/3;object-fit:cover;height:auto}.footer{margin-top:24px;padding:16px 0}.has-results #catalogWrap{display:none!important}.discovery-group:focus-within{scroll-margin:20px}@media(max-width:1000px){.discovery-grid,#smartResults{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:650px){.discovery-grid,#smartResults{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}}@media(max-width:420px){.discovery-grid,#smartResults{grid-template-columns:repeat(2,minmax(0,1fr))}}.tv-mode .discovery-grid,.tv-mode #smartResults{grid-template-columns:repeat(5,minmax(0,1fr))}</style><style>
+</style><meta name="application-version" content="6.0.0-beta.10"><style>.tv-mode .player-tab:focus{outline:3px solid white;outline-offset:3px}.tv-controls{display:none}.tv-mode .tv-controls{display:flex;justify-content:center;gap:8px;margin:6px 0}.tv-controls button{background:#17181d;color:var(--accent);border:1px solid var(--line);border-radius:5px;padding:8px 16px}.access-notice{padding:12px;border:1px solid var(--line);border-radius:6px;color:var(--muted);font-size:13px;margin:12px auto}.access-notice button{margin-left:8px}.access-notice[hidden]{display:none!important}.has-results .access-notice{position:fixed;top:8px;left:5%;width:90%;z-index:20;background:#17181d}.discovery-poster img{display:block}</style><style>.category-refresh{background:#17181d;color:var(--accent);border:1px solid var(--line);border-radius:6px;padding:7px 12px}.category-refresh:disabled{opacity:.55}.category-refresh:focus-visible{outline:2px solid var(--accent)}</style><style>body:not(.has-results) .hero{display:block;padding:clamp(14px,3vw,36px);min-height:0;background:linear-gradient(150deg,#19171a,#101116 45%);overflow:visible}.hero-content{width:100%;max-width:none}.search-card{max-width:none;width:100%}.catalog-wrap{border-top:1px solid var(--line);padding-top:24px;text-align:left}.discovery-grid,#smartResults{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}.discovery-copy strong,.smart-item strong{white-space:normal;overflow-wrap:anywhere;line-height:1.35;display:block;-webkit-line-clamp:unset}.discovery-copy{min-height:72px}.smart-item{min-width:0}.smart-item img,.smart-poster{width:100%;aspect-ratio:2/3;object-fit:cover;height:auto}.footer{margin-top:24px;padding:16px 0}.has-results #catalogWrap{display:none!important}.discovery-group:focus-within{scroll-margin:20px}@media(max-width:1000px){.discovery-grid,#smartResults{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:650px){.discovery-grid,#smartResults{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}}@media(max-width:420px){.discovery-grid,#smartResults{grid-template-columns:repeat(2,minmax(0,1fr))}}.tv-mode .discovery-grid,.tv-mode #smartResults{grid-template-columns:repeat(5,minmax(0,1fr))}</style><style>
 .discovery-card{border-radius:12px;transition:border-color .18s,box-shadow .18s;background:linear-gradient(160deg,#1b1b20,#111216)}
 .discovery-card:focus-visible{outline:2px solid #e8c67f;outline-offset:3px;box-shadow:0 0 16px #d4ae6540}
 @media(hover:hover){.discovery-card:hover{box-shadow:0 0 18px #d4ae6533;border-color:#d4ae65}}
@@ -841,6 +841,8 @@ html[data-kdb-theme=aurora] #catalogPanel{background:var(--aurora-panel);border-
       if(selection.imdb){copyrightCurrentImdb=selection.imdb;if(personalSelected&&personalSelected.id===id)personalSelected.imdb_id=selection.imdb;}
       if(!currentPolicyAllowed(id)){copyrightDeny();return;}
       const available=selection.players;
+      const confirmedCount=available.filter(x=>!x.unverified).length;
+      const hasConfirmedFull=available.some(x=>!x.unverified&&x.name!=='Трейлер');
       pendingController=null;
       setLoading(false);
 
@@ -865,7 +867,7 @@ html[data-kdb-theme=aurora] #catalogPanel{background:var(--aurora-panel);border-
         tab.setAttribute("aria-controls", block.id);
         tab.setAttribute("aria-selected", String(index === 0));
         tab.tabIndex = index === 0 ? 0 : -1;
-        tab.textContent = item.name==='Collaps'?'BOX':item.name;tab.title='Наличие материала подтверждено каталогом; воспроизведение зависит от источника';
+        tab.textContent = item.unverified?'Alloha — проверить':item.name==='Collaps'?'BOX':item.name;tab.title=item.unverified?'Наличие видео не подтверждено. Открывается только вручную.':'Наличие материала подтверждено каталогом; воспроизведение зависит от источника';
         tab.addEventListener("click", () => activatePlayer(index));
         tab.addEventListener("keydown", event => {
           if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
@@ -884,7 +886,7 @@ html[data-kdb-theme=aurora] #catalogPanel{background:var(--aurora-panel);border-
         return;
       }
 
-      function updateSourceCount(){const count=playerSwitcher.querySelectorAll('[role=tab]').length;$('#playerSubheading').textContent='Подтверждённых источников: '+count+'. Фактическое воспроизведение зависит от плеера.';}
+      function updateSourceCount(){$('#playerSubheading').textContent='Подтверждённых источников: '+confirmedCount+'. Фактическое воспроизведение зависит от плеера.';}
       const back = document.createElement("button");
       back.type = "button";
       back.className = "player-tab return-search";
@@ -914,17 +916,17 @@ html[data-kdb-theme=aurora] #catalogPanel{background:var(--aurora-panel);border-
       back.addEventListener("keydown", navigateActions);
       playerSwitcher.appendChild(favoriteCurrent);
       playerSwitcher.appendChild(back);
-      $("#verifiedSourceNote").hidden=false;$("#verifiedSourceNote").textContent=available[0].name==="Трейлер"?"Полное видео не подтверждено. Найден только трейлер.":"Показаны источники с подтверждённой записью. Если видео не запускается, выберите другой источник.";
+      $("#verifiedSourceNote").hidden=false;$("#verifiedSourceNote").textContent=(hasConfirmedFull?"Показаны источники с подтверждённой записью.":"Полное видео не подтверждено.")+(available.some(x=>x.unverified)?" Alloha можно проверить вручную (наличие не подтверждено).":"")+(available.some(x=>x.name==="Трейлер")&&!hasConfirmedFull?" Найден трейлер.":"");
       playerSection.classList.add("visible");
       document.body.classList.add("has-results");
-      activatePlayer(0, available[0].name!=="Трейлер");
+      activatePlayer(0, hasConfirmedFull&&!available[0].unverified&&available[0].name!=="Трейлер");
       if(available[0].name==="Трейлер"){const tab=playerSwitcher.querySelector("[role=tab]");if(tab){tab.textContent="Только трейлер — открыть";tab.focus();}}
       if(document.body.classList.contains("tv-mode"))probeAccess();
       personalOpened(id);
       updateCinemaHeading(id,searchToken);
       showCinemaRecommendations(id,searchToken);
       updateSourceCount();
-      setStatus("success", "Поиск завершён", `Подтверждено наличие материала: ${available.length} источников (включая трейлер, если найден). Воспроизведение зависит от поставщика.`);
+      setStatus(hasConfirmedFull?"success":"error", "Поиск завершён", `Подтверждённых источников: ${confirmedCount} (включая трейлер, если найден). ${available.some(x=>x.unverified)?"Alloha доступен для ручной проверки.":"Воспроизведение зависит от поставщика."}`);
       if (document.body.classList.contains("tv-mode")) {
         const firstTab = playerSwitcher.querySelector(".active");
         if (firstTab) firstTab.focus({preventScroll:true});
@@ -1006,7 +1008,7 @@ html[data-kdb-theme=aurora] #catalogPanel{background:var(--aurora-panel);border-
       return rows.find(x=>kpId(x.kinopoisk_id))||rows[0]||null;
     }
 
-    // Universal Player Engine 1.0: exact identity, no blind iframe probes or title-based playback.
+    // Universal Player Engine 1.1: exact identity; separate confirmed and optional Alloha sources.
     function providerKp(x){return kpId(x?.kinopoisk_id||x?.id_kp||x?.kinopoiskId);}
     function providerMatch(x,id){return isImdb(id)?rawImdb(x)===id:providerKp(x)===id;}
     function providerUrl(v){if(typeof v!=='string'||!v.trim())return null;v=v.trim();const u=validatePlayerUrl(v.startsWith('//')?'https:'+v:v);return u&&u.startsWith('https:')?u:null;}
@@ -1015,9 +1017,60 @@ html[data-kdb-theme=aurora] #catalogPanel{background:var(--aurora-panel);border-
       // Explicitly blocked/unavailable entries never become candidates; no geo bypass.
       return !(blocked===true||blocked===1||blocked==='true'||(Array.isArray(blocked)&&blocked.length)||x?.available===false||x?.isAvailable===false||x?.is_available===false);
     }
+    // /list may return arrays or a wrapped object; /franchise/details returns a single material.
+    function exactProviderRows(value,id){
+      const rows=[];const seen=new Set();
+      function visit(v,depth){
+        if(!v||typeof v!=='object'||depth>6||seen.has(v))return;
+        seen.add(v);
+        if(Array.isArray(v)){v.forEach(x=>visit(x,depth+1));return;}
+        if(providerMatch(v,id)){rows.push(v);return;}
+        for(const k of ['data','result','results','items','list','rows','franchise','material','movie'])if(v[k])visit(v[k],depth+1);
+        if(Object.keys(v).length&&Object.keys(v).every(k=>/^\d+$/.test(k)))Object.values(v).forEach(x=>visit(x,depth+1));
+      }
+      visit(value,0);return rows;
+    }
+    function boxDirectUrl(id){
+      const u=new URL(players.Collaps(id));
+      if(isImdb(id))u.pathname='/embed/imdb/'+encodeURIComponent(id);
+      return providerUrl(u.href);
+    }
     async function verifiedBoxRows(id,signal,trailers=false){
-      const data=await catalogGet('https://api.bhcesh.me/'+(trailers?'trailers':'list'),{token:SMART_TOKEN,...(isImdb(id)?{imdb_id:id}:{kinopoisk_id:id}),limit:20,...(trailers?{}:{join_seasons:0})},signal);
-      return discoveryRows(data).filter(x=>providerMatch(x,id));
+      const imdb=isImdb(id),field=imdb?'imdb_id':'kinopoisk_id';
+      const base='https://api.bhcesh.me/';
+      const get=async(path,key)=>exactProviderRows(await catalogGet(base+path,{token:SMART_TOKEN,[field]:key,...(path==='franchise/details'?{}:{limit:20,...(trailers?{}:{join_seasons:0})})},signal),id);
+      const path=trailers?'trailers':'list';
+      let rows=[],success=0,lastError;
+      try{rows=await get(path,id);success++;}catch(e){lastError=e;}
+      if(signal?.aborted)return [];
+      if(rows.some(x=>providerRowAllowed(x)&&providerUrl(x.iframe_url)))return rows;
+      const variants=imdb?[id,id.slice(2)]:[id];
+      const requests=[...(imdb?[{path,key:id.slice(2),list:true}]:[]),...(!trailers?variants.map(key=>({path:'franchise/details',key,list:false})):[])];
+      const attempts=await Promise.allSettled(requests.map(r=>get(r.path,r.key)));
+      const listRows=[...rows];
+      for(let i=0;i<attempts.length;i++){const r=attempts[i];if(r.status==='fulfilled'){success++;rows.push(...r.value);if(requests[i].list)listRows.push(...r.value);}else lastError=r.reason;}
+      if(signal?.aborted)return [];
+      if(!success)throw lastError||Error('BOX API');
+      // /list is documented as available video. Only fall back to its documented ID embed after
+      // an exact list match, never on a metadata-only response or an explicit restriction.
+      if(!trailers&&!rows.some(x=>!providerRowAllowed(x))&&!rows.some(x=>providerRowAllowed(x)&&providerUrl(x.iframe_url))){
+        const row=listRows.find(x=>providerRowAllowed(x));const url=row&&boxDirectUrl(id);
+        if(url)rows.push({...row,iframe_url:url});
+      }
+      return rows;
+    }
+    // Optional API credential issued by Alloha. Do not reuse the iframe token or third-party keys.
+    const ALLOHA_API_TOKEN='';
+    async function verifiedAllohaRows(id,signal){
+      if(!kpId(id))return {state:'unsupported',rows:[]};
+      if(!ALLOHA_API_TOKEN)return {state:'unknown',rows:[]};
+      try{
+        const data=await catalogGet('https://api.alloha.tv/',{token:ALLOHA_API_TOKEN,kp:id},signal);
+        if(data?.status!=='success')return {state:'unknown',rows:[]};
+        const rows=exactProviderRows(data,id);
+        const confirmed=rows.filter(x=>providerRowAllowed(x)&&providerUrl(x.iframe||x.iframe_url));
+        return {state:confirmed.length?'confirmed':rows.length?'unavailable':data.data==null||Array.isArray(data.data)&&!data.data.length?'unavailable':'unknown',rows:confirmed};
+      }catch(_){return {state:'unknown',rows:[]};}
     }
     async function verifiedVideoSeedRows(id,signal){
       const data=await catalogGet('https://api.videoseed.tv/apiv2.php',{token:catalogueKeys.videoseed,item:'search',...(isImdb(id)?{imdb:id}:{kp:id})},signal);
@@ -1063,8 +1116,12 @@ html[data-kdb-theme=aurora] #catalogPanel{background:var(--aurora-panel);border-
       if(im.size>1||kp.size>1)return {players:[],imdb:'',conflict:true};
       const alias=[...im][0]||'';
       if((alias&&copyrightImdbIds.has(alias))||[...kp].some(x=>copyrightIds.has(x)))return {players:[],imdb:alias,conflict:true};
+      const alloha=await verifiedAllohaRows(id,signal);
+      if(signal?.aborted)return {players:[],imdb:alias,conflict:false};
+      if(alloha.rows.some(x=>rawImdb(x)&&(copyrightImdbIds.has(rawImdb(x))||alias&&rawImdb(x)!==alias)))return {players:[],imdb:alias,conflict:true};
       const candidates=[];
       for(const group of matched){
+        if(group.name==='Collaps'&&group.rows.some(x=>!providerRowAllowed(x)))continue;
         for(const row of group.rows){
           if(!providerRowAllowed(row))continue;
           let url=null;
@@ -1078,11 +1135,16 @@ html[data-kdb-theme=aurora] #catalogPanel{background:var(--aurora-panel);border-
           if(url){candidates.push({name:group.name,url});break;}
         }
       }
-      // Alloha and Kodik: no authenticated availability API in current configuration.
-      // A generic iframe URL does not prove that the material exists. Never list them as confirmed.
-      const order=['Collaps','VideoSeeD','VeoVeo','HDVB','Трейлер'];
+      if(alloha.state==='confirmed'){
+        const url=providerUrl(players.Alloha(id));if(url)candidates.push({name:'Alloha',url});
+      }
+      const order=['Alloha','Collaps','VideoSeeD','VeoVeo','HDVB','Трейлер'];
       candidates.sort((a,b)=>order.indexOf(a.name)-order.indexOf(b.name));
-      return {players:candidates,imdb:alias,conflict:false};
+      // Explicit manual option for KP only, never automatic, never counted as confirmed.
+      if(alloha.state==='unknown'&&kpId(id)){
+        const url=providerUrl(players.Alloha(id));if(url)candidates.push({name:'Alloha',url,unverified:true});
+      }
+      return {players:candidates,imdb:alias||rawImdb(alloha.rows[0]),conflict:false};
     }
     async function hdCatalog(params,signal){return discoveryRows(await catalogGet('https://apivb.com/api/videos.json',{token:catalogueKeys.hdvb,...params},signal)).map(x=>normalizeCatalog(x,'HDVB'));}
     async function vsCatalog(params,signal){const d=await catalogGet('https://api.videoseed.tv/apiv2.php',{token:catalogueKeys.videoseed,items:40,from:1,...params},signal);if(d.status!=='success')throw Error('VideoSeeD API');return discoveryRows(d).map(x=>{const r=normalizeCatalog(x,'VideoSeeD');if(!r.category)r.category=params.item==='movie'?'films':params.item==='serial'?'serials':'';return r;});}
