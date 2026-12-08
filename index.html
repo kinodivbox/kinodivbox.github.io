@@ -110,7 +110,7 @@ body:not(.has-results) #catalogWrap{margin-top:14px}
 .discovery-grid{gap:12px}.discovery-copy{padding:8px}.discovery-copy strong{font-size:14px}
 .seo-panel{max-width:980px;margin-top:24px;padding:18px 22px}.seo-panel p{max-width:760px;margin:8px auto;line-height:1.65}.seo-panel h2{margin:0 0 8px}
 @media(max-width:700px){body:not(.has-results) .hero{width:94%;padding:14px 10px}body:not(.has-results) .topbar{padding:8px 0}.discovery-grid{gap:8px}.discovery-group{margin-top:10px}}
-</style><meta name="application-version" content="6.0.0-beta.8"><style>.tv-mode .player-tab:focus{outline:3px solid white;outline-offset:3px}.tv-controls{display:none}.tv-mode .tv-controls{display:flex;justify-content:center;gap:8px;margin:6px 0}.tv-controls button{background:#17181d;color:var(--accent);border:1px solid var(--line);border-radius:5px;padding:8px 16px}.access-notice{padding:12px;border:1px solid var(--line);border-radius:6px;color:var(--muted);font-size:13px;margin:12px auto}.access-notice button{margin-left:8px}.access-notice[hidden]{display:none!important}.has-results .access-notice{position:fixed;top:8px;left:5%;width:90%;z-index:20;background:#17181d}.discovery-poster img{display:block}</style><style>.category-refresh{background:#17181d;color:var(--accent);border:1px solid var(--line);border-radius:6px;padding:7px 12px}.category-refresh:disabled{opacity:.55}.category-refresh:focus-visible{outline:2px solid var(--accent)}</style><style>body:not(.has-results) .hero{display:block;padding:clamp(14px,3vw,36px);min-height:0;background:linear-gradient(150deg,#19171a,#101116 45%);overflow:visible}.hero-content{width:100%;max-width:none}.search-card{max-width:none;width:100%}.catalog-wrap{border-top:1px solid var(--line);padding-top:24px;text-align:left}.discovery-grid,#smartResults{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}.discovery-copy strong,.smart-item strong{white-space:normal;overflow-wrap:anywhere;line-height:1.35;display:block;-webkit-line-clamp:unset}.discovery-copy{min-height:72px}.smart-item{min-width:0}.smart-item img,.smart-poster{width:100%;aspect-ratio:2/3;object-fit:cover;height:auto}.footer{margin-top:24px;padding:16px 0}.has-results #catalogWrap{display:none!important}.discovery-group:focus-within{scroll-margin:20px}@media(max-width:1000px){.discovery-grid,#smartResults{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:650px){.discovery-grid,#smartResults{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}}@media(max-width:420px){.discovery-grid,#smartResults{grid-template-columns:repeat(2,minmax(0,1fr))}}.tv-mode .discovery-grid,.tv-mode #smartResults{grid-template-columns:repeat(5,minmax(0,1fr))}</style><style>
+</style><meta name="application-version" content="6.0.0-beta.9"><style>.tv-mode .player-tab:focus{outline:3px solid white;outline-offset:3px}.tv-controls{display:none}.tv-mode .tv-controls{display:flex;justify-content:center;gap:8px;margin:6px 0}.tv-controls button{background:#17181d;color:var(--accent);border:1px solid var(--line);border-radius:5px;padding:8px 16px}.access-notice{padding:12px;border:1px solid var(--line);border-radius:6px;color:var(--muted);font-size:13px;margin:12px auto}.access-notice button{margin-left:8px}.access-notice[hidden]{display:none!important}.has-results .access-notice{position:fixed;top:8px;left:5%;width:90%;z-index:20;background:#17181d}.discovery-poster img{display:block}</style><style>.category-refresh{background:#17181d;color:var(--accent);border:1px solid var(--line);border-radius:6px;padding:7px 12px}.category-refresh:disabled{opacity:.55}.category-refresh:focus-visible{outline:2px solid var(--accent)}</style><style>body:not(.has-results) .hero{display:block;padding:clamp(14px,3vw,36px);min-height:0;background:linear-gradient(150deg,#19171a,#101116 45%);overflow:visible}.hero-content{width:100%;max-width:none}.search-card{max-width:none;width:100%}.catalog-wrap{border-top:1px solid var(--line);padding-top:24px;text-align:left}.discovery-grid,#smartResults{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}.discovery-copy strong,.smart-item strong{white-space:normal;overflow-wrap:anywhere;line-height:1.35;display:block;-webkit-line-clamp:unset}.discovery-copy{min-height:72px}.smart-item{min-width:0}.smart-item img,.smart-poster{width:100%;aspect-ratio:2/3;object-fit:cover;height:auto}.footer{margin-top:24px;padding:16px 0}.has-results #catalogWrap{display:none!important}.discovery-group:focus-within{scroll-margin:20px}@media(max-width:1000px){.discovery-grid,#smartResults{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:650px){.discovery-grid,#smartResults{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}}@media(max-width:420px){.discovery-grid,#smartResults{grid-template-columns:repeat(2,minmax(0,1fr))}}.tv-mode .discovery-grid,.tv-mode #smartResults{grid-template-columns:repeat(5,minmax(0,1fr))}</style><style>
 .discovery-card{border-radius:12px;transition:border-color .18s,box-shadow .18s;background:linear-gradient(160deg,#1b1b20,#111216)}
 .discovery-card:focus-visible{outline:2px solid #e8c67f;outline-offset:3px;box-shadow:0 0 16px #d4ae6540}
 @media(hover:hover){.discovery-card:hover{box-shadow:0 0 18px #d4ae6533;border-color:#d4ae65}}
@@ -324,6 +324,7 @@ html[data-kdb-theme=aurora] #catalogPanel{background:var(--aurora-panel);border-
           <p id="playerSubheading">Выберите источник для просмотра.</p>
         </div>
         <div id="playerSwitcher" role="tablist" aria-label="Выбор видеоплеера"></div>
+        <p id="verifiedSourceNote" role="status" style="text-align:center;color:var(--muted);font-size:12px;margin:0" hidden></p>
       </div>
       <div id="cinemaAdChecking" hidden role="status" aria-live="polite">Проверяем доступность рекламы перед просмотром…</div>
 <div class="access-notice" id="accessNotice" hidden role="region" aria-labelledby="accessTitle" aria-describedby="accessDescription">
@@ -834,45 +835,25 @@ html[data-kdb-theme=aurora] #catalogPanel{background:var(--aurora-panel);border-
       try{sessionStorage.setItem("kdb.current",id);}catch(_){}
       history.replaceState(null, "", url.pathname + url.search);
 
-      const entries = isImdb(id)?[["Collaps",players.Collaps]]:Object.entries(players);
-      const jobs = entries.map(async ([name, getUrl]) => {
-        let timeoutId;
-        try {
-          const timeoutPromise = new Promise((_, reject) => {
-            timeoutId = setTimeout(() => reject(new Error("Превышено время ожидания")), name === "HDVB" ? 16000 : 10000);
-          });
-          const result = await Promise.race([
-            Promise.resolve().then(() => getUrl(id, signal)),
-            timeoutPromise
-          ]);
-          const safeUrl = typeof result === "string" ? validatePlayerUrl(result) : null;
-          return safeUrl ? { name, url: safeUrl } : null;
-        } catch (error) {
-          console.warn(`Источник ${name} недоступен:`, error);
-          return null;
-        } finally {
-          if (timeoutId) clearTimeout(timeoutId);
-        }
-      });
-      const hdIndex=entries.findIndex(([name])=>name==='HDVB');
-      let results=await Promise.all(jobs.map((job,i)=>i===hdIndex?Promise.resolve({name:'HDVB',pending:true}):job));
-      if(hdIndex>=0&&!results.some(x=>x&&!x.pending))results=await Promise.all(jobs);
-
+      const selection = await verifiedPlayerSelection(id,copyrightCurrentImdb,signal,personalSelected?.name||'');
       if (searchToken !== activeSearchToken) return;
+      if(selection.conflict){copyrightDeny();return;}
+      if(selection.imdb){copyrightCurrentImdb=selection.imdb;if(personalSelected&&personalSelected.id===id)personalSelected.imdb_id=selection.imdb;}
       if(!currentPolicyAllowed(id)){copyrightDeny();return;}
-      const available = results.filter(Boolean);
+      const available=selection.players;
+      pendingController=null;
       setLoading(false);
 
       if (!available.length) {
         lastFailedId = id;pendingController=null;
+        try{sessionStorage.removeItem("kdb.current");}catch(_){}
         $("#catalogWrap").classList.remove("hidden");
-        setStatus("error", "Источники не найдены", "Ни один источник не вернул доступный адрес. Проверьте ID или попробуйте позже.");
+        setStatus("error", "Подтверждённые источники не найдены", "Ни один источник не подтвердил наличие материала и адрес плеера. Непроверенные источники скрыты. Повторите поиск позже.");
         return;
       }
 
       available.forEach((item, index) => {
-        const block = item.pending?document.createElement('article'):createPlayerBlock(item.name, id, item.url, index);
-        if(item.pending){block.id='player-panel-'+index;block.className='player-block kdb-pending';block.innerHTML='<div class="player-frame-wrap"></div>';block.setAttribute('role','tabpanel');}
+        const block = createPlayerBlock(item.name, id, item.url, index);
         if (!block) return;
         playerContainer.appendChild(block);
 
@@ -884,7 +865,7 @@ html[data-kdb-theme=aurora] #catalogPanel{background:var(--aurora-panel);border-
         tab.setAttribute("aria-controls", block.id);
         tab.setAttribute("aria-selected", String(index === 0));
         tab.tabIndex = index === 0 ? 0 : -1;
-        tab.textContent = item.pending?'HDVB …':item.name==='Collaps'?'BOX':item.name;tab.disabled=!!item.pending;
+        tab.textContent = item.name==='Collaps'?'BOX':item.name;tab.title='Наличие материала подтверждено каталогом; воспроизведение зависит от источника';
         tab.addEventListener("click", () => activatePlayer(index));
         tab.addEventListener("keydown", event => {
           if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
@@ -903,16 +884,7 @@ html[data-kdb-theme=aurora] #catalogPanel{background:var(--aurora-panel);border-
         return;
       }
 
-      const pendingSlot=available.findIndex(x=>x.pending);
-      if(pendingSlot>=0)jobs[hdIndex].then(item=>{
-        if(searchToken!==activeSearchToken||copyrightCurrent!==id||!currentPolicyAllowed(id)||!cinemaAdActive())return;
-        const tab=playerSwitcher.querySelectorAll('[role=tab]')[pendingSlot], old=playerContainer.children[pendingSlot];if(!tab||!old)return;
-        const block=item&&createPlayerBlock(item.name,id,item.url,pendingSlot);
-        if(block){old.replaceWith(block);tab.disabled=false;tab.textContent='HDVB';}
-        else{tab.textContent='HDVB недоступен';tab.title='Источник не ответил';}
-        updateSourceCount();
-      });
-      function updateSourceCount(){const count=playerSwitcher.querySelectorAll('[role=tab]:not(:disabled)').length;$('#playerSubheading').textContent='Получено ссылок на источники: '+count+'. Работу видео проверьте в плеере.';}
+      function updateSourceCount(){const count=playerSwitcher.querySelectorAll('[role=tab]').length;$('#playerSubheading').textContent='Подтверждённых источников: '+count+'. Фактическое воспроизведение зависит от плеера.';}
       const back = document.createElement("button");
       back.type = "button";
       back.className = "player-tab return-search";
@@ -942,15 +914,17 @@ html[data-kdb-theme=aurora] #catalogPanel{background:var(--aurora-panel);border-
       back.addEventListener("keydown", navigateActions);
       playerSwitcher.appendChild(favoriteCurrent);
       playerSwitcher.appendChild(back);
+      $("#verifiedSourceNote").hidden=false;$("#verifiedSourceNote").textContent=available[0].name==="Трейлер"?"Полное видео не подтверждено. Найден только трейлер.":"Показаны источники с подтверждённой записью. Если видео не запускается, выберите другой источник.";
       playerSection.classList.add("visible");
       document.body.classList.add("has-results");
-      activatePlayer(0, !document.body.classList.contains("tv-mode"));
+      activatePlayer(0, available[0].name!=="Трейлер");
+      if(available[0].name==="Трейлер"){const tab=playerSwitcher.querySelector("[role=tab]");if(tab){tab.textContent="Только трейлер — открыть";tab.focus();}}
       if(document.body.classList.contains("tv-mode"))probeAccess();
       personalOpened(id);
       updateCinemaHeading(id,searchToken);
       showCinemaRecommendations(id,searchToken);
       updateSourceCount();
-      setStatus("success", "Поиск завершён", `Получено ссылок на плееры: ${playerSwitcher.querySelectorAll('[role=tab]:not(:disabled)').length}. Если видео не запускается, выберите другой источник.`);
+      setStatus("success", "Поиск завершён", `Подтверждено наличие материала: ${available.length} источников (включая трейлер, если найден). Воспроизведение зависит от поставщика.`);
       if (document.body.classList.contains("tv-mode")) {
         const firstTab = playerSwitcher.querySelector(".active");
         if (firstTab) firstTab.focus({preventScroll:true});
@@ -1021,10 +995,98 @@ html[data-kdb-theme=aurora] #catalogPanel{background:var(--aurora-panel);border-
       return {category:classifyContent(x),kinopoisk_id:kpId(x.kinopoiskId||x.id_kp||x.kinopoisk_id),imdb_id:rawImdb(x),name:String(x.title_ru||x.name||x.title||x.title_en||''),origin_name:String(x.title_en||x.original_name||x.originalTitle||x.origin_name||''),year:String(x.year||''),poster:typeof poster==='string'&&poster.startsWith('https://')?poster:'',kinopoisk:Number(x.ratings?.kinopoisk?.rating||x.kinopoisk)||0,imdb:Number(x.ratings?.imdb?.rating||x.imdb)||0,activate_time:String(x.updatedAt||x.last_content_date||x.update_date||x.activate_time||x.added_date||''),source};
     }
     function mergeCatalog(items){const out=[],keys=new Map();for(const x of items){const k=mediaId(x),im=imdbId(x.imdb_id);if(!x.name||!k)continue;const old=keys.get(k)||(im&&keys.get(im));if(old){if(kpId(old.kinopoisk_id)&&kpId(x.kinopoisk_id)&&old.kinopoisk_id!==x.kinopoisk_id)continue;if(old.imdb_id&&im&&old.imdb_id!==im)continue;for(const f of ['kinopoisk_id','imdb_id','poster','year','origin_name','kinopoisk','imdb','category'])if(!old[f]&&x[f])old[f]=x[f];if(x.activate_time>old.activate_time)old.activate_time=x.activate_time;keys.set(mediaId(old),old);if(old.imdb_id)keys.set(old.imdb_id,old);}else{const row={...x};out.push(row);keys.set(k,row);if(im)keys.set(im,row);}}return out;}
-    async function resolveImdb(id,signal){const attempts=await Promise.allSettled([collapsMetadata(id,signal).then(d=>d.items.map(x=>normalizeCatalog(x,'Collaps'))),...['movie','serial'].map(item=>vsCatalog({item,imdb:id},signal))]);const rows=attempts.flatMap((r,i)=>r.status==='fulfilled'?r.value.filter(x=>x.imdb_id===id&&(i===0||kpId(x.kinopoisk_id))):[]);const kp=[...new Set(rows.map(x=>kpId(x.kinopoisk_id)).filter(Boolean))];if(kp.length>1)throw Error('Несколько КП ID для IMDb');if(!rows.length&&attempts[0].status==='rejected')throw Error('BOX unavailable');return rows.find(x=>kpId(x.kinopoisk_id))||rows[0]||null;}
+    async function resolveImdb(id,signal){
+      const results=await Promise.allSettled([
+        verifiedBoxRows(id,signal),verifiedVideoSeedRows(id,signal)
+      ]);
+      const rows=results.flatMap((r,i)=>r.status==='fulfilled'?r.value.map(x=>normalizeCatalog(x,i===0?'Collaps':'VideoSeeD')).filter(x=>x.imdb_id===id&&x.name):[]);
+      const kp=[...new Set(rows.map(x=>kpId(x.kinopoisk_id)).filter(Boolean))];
+      if(kp.length>1)throw Error('Несколько КП ID для IMDb');
+      if(!rows.length&&results.some(r=>r.status==='rejected'))throw Error('IMDb lookup unavailable');
+      return rows.find(x=>kpId(x.kinopoisk_id))||rows[0]||null;
+    }
+
+    // Universal Player Engine 1.0: exact identity, no blind iframe probes or title-based playback.
+    function providerKp(x){return kpId(x?.kinopoisk_id||x?.id_kp||x?.kinopoiskId);}
+    function providerMatch(x,id){return isImdb(id)?rawImdb(x)===id:providerKp(x)===id;}
+    function providerUrl(v){if(typeof v!=='string'||!v.trim())return null;v=v.trim();const u=validatePlayerUrl(v.startsWith('//')?'https:'+v:v);return u&&u.startsWith('https:')?u:null;}
+    function providerRowAllowed(x){
+      const blocked=x?.block??x?.blocked??x?.geo_block;
+      // Explicitly blocked/unavailable entries never become candidates; no geo bypass.
+      return !(blocked===true||blocked===1||blocked==='true'||(Array.isArray(blocked)&&blocked.length)||x?.available===false||x?.isAvailable===false||x?.is_available===false);
+    }
+    async function verifiedBoxRows(id,signal,trailers=false){
+      const data=await catalogGet('https://api.bhcesh.me/'+(trailers?'trailers':'list'),{token:SMART_TOKEN,...(isImdb(id)?{imdb_id:id}:{kinopoisk_id:id}),limit:20,...(trailers?{}:{join_seasons:0})},signal);
+      return discoveryRows(data).filter(x=>providerMatch(x,id));
+    }
+    async function verifiedVideoSeedRows(id,signal){
+      const data=await catalogGet('https://api.videoseed.tv/apiv2.php',{token:catalogueKeys.videoseed,item:'search',...(isImdb(id)?{imdb:id}:{kp:id})},signal);
+      if(data.status!=='success')throw Error('VideoSeeD API');
+      return discoveryRows(data).filter(x=>providerMatch(x,id));
+    }
+    async function verifiedHdRows(id,signal){
+      if(isImdb(id))return [];
+      const data=await catalogGet('https://apivb.com/api/videos.json',{token:catalogueKeys.hdvb,id_kp:id},signal);
+      return discoveryRows(data).filter(x=>providerMatch(x,id));
+    }
+    async function verifiedPlayerSelection(id,knownImdb,signal,title){
+      const aliases=[id,...(!isImdb(id)&&imdbId(knownImdb)?[imdbId(knownImdb)]:[])];
+      async function both(fetcher){const attempts=await Promise.allSettled(aliases.map(fetcher));return attempts.flatMap(r=>r.status==='fulfilled'?r.value:[]);}
+      const jobs=[['Collaps',both(key=>verifiedBoxRows(key,signal))],['VideoSeeD',both(key=>verifiedVideoSeedRows(key,signal))],['HDVB',verifiedHdRows(id,signal)],['Трейлер',both(key=>verifiedBoxRows(key,signal,true))]];
+      // VeoVeo only when its existing catalogue returns an exact ID, not merely a title match.
+      const validTitle=typeof title==='string'&&title.trim()&&!/^ID\s/i.test(title);
+      if(validTitle)jobs.push(['VeoVeo',vvCatalog({textFilter:title},signal)]);
+      const results=await Promise.allSettled(jobs.map(x=>x[1]));
+      if(signal?.aborted)return {players:[],imdb:'',conflict:false};
+      const matched=results.map((r,i)=>({name:jobs[i][0],rows:r.status==='fulfilled'?r.value.filter(x=>aliases.some(key=>providerMatch(x,key))):[]}));
+      // Discover an IMDb alias from exact KP matches, then retry only providers with no usable match.
+      if(!isImdb(id)&&aliases.length===1){
+        const discovered=[...new Set(matched.flatMap(x=>x.rows.map(rawImdb)).filter(Boolean))];
+        if(discovered.length>1)return {players:[],imdb:'',conflict:true};
+        if(discovered.length===1){const key=discovered[0];aliases.push(key);
+          if(copyrightImdbIds.has(key))return {players:[],imdb:key,conflict:true};
+          const extra=await Promise.allSettled([
+            matched.find(x=>x.name==='Collaps').rows.some(x=>providerRowAllowed(x)&&providerUrl(x.iframe_url))?Promise.resolve([]):verifiedBoxRows(key,signal),
+            matched.find(x=>x.name==='VideoSeeD').rows.some(x=>providerRowAllowed(x)&&providerUrl(x.iframe))?Promise.resolve([]):verifiedVideoSeedRows(key,signal),
+            matched.find(x=>x.name==='Трейлер').rows.some(x=>providerRowAllowed(x)&&providerUrl(x.iframe_url))?Promise.resolve([]):verifiedBoxRows(key,signal,true)
+          ]);
+          ['Collaps','VideoSeeD','Трейлер'].forEach((name,i)=>{if(extra[i].status==='fulfilled')matched.find(x=>x.name===name).rows.push(...extra[i].value);});
+        }
+      }
+      if(!validTitle){const row=matched.filter(x=>x.name!=='Трейлер').flatMap(x=>x.rows).find(x=>x.name||x.title_ru||x.title);
+        const name=row&&(row.name||row.title_ru||row.title);
+        if(name&&!signal?.aborted){try{const rows=await vvCatalog({textFilter:name},signal);matched.push({name:'VeoVeo',rows:rows.filter(x=>aliases.some(key=>providerMatch(x,key)))});}catch(_){}}
+      }
+      if(signal?.aborted)return {players:[],imdb:'',conflict:false};
+      const im=new Set([isImdb(id)?id:imdbId(knownImdb),...matched.flatMap(x=>x.rows.map(rawImdb))].filter(Boolean));
+      const kp=new Set([kpId(id),...matched.flatMap(x=>x.rows.map(providerKp))].filter(Boolean));
+      if(im.size>1||kp.size>1)return {players:[],imdb:'',conflict:true};
+      const alias=[...im][0]||'';
+      if((alias&&copyrightImdbIds.has(alias))||[...kp].some(x=>copyrightIds.has(x)))return {players:[],imdb:alias,conflict:true};
+      const candidates=[];
+      for(const group of matched){
+        for(const row of group.rows){
+          if(!providerRowAllowed(row))continue;
+          let url=null;
+          if(group.name==='Collaps'||group.name==='Трейлер'||group.name==='HDVB')url=providerUrl(row.iframe_url);
+          else if(group.name==='VideoSeeD')url=providerUrl(row.iframe);
+          else if(group.name==='VeoVeo'){
+            const u=new URL(players.VeoVeo(id));
+            if(isImdb(id)||!providerKp(row)&&alias){u.searchParams.delete('kp');u.searchParams.set('imdb',alias||id);}
+            url=providerUrl(u.href);
+          }
+          if(url){candidates.push({name:group.name,url});break;}
+        }
+      }
+      // Alloha and Kodik: no authenticated availability API in current configuration.
+      // A generic iframe URL does not prove that the material exists. Never list them as confirmed.
+      const order=['Collaps','VideoSeeD','VeoVeo','HDVB','Трейлер'];
+      candidates.sort((a,b)=>order.indexOf(a.name)-order.indexOf(b.name));
+      return {players:candidates,imdb:alias,conflict:false};
+    }
     async function hdCatalog(params,signal){return discoveryRows(await catalogGet('https://apivb.com/api/videos.json',{token:catalogueKeys.hdvb,...params},signal)).map(x=>normalizeCatalog(x,'HDVB'));}
     async function vsCatalog(params,signal){const d=await catalogGet('https://api.videoseed.tv/apiv2.php',{token:catalogueKeys.videoseed,items:40,from:1,...params},signal);if(d.status!=='success')throw Error('VideoSeeD API');return discoveryRows(d).map(x=>{const r=normalizeCatalog(x,'VideoSeeD');if(!r.category)r.category=params.item==='movie'?'films':params.item==='serial'?'serials':'';return r;});}
-    async function vvCatalog(filter,signal){if(!catalogueKeys.veoveo)return [];const c=new AbortController();const abort=()=>c.abort();if(signal?.aborted)abort();else signal?.addEventListener('abort',abort,{once:true});const timer=setTimeout(abort,8000);try{const r=await fetch('https://catalog-sync-api.rstprgapipt.com/v1/contents/details',{method:'POST',headers:{Authorization:'Bearer '+catalogueKeys.veoveo,'Content-Type':'application/json'},body:JSON.stringify({pagination:{page:1,pageSize:40,type:'page'},...filter}),signal:c.signal});if(!r.ok)throw Error('HTTP '+r.status);return discoveryRows(await r.json()).map(x=>normalizeCatalog(x,'VeoVeo'));}finally{clearTimeout(timer);signal?.removeEventListener('abort',abort);}}
+    async function vvCatalog(filter,signal){if(!catalogueKeys.veoveo)return [];const c=new AbortController();const abort=()=>c.abort();if(signal?.aborted)abort();else signal?.addEventListener('abort',abort,{once:true});const timer=setTimeout(abort,8000);try{const r=await fetch('https://catalog-sync-api.rstprgapipt.com/v1/contents/details',{method:'POST',headers:{Authorization:'Bearer '+catalogueKeys.veoveo,'Content-Type':'application/json'},body:JSON.stringify({pagination:{page:1,pageSize:40,type:'page'},...filter}),signal:c.signal});if(!r.ok)throw Error('HTTP '+r.status);return discoveryRows(await r.json()).map(x=>({...normalizeCatalog(x,'VeoVeo'),available:x.available,isAvailable:x.isAvailable,is_available:x.is_available,block:x.block,blocked:x.blocked,geo_block:x.geo_block}));}finally{clearTimeout(timer);signal?.removeEventListener('abort',abort);}}
     function parseTitleQuery(raw){
       let text=String(raw||'').trim(),year='';
       const m=text.match(/\s*\(((?:18|19|20)\d{2})\)\s*$/);if(m){year=m[1];text=text.slice(0,m.index).trim();}
