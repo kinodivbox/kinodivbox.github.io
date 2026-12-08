@@ -110,7 +110,7 @@ body:not(.has-results) #catalogWrap{margin-top:14px}
 .discovery-grid{gap:12px}.discovery-copy{padding:8px}.discovery-copy strong{font-size:14px}
 .seo-panel{max-width:980px;margin-top:24px;padding:18px 22px}.seo-panel p{max-width:760px;margin:8px auto;line-height:1.65}.seo-panel h2{margin:0 0 8px}
 @media(max-width:700px){body:not(.has-results) .hero{width:94%;padding:14px 10px}body:not(.has-results) .topbar{padding:8px 0}.discovery-grid{gap:8px}.discovery-group{margin-top:10px}}
-</style><meta name="application-version" content="6.0.0-beta.10"><style>.tv-mode .player-tab:focus{outline:3px solid white;outline-offset:3px}.tv-controls{display:none}.tv-mode .tv-controls{display:flex;justify-content:center;gap:8px;margin:6px 0}.tv-controls button{background:#17181d;color:var(--accent);border:1px solid var(--line);border-radius:5px;padding:8px 16px}.access-notice{padding:12px;border:1px solid var(--line);border-radius:6px;color:var(--muted);font-size:13px;margin:12px auto}.access-notice button{margin-left:8px}.access-notice[hidden]{display:none!important}.has-results .access-notice{position:fixed;top:8px;left:5%;width:90%;z-index:20;background:#17181d}.discovery-poster img{display:block}</style><style>.category-refresh{background:#17181d;color:var(--accent);border:1px solid var(--line);border-radius:6px;padding:7px 12px}.category-refresh:disabled{opacity:.55}.category-refresh:focus-visible{outline:2px solid var(--accent)}</style><style>body:not(.has-results) .hero{display:block;padding:clamp(14px,3vw,36px);min-height:0;background:linear-gradient(150deg,#19171a,#101116 45%);overflow:visible}.hero-content{width:100%;max-width:none}.search-card{max-width:none;width:100%}.catalog-wrap{border-top:1px solid var(--line);padding-top:24px;text-align:left}.discovery-grid,#smartResults{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}.discovery-copy strong,.smart-item strong{white-space:normal;overflow-wrap:anywhere;line-height:1.35;display:block;-webkit-line-clamp:unset}.discovery-copy{min-height:72px}.smart-item{min-width:0}.smart-item img,.smart-poster{width:100%;aspect-ratio:2/3;object-fit:cover;height:auto}.footer{margin-top:24px;padding:16px 0}.has-results #catalogWrap{display:none!important}.discovery-group:focus-within{scroll-margin:20px}@media(max-width:1000px){.discovery-grid,#smartResults{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:650px){.discovery-grid,#smartResults{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}}@media(max-width:420px){.discovery-grid,#smartResults{grid-template-columns:repeat(2,minmax(0,1fr))}}.tv-mode .discovery-grid,.tv-mode #smartResults{grid-template-columns:repeat(5,minmax(0,1fr))}</style><style>
+</style><meta name="application-version" content="6.0.0-beta.11"><style>.tv-mode .player-tab:focus{outline:3px solid white;outline-offset:3px}.tv-controls{display:none}.tv-mode .tv-controls{display:flex;justify-content:center;gap:8px;margin:6px 0}.tv-controls button{background:#17181d;color:var(--accent);border:1px solid var(--line);border-radius:5px;padding:8px 16px}.access-notice{padding:12px;border:1px solid var(--line);border-radius:6px;color:var(--muted);font-size:13px;margin:12px auto}.access-notice button{margin-left:8px}.access-notice[hidden]{display:none!important}.has-results .access-notice{position:fixed;top:8px;left:5%;width:90%;z-index:20;background:#17181d}.discovery-poster img{display:block}</style><style>.category-refresh{background:#17181d;color:var(--accent);border:1px solid var(--line);border-radius:6px;padding:7px 12px}.category-refresh:disabled{opacity:.55}.category-refresh:focus-visible{outline:2px solid var(--accent)}</style><style>body:not(.has-results) .hero{display:block;padding:clamp(14px,3vw,36px);min-height:0;background:linear-gradient(150deg,#19171a,#101116 45%);overflow:visible}.hero-content{width:100%;max-width:none}.search-card{max-width:none;width:100%}.catalog-wrap{border-top:1px solid var(--line);padding-top:24px;text-align:left}.discovery-grid,#smartResults{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}.discovery-copy strong,.smart-item strong{white-space:normal;overflow-wrap:anywhere;line-height:1.35;display:block;-webkit-line-clamp:unset}.discovery-copy{min-height:72px}.smart-item{min-width:0}.smart-item img,.smart-poster{width:100%;aspect-ratio:2/3;object-fit:cover;height:auto}.footer{margin-top:24px;padding:16px 0}.has-results #catalogWrap{display:none!important}.discovery-group:focus-within{scroll-margin:20px}@media(max-width:1000px){.discovery-grid,#smartResults{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:650px){.discovery-grid,#smartResults{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}}@media(max-width:420px){.discovery-grid,#smartResults{grid-template-columns:repeat(2,minmax(0,1fr))}}.tv-mode .discovery-grid,.tv-mode #smartResults{grid-template-columns:repeat(5,minmax(0,1fr))}</style><style>
 .discovery-card{border-radius:12px;transition:border-color .18s,box-shadow .18s;background:linear-gradient(160deg,#1b1b20,#111216)}
 .discovery-card:focus-visible{outline:2px solid #e8c67f;outline-offset:3px;box-shadow:0 0 16px #d4ae6540}
 @media(hover:hover){.discovery-card:hover{box-shadow:0 0 18px #d4ae6533;border-color:#d4ae65}}
@@ -857,6 +857,11 @@ html[data-kdb-theme=aurora] #catalogPanel{background:var(--aurora-panel);border-
       available.forEach((item, index) => {
         const block = createPlayerBlock(item.name, id, item.url, index);
         if (!block) return;
+        if(item.unverified){
+          const note=document.createElement('p');note.setAttribute('role','note');note.style.cssText='text-align:center;color:var(--muted);font-size:13px;margin:6px 12px;';
+          note.textContent='Наличие видео в '+item.name+' заранее не подтверждено. Если материал отсутствует или не воспроизводится, выберите другой источник.';
+          block.appendChild(note);
+        }
         playerContainer.appendChild(block);
 
         const tab = document.createElement("button");
@@ -867,7 +872,7 @@ html[data-kdb-theme=aurora] #catalogPanel{background:var(--aurora-panel);border-
         tab.setAttribute("aria-controls", block.id);
         tab.setAttribute("aria-selected", String(index === 0));
         tab.tabIndex = index === 0 ? 0 : -1;
-        tab.textContent = item.unverified?'Alloha — проверить':item.name==='Collaps'?'BOX':item.name;tab.title=item.unverified?'Наличие видео не подтверждено. Открывается только вручную.':'Наличие материала подтверждено каталогом; воспроизведение зависит от источника';
+        tab.textContent = item.name==='Collaps'?'BOX':item.name;tab.title=item.unverified?'Наличие видео не подтверждено API.':'Наличие материала подтверждено каталогом; воспроизведение зависит от источника';
         tab.addEventListener("click", () => activatePlayer(index));
         tab.addEventListener("keydown", event => {
           if (event.key === "ArrowRight" || event.key === "ArrowLeft") {
@@ -916,17 +921,17 @@ html[data-kdb-theme=aurora] #catalogPanel{background:var(--aurora-panel);border-
       back.addEventListener("keydown", navigateActions);
       playerSwitcher.appendChild(favoriteCurrent);
       playerSwitcher.appendChild(back);
-      $("#verifiedSourceNote").hidden=false;$("#verifiedSourceNote").textContent=(hasConfirmedFull?"Показаны источники с подтверждённой записью.":"Полное видео не подтверждено.")+(available.some(x=>x.unverified)?" Alloha можно проверить вручную (наличие не подтверждено).":"")+(available.some(x=>x.name==="Трейлер")&&!hasConfirmedFull?" Найден трейлер.":"");
+      $("#verifiedSourceNote").hidden=false;$("#verifiedSourceNote").textContent=(hasConfirmedFull?"Показаны источники с подтверждённой записью.":"Наличие полного видео не подтверждено API.")+(available.some(x=>x.unverified)?" Для некоторых источников наличие видео проверяется при открытии; при отсутствии переключите плеер.":"")+(available.some(x=>x.name==="Трейлер")&&!hasConfirmedFull?" Найден трейлер.":"");
       playerSection.classList.add("visible");
       document.body.classList.add("has-results");
-      activatePlayer(0, hasConfirmedFull&&!available[0].unverified&&available[0].name!=="Трейлер");
+      activatePlayer(0, available[0].name!=="Трейлер"&&(!available[0].unverified||available[0].name==="Alloha"));
       if(available[0].name==="Трейлер"){const tab=playerSwitcher.querySelector("[role=tab]");if(tab){tab.textContent="Только трейлер — открыть";tab.focus();}}
       if(document.body.classList.contains("tv-mode"))probeAccess();
       personalOpened(id);
       updateCinemaHeading(id,searchToken);
       showCinemaRecommendations(id,searchToken);
       updateSourceCount();
-      setStatus(hasConfirmedFull?"success":"error", "Поиск завершён", `Подтверждённых источников: ${confirmedCount} (включая трейлер, если найден). ${available.some(x=>x.unverified)?"Alloha доступен для ручной проверки.":"Воспроизведение зависит от поставщика."}`);
+      setStatus(hasConfirmedFull?"success":available.some(x=>x.unverified)?"":"error", "Поиск завершён", `Подтверждённых источников: ${confirmedCount} (включая трейлер, если найден). ${available.some(x=>x.unverified)?"Для отдельных плееров наличие видео заранее не подтверждено.":"Воспроизведение зависит от поставщика."}`);
       if (document.body.classList.contains("tv-mode")) {
         const firstTab = playerSwitcher.querySelector(".active");
         if (firstTab) firstTab.focus({preventScroll:true});
@@ -1008,7 +1013,7 @@ html[data-kdb-theme=aurora] #catalogPanel{background:var(--aurora-panel);border-
       return rows.find(x=>kpId(x.kinopoisk_id))||rows[0]||null;
     }
 
-    // Universal Player Engine 1.1: exact identity; separate confirmed and optional Alloha sources.
+    // Universal Player Engine 1.2: exact identity; priority Alloha and conservative VideoSeeD fallback.
     function providerKp(x){return kpId(x?.kinopoisk_id||x?.id_kp||x?.kinopoiskId);}
     function providerMatch(x,id){return isImdb(id)?rawImdb(x)===id:providerKp(x)===id;}
     function providerUrl(v){if(typeof v!=='string'||!v.trim())return null;v=v.trim();const u=validatePlayerUrl(v.startsWith('//')?'https:'+v:v);return u&&u.startsWith('https:')?u:null;}
@@ -1072,10 +1077,24 @@ html[data-kdb-theme=aurora] #catalogPanel{background:var(--aurora-panel);border-
         return {state:confirmed.length?'confirmed':rows.length?'unavailable':data.data==null||Array.isArray(data.data)&&!data.data.length?'unavailable':'unknown',rows:confirmed};
       }catch(_){return {state:'unknown',rows:[]};}
     }
-    async function verifiedVideoSeedRows(id,signal){
-      const data=await catalogGet('https://api.videoseed.tv/apiv2.php',{token:catalogueKeys.videoseed,item:'search',...(isImdb(id)?{imdb:id}:{kp:id})},signal);
-      if(data.status!=='success')throw Error('VideoSeeD API');
-      return discoveryRows(data).filter(x=>providerMatch(x,id));
+    async function verifiedVideoSeedRows(id,signal,onUnknown=()=>{}){
+      const get=async item=>{
+        const data=await catalogGet('https://api.videoseed.tv/apiv2.php',{token:catalogueKeys.videoseed,item,...(isImdb(id)?{imdb:id}:{kp:id})},signal);
+        if(data?.status!=='success')throw Error('VideoSeeD API');
+        const rows=exactProviderRows(data,id);
+        if(!rows.length&&!Array.isArray(data.data)&&!(data.data&&typeof data.data==='object'))throw Error('VideoSeeD response format');
+        return rows;
+      };
+      let rows=[],success=0,failures=0,lastError;
+      try{rows=await get('search');success++;}catch(e){failures++;lastError=e;}
+      if(signal?.aborted)return [];
+      if(rows.some(x=>!providerRowAllowed(x))||rows.some(x=>providerUrl(x.iframe||x.iframe_url)))return rows;
+      const extra=await Promise.allSettled(['movie','serial'].map(get));
+      for(const r of extra){if(r.status==='fulfilled'){success++;rows.push(...r.value);}else{failures++;lastError=r.reason;}}
+      if(signal?.aborted)return [];
+      if(!rows.some(x=>!providerRowAllowed(x))&&!rows.some(x=>providerUrl(x.iframe||x.iframe_url))&&(failures||rows.length))onUnknown();
+      if(!success)throw lastError||Error('VideoSeeD API');
+      return rows;
     }
     async function verifiedHdRows(id,signal){
       if(isImdb(id))return [];
@@ -1085,7 +1104,9 @@ html[data-kdb-theme=aurora] #catalogPanel{background:var(--aurora-panel);border-
     async function verifiedPlayerSelection(id,knownImdb,signal,title){
       const aliases=[id,...(!isImdb(id)&&imdbId(knownImdb)?[imdbId(knownImdb)]:[])];
       async function both(fetcher){const attempts=await Promise.allSettled(aliases.map(fetcher));return attempts.flatMap(r=>r.status==='fulfilled'?r.value:[]);}
-      const jobs=[['Collaps',both(key=>verifiedBoxRows(key,signal))],['VideoSeeD',both(key=>verifiedVideoSeedRows(key,signal))],['HDVB',verifiedHdRows(id,signal)],['Трейлер',both(key=>verifiedBoxRows(key,signal,true))]];
+      let vsUnknown=false;
+      const fetchVs=key=>verifiedVideoSeedRows(key,signal,()=>{vsUnknown=true;});
+      const jobs=[['Collaps',both(key=>verifiedBoxRows(key,signal))],['VideoSeeD',both(fetchVs)],['HDVB',verifiedHdRows(id,signal)],['Трейлер',both(key=>verifiedBoxRows(key,signal,true))]];
       // VeoVeo only when its existing catalogue returns an exact ID, not merely a title match.
       const validTitle=typeof title==='string'&&title.trim()&&!/^ID\s/i.test(title);
       if(validTitle)jobs.push(['VeoVeo',vvCatalog({textFilter:title},signal)]);
@@ -1100,7 +1121,7 @@ html[data-kdb-theme=aurora] #catalogPanel{background:var(--aurora-panel);border-
           if(copyrightImdbIds.has(key))return {players:[],imdb:key,conflict:true};
           const extra=await Promise.allSettled([
             matched.find(x=>x.name==='Collaps').rows.some(x=>providerRowAllowed(x)&&providerUrl(x.iframe_url))?Promise.resolve([]):verifiedBoxRows(key,signal),
-            matched.find(x=>x.name==='VideoSeeD').rows.some(x=>providerRowAllowed(x)&&providerUrl(x.iframe))?Promise.resolve([]):verifiedVideoSeedRows(key,signal),
+            matched.find(x=>x.name==='VideoSeeD').rows.some(x=>providerRowAllowed(x)&&providerUrl(x.iframe||x.iframe_url))?Promise.resolve([]):fetchVs(key),
             matched.find(x=>x.name==='Трейлер').rows.some(x=>providerRowAllowed(x)&&providerUrl(x.iframe_url))?Promise.resolve([]):verifiedBoxRows(key,signal,true)
           ]);
           ['Collaps','VideoSeeD','Трейлер'].forEach((name,i)=>{if(extra[i].status==='fulfilled')matched.find(x=>x.name===name).rows.push(...extra[i].value);});
@@ -1121,12 +1142,12 @@ html[data-kdb-theme=aurora] #catalogPanel{background:var(--aurora-panel);border-
       if(alloha.rows.some(x=>rawImdb(x)&&(copyrightImdbIds.has(rawImdb(x))||alias&&rawImdb(x)!==alias)))return {players:[],imdb:alias,conflict:true};
       const candidates=[];
       for(const group of matched){
-        if(group.name==='Collaps'&&group.rows.some(x=>!providerRowAllowed(x)))continue;
+        if(['Collaps','VideoSeeD'].includes(group.name)&&group.rows.some(x=>!providerRowAllowed(x)))continue;
         for(const row of group.rows){
           if(!providerRowAllowed(row))continue;
           let url=null;
           if(group.name==='Collaps'||group.name==='Трейлер'||group.name==='HDVB')url=providerUrl(row.iframe_url);
-          else if(group.name==='VideoSeeD')url=providerUrl(row.iframe);
+          else if(group.name==='VideoSeeD')url=providerUrl(row.iframe||row.iframe_url);
           else if(group.name==='VeoVeo'){
             const u=new URL(players.VeoVeo(id));
             if(isImdb(id)||!providerKp(row)&&alias){u.searchParams.delete('kp');u.searchParams.set('imdb',alias||id);}
@@ -1138,12 +1159,18 @@ html[data-kdb-theme=aurora] #catalogPanel{background:var(--aurora-panel);border-
       if(alloha.state==='confirmed'){
         const url=providerUrl(players.Alloha(id));if(url)candidates.push({name:'Alloha',url});
       }
-      const order=['Alloha','Collaps','VideoSeeD','VeoVeo','HDVB','Трейлер'];
-      candidates.sort((a,b)=>order.indexOf(a.name)-order.indexOf(b.name));
-      // Explicit manual option for KP only, never automatic, never counted as confirmed.
+      // Alloha takes priority for KP even when its API cannot confirm availability.
       if(alloha.state==='unknown'&&kpId(id)){
         const url=providerUrl(players.Alloha(id));if(url)candidates.push({name:'Alloha',url,unverified:true});
       }
+      // Keep the original KP-only VideoSeeD embed as a manual fallback on uncertain API results.
+      // An explicit restriction or a fully successful empty lookup does not qualify.
+      const vs=matched.find(x=>x.name==='VideoSeeD');
+      if(kpId(id)&&vsUnknown&&!candidates.some(x=>x.name==='VideoSeeD')&&!vs?.rows.some(x=>!providerRowAllowed(x))){
+        const url=providerUrl(players.VideoSeeD(id));if(url)candidates.push({name:'VideoSeeD',url,unverified:true});
+      }
+      const order=['Alloha','Collaps','VeoVeo','HDVB','VideoSeeD','Трейлер'];
+      candidates.sort((a,b)=>order.indexOf(a.name)-order.indexOf(b.name));
       return {players:candidates,imdb:alias||rawImdb(alloha.rows[0]),conflict:false};
     }
     async function hdCatalog(params,signal){return discoveryRows(await catalogGet('https://apivb.com/api/videos.json',{token:catalogueKeys.hdvb,...params},signal)).map(x=>normalizeCatalog(x,'HDVB'));}
