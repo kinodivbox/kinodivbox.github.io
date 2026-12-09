@@ -111,7 +111,7 @@ body:not(.has-results) #catalogWrap{margin-top:14px}
 .discovery-grid{gap:12px}.discovery-copy{padding:8px}.discovery-copy strong{font-size:14px}
 .seo-panel{max-width:980px;margin-top:24px;padding:18px 22px}.seo-panel p{max-width:760px;margin:8px auto;line-height:1.65}.seo-panel h2{margin:0 0 8px}
 @media(max-width:700px){body:not(.has-results) .hero{width:94%;padding:14px 10px}body:not(.has-results) .topbar{padding:8px 0}.discovery-grid{gap:8px}.discovery-group{margin-top:10px}}
-</style><meta name="application-version" content="8.1"><meta name="application-release" content="beta"><style>.tv-mode .player-tab:focus{outline:3px solid white;outline-offset:3px}.tv-controls{display:none}.tv-mode .tv-controls{display:flex;justify-content:center;gap:8px;margin:6px 0}.tv-controls button{background:#17181d;color:var(--accent);border:1px solid var(--line);border-radius:5px;padding:8px 16px}.access-notice{padding:12px;border:1px solid var(--line);border-radius:6px;color:var(--muted);font-size:13px;margin:12px auto}.access-notice button{margin-left:8px}.access-notice[hidden]{display:none!important}.has-results .access-notice{position:fixed;top:8px;left:5%;width:90%;z-index:20;background:#17181d}.discovery-poster img{display:block}</style><style>.category-refresh{background:#17181d;color:var(--accent);border:1px solid var(--line);border-radius:6px;padding:7px 12px}.category-refresh:disabled{opacity:.55}.category-refresh:focus-visible{outline:2px solid var(--accent)}</style><style>body:not(.has-results) .hero{display:block;padding:clamp(14px,3vw,36px);min-height:0;background:linear-gradient(150deg,#19171a,#101116 45%);overflow:visible}.hero-content{width:100%;max-width:none}.search-card{max-width:none;width:100%}.catalog-wrap{border-top:1px solid var(--line);padding-top:24px;text-align:left}.discovery-grid,#smartResults{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}.discovery-copy strong,.smart-item strong{white-space:normal;overflow-wrap:anywhere;line-height:1.35;display:block;-webkit-line-clamp:unset}.discovery-copy{min-height:72px}.smart-item{min-width:0}.smart-item img,.smart-poster{width:100%;aspect-ratio:2/3;object-fit:cover;height:auto}.footer{margin-top:24px;padding:16px 0}.has-results #catalogWrap{display:none!important}.discovery-group:focus-within{scroll-margin:20px}@media(max-width:1000px){.discovery-grid,#smartResults{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:650px){.discovery-grid,#smartResults{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}}@media(max-width:420px){.discovery-grid,#smartResults{grid-template-columns:repeat(2,minmax(0,1fr))}}.tv-mode .discovery-grid,.tv-mode #smartResults{grid-template-columns:repeat(5,minmax(0,1fr))}</style><style>
+</style><meta name="application-version" content="8.1.1"><meta name="application-release" content="beta"><style>.tv-mode .player-tab:focus{outline:3px solid white;outline-offset:3px}.tv-controls{display:none}.tv-mode .tv-controls{display:flex;justify-content:center;gap:8px;margin:6px 0}.tv-controls button{background:#17181d;color:var(--accent);border:1px solid var(--line);border-radius:5px;padding:8px 16px}.access-notice{padding:12px;border:1px solid var(--line);border-radius:6px;color:var(--muted);font-size:13px;margin:12px auto}.access-notice button{margin-left:8px}.access-notice[hidden]{display:none!important}.has-results .access-notice{position:fixed;top:8px;left:5%;width:90%;z-index:20;background:#17181d}.discovery-poster img{display:block}</style><style>.category-refresh{background:#17181d;color:var(--accent);border:1px solid var(--line);border-radius:6px;padding:7px 12px}.category-refresh:disabled{opacity:.55}.category-refresh:focus-visible{outline:2px solid var(--accent)}</style><style>body:not(.has-results) .hero{display:block;padding:clamp(14px,3vw,36px);min-height:0;background:linear-gradient(150deg,#19171a,#101116 45%);overflow:visible}.hero-content{width:100%;max-width:none}.search-card{max-width:none;width:100%}.catalog-wrap{border-top:1px solid var(--line);padding-top:24px;text-align:left}.discovery-grid,#smartResults{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}.discovery-copy strong,.smart-item strong{white-space:normal;overflow-wrap:anywhere;line-height:1.35;display:block;-webkit-line-clamp:unset}.discovery-copy{min-height:72px}.smart-item{min-width:0}.smart-item img,.smart-poster{width:100%;aspect-ratio:2/3;object-fit:cover;height:auto}.footer{margin-top:24px;padding:16px 0}.has-results #catalogWrap{display:none!important}.discovery-group:focus-within{scroll-margin:20px}@media(max-width:1000px){.discovery-grid,#smartResults{grid-template-columns:repeat(4,minmax(0,1fr))}}@media(max-width:650px){.discovery-grid,#smartResults{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}}@media(max-width:420px){.discovery-grid,#smartResults{grid-template-columns:repeat(2,minmax(0,1fr))}}.tv-mode .discovery-grid,.tv-mode #smartResults{grid-template-columns:repeat(5,minmax(0,1fr))}</style><style>
 .discovery-card{border-radius:12px;transition:border-color .18s,box-shadow .18s;background:linear-gradient(160deg,#1b1b20,#111216)}
 .discovery-card:focus-visible{outline:2px solid #e8c67f;outline-offset:3px;box-shadow:0 0 16px #d4ae6540}
 @media(hover:hover){.discovery-card:hover{box-shadow:0 0 18px #d4ae6533;border-color:#d4ae65}}
@@ -938,6 +938,14 @@ body.tv-mode #collections75,body.has-results #collections75,body.catalog-open61 
     const VIBIX_ROOT81='https://vibix.org';
     const VIBIX_KEY81='kdb.vibix.testKey81';
     const vibixKnown81=new Map(),vibixDetailCache81=new Map(),vibixDict81=new Map();
+    const vibixPlayerErrors811=new Map();
+    function vibixError811(code,label,detail){const e=new Error('Vibix: '+detail);e.vibixLabel=label;e.vibixCode=code;return e;}
+    function vibixHttpError811(status){
+      if(status===401)return vibixError811('401','HTTP 401','Авторизация отклонена. Проверьте действительность API-ключа.');
+      if(status===403)return vibixError811('403','HTTP 403','API запретил запрос. Проверьте разрешения ключа и площадки.');
+      if(status===429)return vibixError811('429','HTTP 429','Лимит запросов API. Повторите позже.');
+      return vibixError811(String(status),'HTTP '+status,'API вернул HTTP '+status+'.');
+    }
     function vibixToken81(){try{return (sessionStorage.getItem(VIBIX_KEY81)||'').trim();}catch(_){return '';}}
     function vibixConfigured81(){return !!vibixToken81();}
     async function vibixRequest81(path,params={},signal){
@@ -951,9 +959,10 @@ body.tv-mode #collections75,body.has-results #collections75,body.catalog-open61 
       try{return await Promise.race([ (async()=>{
         const r=await fetch(u.href,{method:'GET',headers:{Authorization:'Bearer '+token,Accept:'application/json'},mode:'cors',credentials:'omit',cache:'no-store',redirect:'error',...(c?{signal:c.signal}:{})});
         if(r.status===404&&/\/videos\/(kp|imdb)\//.test(u.pathname))return null;
-        if(!r.ok)throw Error('Vibix HTTP '+r.status);
-        const data=await r.json();if(data?.success===false)throw Error('Vibix API');return data;
-      })(),new Promise((_,reject)=>{timer=setTimeout(()=>{abort();reject(Error('Vibix timeout'));},8500);})]);}finally{clearTimeout(timer);signal?.removeEventListener('abort',abort);}
+        if(!r.ok)throw vibixHttpError811(r.status);
+        let data;try{data=await r.json();}catch(_){throw vibixError811('json','ответ API','API вернул не JSON.');}
+        if(data?.success===false)throw vibixError811('api','отказ API','API сообщил об ошибке.');return data;
+      })(),new Promise((_,reject)=>{timer=setTimeout(()=>{reject(vibixError811('timeout','тайм-аут','API не ответил за 8,5 секунды.'));abort();},8500);})]);}catch(e){if(signal?.aborted)throw e;if(e?.vibixCode)throw e;if(e?.name==='TypeError')throw vibixError811('network','сеть / CORS','Браузер не получил доступ к ответу API: возможны CORS, перенаправление или сетевая ошибка. Проверьте Network в DevTools.');throw e;}finally{clearTimeout(timer);signal?.removeEventListener('abort',abort);}
     }
     function vibixRow81(x){
       if(!x||typeof x!=='object')return null;
@@ -969,16 +978,28 @@ body.tv-mode #collections75,body.has-results #collections75,body.catalog-open61 
       const key=kind+':'+id,cached=vibixDetailCache81.get(key);
       if(cached&&Date.now()-cached.time<300000)return cached.value;
       const d=await vibixRequest81('publisher/videos/'+kind+'/'+encodeURIComponent(id),{},signal);
-      let x=d?.data??d;if(Array.isArray(x))x=x.length===1?x[0]:null;
-      if(x&&typeof x==='object'){
-        const actual=kind==='kp'?copyrightKey(x.kp_id??x.kinopoisk_id):String(x.imdb_id||'').toLowerCase();
-        if(actual!==String(id).toLowerCase())x=null;
-      }else x=null;
+      let x=d;
+      if(d!==null){
+        const identity=v=>kind==='kp'?copyrightKey(v?.kp_id??v?.kinopoisk_id):String(v?.imdb_id||'').toLowerCase();
+        const candidates=[d,d?.data,d?.data?.data,d?.video,d?.data?.video].flatMap(v=>Array.isArray(v)?v:[v]).filter(v=>v&&typeof v==='object'&&!Array.isArray(v));
+        x=candidates.find(v=>identity(v)===String(id).toLowerCase()&&typeof v.iframe_url==='string')||candidates.find(v=>identity(v)===String(id).toLowerCase())||null;
+        if(!x)throw vibixError811('identity','проверка ID','Ответ API не содержит совпадающего ID. Адрес не принят.');
+      }
       if(signal?.aborted)return null;
       if(x)vibixRemember81(vibixRow81(x));
       vibixDetailCache81.set(key,{time:Date.now(),value:x});while(vibixDetailCache81.size>100)vibixDetailCache81.delete(vibixDetailCache81.keys().next().value);return x;
     }
-    async function vibixPlayer81(id,signal){const d=await vibixDetails81('kp',copyrightKey(id),signal);const u=typeof d?.iframe_url==='string'?validatePlayerUrl(d.iframe_url):null;return u&&u.startsWith('https://')?u:null;}
+    async function vibixPlayer81(id,signal){
+      const key=copyrightKey(id);vibixPlayerErrors811.delete(key);
+      try{
+        const d=await vibixDetails81('kp',key,signal);
+        if(!d)throw vibixError811('404','не найден','API не вернул запись по этому КП ID (HTTP 404).');
+        const raw=typeof d.iframe_url==='string'?d.iframe_url.trim():'';
+        const u=raw?validatePlayerUrl(raw.startsWith('//')?'https:'+raw:raw):null;
+        if(!u||!u.startsWith('https://'))throw vibixError811('url','нет HTTPS','API не вернул допустимый HTTPS-адрес iframe.');
+        return u;
+      }catch(e){if(!signal?.aborted){vibixPlayerErrors811.set(key,{label:e?.vibixLabel||'ошибка',detail:e?.vibixCode?e.message:'Vibix: неизвестная ошибка запроса.'});while(vibixPlayerErrors811.size>30)vibixPlayerErrors811.delete(vibixPlayerErrors811.keys().next().value);}throw e;}
+    }
     async function vibixDictionary81(name){
       const previous=vibixDict81.get(name);if(previous&&Date.now()-previous.time<3600000)return previous.promise;
       const promise=vibixRequest81('publisher/videos/'+name).then(d=>{
@@ -1546,7 +1567,7 @@ body.tv-mode #collections75,body.has-results #collections75,body.catalog-open61 
           const safeUrl = typeof result === "string" ? validatePlayerUrl(result) : null;
           return safeUrl ? { name, url: safeUrl } : null;
         } catch (error) {
-          console.warn(`Источник ${name} недоступен:`, error);
+          if(name==='Vibix')console.warn('Vibix:',vibixPlayerErrors811.get(copyrightKey(id))?.detail||'Запрос не выполнен.');else console.warn(`Источник ${name} недоступен:`, error);
           return null;
         } finally {
           if (timeoutId) clearTimeout(timeoutId);
@@ -1607,7 +1628,7 @@ body.tv-mode #collections75,body.has-results #collections75,body.catalog-open61 
         const tab=playerSwitcher.querySelectorAll('[role=tab]')[pendingSlot], old=playerContainer.children[pendingSlot];if(!tab||!old)return;
         const block=item&&createPlayerBlock(item.name,id,item.url,pendingSlot);
         if(block){old.replaceWith(block);tab.disabled=false;tab.textContent=entry.name;}
-        else{tab.textContent=entry.name+' недоступен';tab.title='Источник не ответил или контент отсутствует';}
+        else{const failure=entry.name==='Vibix'?vibixPlayerErrors811.get(copyrightKey(id)):null;tab.textContent=failure?'Vibix · '+failure.label:entry.name+' недоступен';tab.title=failure?failure.detail:'Источник не ответил или контент отсутствует';tab.setAttribute('aria-label',tab.title);}
         updateSourceCount();
       });});
       function updateSourceCount(){const count=playerSwitcher.querySelectorAll('[role=tab]:not(:disabled)').length;$('#playerSubheading').textContent='Получено ссылок на источники: '+count+'. Работу видео проверьте в плеере.';}
