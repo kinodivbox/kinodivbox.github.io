@@ -1034,7 +1034,7 @@ body.collections-modal867 #backTop{visibility:hidden}
 
 <style id="cinema867r">
 /* Category shortcuts remain visible while a collection is open. */
-body.collections-open75:not(.tv-mode):not(.has-results):not(.personal-open61):not(.search-open61) #homeCategories864{display:block!important}
+body.collections-open75:not(.catalog-open61):not(.tv-mode):not(.has-results):not(.personal-open61):not(.search-open61) #homeCategories864{display:block!important}
 /* Darken surrounding surfaces only: keep controls, posters and video legible. */
 body.cinema-dim867r.has-results:not(.tv-mode){background:#050609!important}
 body.cinema-dim867r.has-results:not(.tv-mode) #playerSection.visible{background:linear-gradient(180deg,#111218,#08090c)!important;box-shadow:0 0 0 1px var(--studio-halo2),0 0 18px var(--studio-halo)!important;transition:background-color .2s ease,box-shadow .2s ease}
@@ -1156,7 +1156,7 @@ body:not(.tv-mode).has-results #cinemaSourceMenu868 .player-tab{width:100%;max-w
 #trailerStopped868{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-size:14px;background:#000;pointer-events:none}
 @media(max-width:600px) and (orientation:portrait){body.has-results #cinemaDialog868r .player-frame-wrap{aspect-ratio:auto!important;height:clamp(240px,55vh,480px)!important;height:clamp(240px,55dvh,480px)!important;max-height:calc(100vh - 82px)!important;max-height:calc(100dvh - 82px)!important;min-height:0!important;padding-top:0!important}#cinemaDialog868r[open]{width:calc(100vw - 12px);max-height:calc(100dvh - 12px)}#cinemaSourceMenu868{width:min(380px,calc(100vw - 24px));max-width:calc(100vw - 24px)}body:not(.tv-mode).has-results #cinemaActions868>.player-tab,#cinemaSourceTrigger868{font-size:13px;padding:8px 10px}}
 </style>
-<style>#cacheNotice869{font-size:12px;padding:8px 12px;margin:0 0 10px;border:1px solid currentColor;border-radius:10px;opacity:.9;text-align:center}#cacheNotice869[hidden]{display:none!important}</style><style id="smart-cache-cinema869">
+<style id="smart-cache-cinema869">
 @media(min-width:1000px){body.has-results:not(.tv-mode) #cinemaTrailer868{width:min(1040px,100%,calc((100vh - 180px)*1.77778 + 16px));width:min(1040px,100%,calc((100dvh - 180px)*1.77778 + 16px));}}
 #cinemaSourceMenu868:not([open]),#sourceShade869[hidden],#cacheDialog869:not([open]),#cacheShade869[hidden]{display:none!important}
 #cinemaSourceMenu868[open],#cacheDialog869[open]{position:fixed;inset:0;transform:none;margin:auto;box-sizing:border-box;width:min(460px,calc(100vw - 24px));max-width:calc(100vw - 24px);max-height:calc(100vh - 24px);max-height:calc(100dvh - 24px);padding:16px;overflow:auto;overscroll-behavior:contain;color:var(--ink,#eee);background:var(--glass-modal867,#242017);border:1px solid var(--studio-accent,#d4ae65);border-radius:16px;box-shadow:0 12px 45px #000b,0 0 20px var(--studio-halo,#d4ae6533);z-index:11005;animation:cinemaIn868r .18s ease-out}
@@ -1167,7 +1167,40 @@ body:not(.tv-mode).has-results #cinemaSourceMenu868 #playerSwitcher{background:t
 #cacheDialog869{text-align:center}#cacheDialog869 .cacheSymbol869{width:54px;height:54px;margin:0 auto 12px;border:1px solid var(--studio-rim,#806438);border-radius:16px;display:grid;place-items:center;color:var(--studio-light,#efd39a);background:var(--glass-btn867,#292219)}#cacheDialog869 .cacheSymbol869 svg{width:30px;height:30px}#cacheDialog869 p{margin:8px 0 18px}#cacheClose869{width:100%;font-weight:700;background:var(--studio-button,#e8c47e);color:var(--studio-on,#17120b)}
 @media(max-height:430px){#cinemaSourceMenu868[open],#cacheDialog869[open]{padding:10px}.sourceHead869{margin-bottom:8px}body:not(.tv-mode).has-results #cinemaSourceMenu868 #playerSwitcher{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}body:not(.tv-mode).has-results #cinemaSourceMenu868 .player-tab{min-height:38px}#cacheDialog869 .cacheSymbol869{width:36px;height:36px;margin-bottom:6px}}
 @media(prefers-reduced-motion:reduce){#cinemaSourceMenu868[open],#cacheDialog869[open]{animation:none}}
-</style><style id="cinemaReturn869Style">#cinemaActions868>.cinema-return869{gap:6px;white-space:nowrap}#cinemaActions868>.cinema-return869 svg{width:20px;height:20px;flex:none}#cinemaActions868>.cinema-return869:focus-visible{outline:2px solid var(--studio-accent);outline-offset:3px}@media(max-width:600px){body:not(.tv-mode).has-results #cinemaActions868>.cinema-return869{padding:7px 9px;font-size:12px;min-height:44px}}</style></head>
+</style><style id="cinemaReturn869Style">#cinemaActions868>.cinema-return869{gap:6px;white-space:nowrap}#cinemaActions868>.cinema-return869 svg{width:20px;height:20px;flex:none}#cinemaActions868>.cinema-return869:focus-visible{outline:2px solid var(--studio-accent);outline-offset:3px}@media(max-width:600px){body:not(.tv-mode).has-results #cinemaActions868>.cinema-return869{padding:7px 9px;font-size:12px;min-height:44px}}</style><style id="connectionFix869">body.sources-restricted869.has-results #cinemaSourceWrap868,body.sources-restricted869.has-results #playerSwitcher,body.sources-restricted869.has-results #tvSourceNote85,body.sources-restricted869.has-results #playerSubheading{display:none!important}.cache-search-note869{grid-column:1/-1}body.tv-mode #cacheDialog869[open]{width:min(560px,calc(100vw - 24px));font-size:clamp(16px,1.5vw,22px)}body.tv-mode #cacheDialog869 p{font-size:clamp(16px,1.5vw,22px)}body.tv-mode #cacheDialog869 h2{font-size:clamp(22px,2vw,30px)}</style><style id="unifiedButtons869">
+/* Shared theme tokens: primary actions, neutral navigation, selected state.
+   Do not restyle studio-brand tiles, poster controls, or the TV interface. */
+body:not(.tv-mode){--navGlass869:linear-gradient(145deg,var(--studio-halo2),var(--glass-btn867));--action869:var(--studio-button)}
+html[data-kdb-theme] body:not(.tv-mode) :is(#allMore865,#catalogPanel #catalogMore,#collectionMore75,#searchLaunch868 #searchFind868,#searchForm #searchButton,#cacheDialog869 #cacheClose869){background:var(--action869)!important;color:var(--studio-on)!important;border-color:var(--studio-accent)!important;font-weight:700;box-shadow:0 2px 9px var(--studio-halo2)}
+html[data-kdb-theme] body:not(.tv-mode) :is(#allMore865,#catalogPanel #catalogMore,#collectionMore75){min-height:44px;padding:9px 14px;border-radius:10px;font-size:14px;line-height:1.35}
+/* Make equivalent category shortcuts use the same surface on home and in collections. */
+html[data-kdb-theme] body:not(.tv-mode):not(.has-results) :is(#homeCategoryGrid864 button,.studio-rail62 #catalogTypes button:not([aria-pressed=true]),#collectionBrands75 button[data-collection75=all]){background:var(--navGlass869)!important;color:var(--studio-light)!important;border-color:var(--studio-rim)!important;box-shadow:none}
+html[data-kdb-theme] body:not(.tv-mode) :is(#homeCategoryGrid864 button,.studio-rail62 #catalogTypes button,#collectionBrands75 button[data-collection75=all]) svg{color:inherit}
+html[data-kdb-theme] body:not(.tv-mode) :is(.studio-rail62 #catalogTypes button[aria-pressed=true],#catalogSideFilters button[aria-pressed=true],#searchLaunch868 #personal865[aria-pressed=true]){background:var(--action869)!important;color:var(--studio-on)!important;border-color:var(--studio-accent)!important}
+/* Secondary controls share the transparent theme palette instead of legacy Gold/Aurora colors. */
+html[data-kdb-theme] body:not(.tv-mode) :is(#collectionClose75,#catalogSideFilters button:not([aria-pressed=true]),#catalogPanel #catalogRetry,#collectionAllList752 button,#searchLaunch868 button:not(#searchFind868):not([aria-pressed=true]),#supportSlot701 .top-links :is(a,#backupToggle),#cinemaActions868>.player-tab:not(.active):not([aria-pressed=true]),#cinemaSourceTrigger868,#cinemaSourceMenu868 .player-tab:not(.active),#backupPanel .personal-tools button,#backupClose866,#searchClose868,#collectionAllClose752,#cinemaSourceClose869,#cinemaClose868r,#trailerToggle868,#voiceClose){background:var(--navGlass869)!important;color:var(--studio-light)!important;border-color:var(--studio-rim)!important}
+html[data-kdb-theme] body:not(.tv-mode) :is(#cinemaSourceMenu868 #playerSwitcher .player-tab.active,#cinemaActions868>.player-tab[aria-pressed=true]){background:var(--action869)!important;color:var(--studio-on)!important;border-color:var(--studio-accent)!important}
+html[data-kdb-theme] body:not(.tv-mode) :is(#themeToggle){background:var(--glass-btn867)!important}
+@media(hover:hover) and (pointer:fine){html[data-kdb-theme] body:not(.tv-mode) :is(#homeCategoryGrid864 button,#catalogTypes button,#catalogSideFilters button,#collectionBrands75 button[data-collection75=all],#collectionClose75,#allMore865,#catalogMore,#collectionMore75,#cinemaSourceTrigger868,#cinemaSourceMenu868 .player-tab,#supportSlot701 .top-links :is(a,#backupToggle)):hover:not(:disabled){border-color:var(--studio-accent)!important;box-shadow:0 0 10px var(--studio-halo2);filter:brightness(1.12)}}
+html[data-kdb-theme] body:not(.tv-mode) :is(#homeCategoryGrid864 button,#catalogTypes button,#catalogSideFilters button,#collectionBrands75 button[data-collection75=all],#collectionClose75,#allMore865,#catalogMore,#collectionMore75,#cinemaSourceTrigger868,#cinemaSourceMenu868 .player-tab):focus-visible{outline:2px solid var(--studio-accent)!important;outline-offset:3px}
+/* While the rail is present, it is the only category navigation. */
+body.catalog-open61.collections-open75:not(.tv-mode) #homeCategories864{display:none!important}
+</style><style id="cinemaPreviewStyle869">
+#cinemaPreview869[hidden],#previewRetry869[hidden],#cinemaTrailerSlot868[hidden],#cinemaSourceTrigger868[hidden]{display:none!important}
+#cinemaTrailer868.preview-only869 .trailer-head868{display:none!important}
+body.preview-only869 #cinemaSourceWrap868{display:contents}
+#cinemaPreview869{box-sizing:border-box;min-height:240px;aspect-ratio:16/9;border:1px solid var(--studio-rim);border-radius:11px;padding:clamp(12px,3vw,32px);display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:clamp(8px,1.3vw,16px);color:var(--studio-light);background:radial-gradient(ellipse at 50% 35%,var(--studio-halo),transparent 72%),var(--glass-card867);overflow:hidden}
+#cinemaPreview869 .preview-icon869{width:clamp(36px,6vw,72px);height:auto;flex:none;filter:drop-shadow(0 0 10px var(--studio-halo))}
+#cinemaPreview869 h3{margin:0;font-size:clamp(19px,3vw,32px);line-height:1.2;color:var(--studio-light)}
+#cinemaPreview869 p{margin:0;color:var(--muted);font-size:clamp(13px,1.5vw,17px);line-height:1.45}
+#previewSource869{display:inline-flex;gap:8px;align-items:center;justify-content:center;min-height:44px;max-width:100%;padding:10px 20px;border-radius:11px;border:1px solid var(--studio-accent);background:var(--studio-button);color:var(--studio-on);font:inherit;font-weight:700;cursor:pointer;box-shadow:0 2px 12px var(--studio-halo2)}
+#previewSource869 svg{width:21px;height:21px;flex:none}#previewRetry869{min-height:40px;padding:6px 12px;color:var(--studio-light);background:var(--glass-btn867);border:1px solid var(--studio-rim);border-radius:8px;cursor:pointer;font:inherit;font-size:13px}
+#previewSource869:focus-visible,#previewRetry869:focus-visible,#trailerToggle868:focus-visible{outline:2px solid var(--studio-accent);outline-offset:3px}
+#trailerToggle868{min-height:40px;font-size:13px;font-weight:600}
+body.sources-restricted869 #cinemaPreview869,body.sources-restricted869 #previewSource869{display:none!important}
+@media(max-width:600px){#cinemaPreview869{aspect-ratio:auto;min-height:224px;gap:10px}#previewSource869{padding:9px 14px;font-size:14px}}
+</style>
+</head>
 <body>
   <header class="shell topbar studio-header62">
     <div class="studio-mainnav62"><h1 class="center-brand"><button id="brandHomeButton" type="button" aria-label="KinoDivBox — на главную"><span class="brand-mark" aria-hidden="true">▶</span><span class="cinematicBrand70">KinoDivBox</span><span class="brand-home868" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15 16 4l13 11M7 12v15h18V12M13 27v-9h6v9"/></svg></span></button><span id="brandTVSlot705"></span></h1><div id="cinematicSearchSlot70"><div id="searchLaunch868" role="group" aria-label="Поиск и коллекция"><button id="searchOpen868" type="button" aria-haspopup="dialog" aria-controls="searchDialog868"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span>Название, ID или ссылка</span></button><button id="searchMic868" type="button" aria-label="Голосовой поиск" title="Голосовой поиск" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M8 22h8"/></svg></button><button id="searchFind868" type="button" aria-haspopup="dialog">Найти</button><button id="personal865" type="button" aria-pressed="false" aria-label="Моя коллекция — избранное и история" title="Моя коллекция"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg></button></div></div><div class="navigation61" role="group" aria-label="Разделы сайта"><button type="button" id="favoritesToggle" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg>Избранное</button><button type="button" id="historyToggle" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2.5 6.5M3 4v7h7M12 7v5l3 2"/></svg>История</button></div><div class="studio-theme62"><div id="themeToggle" role="group" aria-label="Цветовая тема"><button type="button" data-theme861="gold" aria-pressed="true">♛ Gold</button><button type="button" data-theme861="aurora" aria-pressed="false">Aurora</button><button type="button" data-theme861="sapphire" aria-pressed="false">Sapphire</button></div></div></div>
@@ -1181,7 +1214,7 @@ body:not(.tv-mode).has-results #cinemaSourceMenu868 #playerSwitcher{background:t
 
   <main>
 
-    <dialog id="cacheDialog869" aria-labelledby="cacheTitle869" aria-describedby="cacheText869"><div class="cacheSymbol869" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8a16 16 0 0 1 20 0M5 12a11 11 0 0 1 14 0m-11 4a6 6 0 0 1 8 0"/><circle cx="12" cy="20" r=".8" fill="currentColor"/><path id="cacheSlash869" d="M3 3l18 18"/></svg></div><h2 id="cacheTitle869">Автономный режим</h2><p id="cacheText869"></p><button id="cacheClose869" type="button">Понятно</button></dialog><div id="cacheShade869" hidden></div><section class="shell hero" id="search"><div id="cacheNotice869" role="status" hidden></div>
+    <dialog id="cacheDialog869" aria-labelledby="cacheTitle869" aria-describedby="cacheText869"><div class="cacheSymbol869" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8a16 16 0 0 1 20 0M5 12a11 11 0 0 1 14 0m-11 4a6 6 0 0 1 8 0"/><circle cx="12" cy="20" r=".8" fill="currentColor"/><path id="cacheSlash869" d="M3 3l18 18"/></svg></div><h2 id="cacheTitle869">Автономный режим</h2><p id="cacheText869"></p><button id="cacheClose869" type="button">Понятно</button></dialog><div id="cacheShade869" hidden></div><section class="shell hero" id="search">
       <div class="hero-content">
       
       <p class="hero-copy">Кино начинается здесь</p>
@@ -1235,7 +1268,7 @@ body:not(.tv-mode).has-results #cinemaSourceMenu868 #playerSwitcher{background:t
           <h2 id="playerHeading">Кинозал</h2>
           <p id="playerSubheading">Выберите источник для просмотра.</p>
         </div>
-        <section id="cinemaTrailer868" hidden aria-labelledby="cinemaTrailerTitle868"><div class="trailer-head868"><h3 id="cinemaTrailerTitle868">Трейлер</h3><span>Ознакомительный просмотр</span><button type="button" id="trailerToggle868">Остановить трейлер</button></div><div id="cinemaTrailerSlot868"></div><p class="trailer-note868">Если трейлер недоступен, выберите балансер ниже для просмотра.</p></section>
+        <section id="cinemaTrailer868" hidden aria-labelledby="cinemaTrailerTitle868"><div class="trailer-head868"><h3 id="cinemaTrailerTitle868">Трейлер</h3><span>Ознакомительный просмотр</span><button type="button" id="trailerToggle868">Пропустить трейлер</button></div><div id="cinemaTrailerSlot868"></div><div id="cinemaPreview869" hidden><svg class="preview-icon869" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="23" width="48" height="32" rx="5"/><path d="M8 23 5 12 51 3l3 11-46 9ZM19 9l8 9M36 6l8 9M27 32l13 7-13 8Z"/></svg><h3 id="cinemaPreviewTitle869">Приятного просмотра!</h3><p>Выберите балансер, чтобы начать просмотр.</p><button id="previewSource869" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="cinemaSourceMenu868"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m10 8 6 4-6 4z"/></svg>Выбрать балансер</button><button id="previewRetry869" type="button" hidden>Вернуть трейлер</button></div></section>
         <div id="cinemaActions868" hidden role="group" aria-label="Управление кинозалом"><div id="cinemaSourceWrap868"><button type="button" id="cinemaSourceTrigger868" aria-haspopup="dialog" aria-expanded="false" aria-controls="cinemaSourceMenu868"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m10 8 6 4-6 4z"/></svg><span>Балансеры</span><span aria-hidden="true">⌄</span></button><dialog id="cinemaSourceMenu868" hidden aria-labelledby="cinemaSourceTitle869"><div class="sourceHead869"><div><h2 id="cinemaSourceTitle869">Выберите балансер</h2><p>Источник для просмотра фильма</p></div><button id="cinemaSourceClose869" type="button" aria-label="Закрыть выбор балансера" title="Закрыть">✕</button></div></dialog><div id="sourceShade869" hidden></div></div></div><div id="playerSwitcher" role="tablist" aria-label="Выбор видеоплеера"></div><p id="tvSourceNote85" hidden role="status"></p>
       </div>
       <div id="connectionRecovery" hidden role="status" aria-live="polite" style="padding:16px;text-align:center;border:1px solid #d4ae6544;border-radius:12px;margin:12px auto;background:var(--aurora-panel,#17171c);color:inherit"><strong>Восстанавливаем соединение…</strong><p id="connectionRecoveryText">Ожидаем восстановления подключения и повторной проверки ограничений.</p><button id="connectionRetry" type="button" class="category-refresh">↻ Повторить проверку</button></div>
@@ -1245,7 +1278,7 @@ body:not(.tv-mode).has-results #cinemaSourceMenu868 #playerSwitcher{background:t
     <div class="access-symbol" aria-hidden="true">!</div>
     <div class="access-kicker">KINODIVBOX</div>
     <h2 id="accessTitle">Разрешите рекламу для просмотра</h2>
-    <p id="accessDescription">При повторной проверке обнаружены признаки фильтрации рекламы. Если используется блокировщик рекламы, разрешите рекламу для этого сайта.</p>
+    <p id="accessDescription">При повторной проверке обнаружены признаки фильтрации рекламы. Если используется блокировщик рекламы, разрешите рекламу для этого сайта и нажмите «Проверить снова». Выбор балансеров появится после успешной проверки.</p>
     <div class="access-steps">Не отключайте антивирус, веб-защиту или защиту от угроз. Если предупреждение сохраняется, обратитесь в поддержку: kinodivbox@gmail.com.</div>
     <button type="button" class="category-refresh" id="accessRetry"><span aria-hidden="true">↻</span> Проверить снова</button>
     <p id="accessFeedback" role="status" aria-live="polite">Просмотр временно недоступен. Поиск и каталоги доступны.</p>
@@ -1348,19 +1381,18 @@ body:not(.tv-mode).has-results #cinemaSourceMenu868 #playerSwitcher{background:t
     // Copyright Control 1.0 — shared policy, checked before playback.
     // 8.6.9 — persistent catalogue snapshots, never playback permissions.
     const cacheDay869=86400000,cacheLimit869=100;
-    let cacheDB869=null,cacheFailed869=false,cacheOffline869=navigator.onLine===false,cacheApiFailed869=false;
+    let cacheDB869=null,cacheFailed869=false,cacheOffline869=navigator.onLine===false;
     const cacheMemory869=new Map();
     function cacheOpen869(){if(cacheDB869)return cacheDB869;cacheDB869=new Promise(resolve=>{try{const r=indexedDB.open('KinoDivBoxBetaSmartCache',1);r.onupgradeneeded=()=>{r.result.createObjectStore('snapshots',{keyPath:'key'});};r.onsuccess=()=>{r.result.onversionchange=()=>{r.result.close();cacheDB869=null;};resolve(r.result);};r.onerror=r.onblocked=()=>{cacheFailed869=true;resolve(null);};}catch(_){cacheFailed869=true;resolve(null);}});return cacheDB869;}
     async function cacheRead869(key){if(cacheMemory869.has(key))return cacheMemory869.get(key).value;const db=await cacheOpen869();if(!db)return null;return new Promise(resolve=>{try{const r=db.transaction('snapshots').objectStore('snapshots').get(key);r.onsuccess=()=>resolve(r.result?.value??null);r.onerror=()=>resolve(null);}catch(_){resolve(null);}});}
     async function cacheWrite869(key,value){if(!value)return;const entry={key,value,at:Date.now()};cacheMemory869.set(key,entry);if(cacheMemory869.size>60)cacheMemory869.delete(cacheMemory869.keys().next().value);const db=await cacheOpen869();if(!db)return;try{const tx=db.transaction('snapshots','readwrite'),st=tx.objectStore('snapshots');st.put(entry);const r=st.getAllKeys();r.onsuccess=()=>{if(r.result.length>cacheLimit869){const all=st.getAll();all.onsuccess=()=>{const old=all.result.sort((a,b)=>a.at-b.at);for(const x of old.slice(0,old.length-cacheLimit869))st.delete(x.key);};}};tx.onerror=()=>{cacheFailed869=true;};}catch(_){cacheFailed869=true;}}
     async function cacheAll869(){const db=await cacheOpen869();if(!db)return [...cacheMemory869.values()];return new Promise(resolve=>{try{const r=db.transaction('snapshots').objectStore('snapshots').getAll();r.onsuccess=()=>resolve(r.result||[]);r.onerror=()=>resolve([...cacheMemory869.values()]);}catch(_){resolve([...cacheMemory869.values()]);}});}
-    function cacheNotice869(){const el=$('#cacheNotice869');if(!el)return;const offline=navigator.onLine===false||cacheOffline869;const text=offline?'Автономный режим · сохранённый каталог':!copyrightReady?'Проверка доступности недоступна · сохранённый каталог':cacheApiFailed869?'Часть источников недоступна · используются сохранённые данные':'';el.textContent=text;el.hidden=!text;}
-    let cacheDialogTimer869=null,cacheDialogOrigin869=null;
+    let cacheDialogTimer869=null,cacheDialogOrigin869=null,cacheConnectionEpoch869=0;
     function closeCacheDialog869(){const d=$('#cacheDialog869');clearTimeout(cacheDialogTimer869);if(d.open){if(typeof d.close==='function')d.close();else d.removeAttribute('open');}$('#cacheShade869').hidden=true;document.body.classList.remove('cache-modal869');if(cacheDialogOrigin869?.isConnected&&cacheDialogOrigin869.getClientRects().length)cacheDialogOrigin869.focus({preventScroll:true});cacheDialogOrigin869=null;}
-    function showCacheDialog869(online=false){const d=$('#cacheDialog869');clearTimeout(cacheDialogTimer869);$('#cacheTitle869').textContent=online?'Соединение восстановлено':'Автономный режим';$('#cacheText869').textContent=online?'Интернет снова доступен. Восстанавливаем подключение и синхронизируем каталог.':'Сохранённые фильмы, каталоги и поиск доступны. Для просмотра видео требуется подключение к интернету.';$('#cacheSlash869').style.display=online?'none':'';$('#cacheClose869').textContent=online?'Продолжить':'Понятно';if(!d.open){cacheDialogOrigin869=document.activeElement;try{d.showModal();}catch(_){d.setAttribute('open','');$('#cacheShade869').hidden=false;}}document.body.classList.add('cache-modal869');$('#cacheClose869').focus({preventScroll:true});if(online)cacheDialogTimer869=setTimeout(closeCacheDialog869,4500);}
+    function showCacheDialog869(online=false,transition=false){const d=$('#cacheDialog869');clearTimeout(cacheDialogTimer869);$('#cacheTitle869').textContent=online?'Соединение восстановлено':'Автономный режим';$('#cacheText869').textContent=online?'Интернет снова доступен. Проверяем подключение и восстанавливаем обновление каталога.':'Сохранённые фильмы, каталоги и поиск доступны. Для просмотра видео требуется подключение к интернету.';$('#cacheSlash869').style.display=online?'none':'';$('#cacheClose869').textContent=online?'Продолжить':'Понятно';if(!d.open){cacheDialogOrigin869=document.activeElement;try{d.showModal();}catch(_){d.setAttribute('open','');$('#cacheShade869').hidden=false;}}document.body.classList.add('cache-modal869');$('#cacheClose869').focus({preventScroll:true});if(online||transition)cacheDialogTimer869=setTimeout(closeCacheDialog869,online?5000:6000);}
     $('#cacheClose869').onclick=closeCacheDialog869;$('#cacheShade869').onclick=closeCacheDialog869;
     $('#cacheDialog869').addEventListener('cancel',e=>{e.preventDefault();closeCacheDialog869();});
-    $('#cacheDialog869').addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();closeCacheDialog869();}});
+    $('#cacheDialog869').addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();closeCacheDialog869();}else if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Tab'].includes(e.key)){e.preventDefault();e.stopPropagation();$('#cacheClose869').focus({preventScroll:true});}});
     let cachePolicy869=false;
     let copyrightIds = new Set(), copyrightReady = false, copyrightTime = 0, copyrightPending = null;
     // Beta 7.1 — keep the cinema session, but unload all frames until policy is verified again.
@@ -1380,6 +1412,7 @@ body:not(.tv-mode).has-results #cinemaSourceMenu868 #playerSwitcher{background:t
     function copyrightSuspend(){
       sourceMenu868(false);
       if(!copyrightCurrent)return;
+      document.body.classList.add('sources-restricted869');
       if(!copyrightRecovery){
         const cinema=cinemaAdActive();
         const index=adWanted!==null?adWanted:adOpened;
@@ -1420,7 +1453,7 @@ body:not(.tv-mode).has-results #cinemaSourceMenu868 #playerSwitcher{background:t
       copyrightLoad(true);
     }
     function copyrightConnectionLost(){
-      const wasReady=copyrightReady;copyrightReady=false;cacheOffline869=true;cacheNotice869();
+      const wasReady=copyrightReady;copyrightReady=false;
       clearTimeout(copyrightRetryTimer);copyrightRetryTimer=null;
       if(wasReady)copyrightChanged();else if(copyrightCurrent)copyrightSuspend();
     }
@@ -1443,7 +1476,7 @@ body:not(.tv-mode).has-results #cinemaSourceMenu868 #playerSwitcher{background:t
           copyrightIds=new Set(response.blocked.map(copyrightKey));copyrightReady=true;copyrightTime=Date.now();cachePolicy869=true;try{localStorage.setItem("kdb.beta.lastPolicy869",JSON.stringify({blocked:[...copyrightIds],time:copyrightTime}));}catch(_){}
         }catch(e){copyrightReady=false;console.warn('Copyright Control: policy unavailable',e);}
         finally{clearTimeout(timer);}
-        cacheNotice869();if(wasReady!==copyrightReady||previous!==Array.from(copyrightIds).sort().join(','))copyrightChanged();
+        if(wasReady!==copyrightReady||previous!==Array.from(copyrightIds).sort().join(','))copyrightChanged();
         return copyrightReady;
       })();
       copyrightPending=task.finally(()=>{copyrightPending=null;copyrightRecover();});return copyrightPending;
@@ -1531,44 +1564,56 @@ body:not(.tv-mode).has-results #cinemaSourceMenu868 #playerSwitcher{background:t
     // Cinema-only ad check. No probes or gate on the search/home screen.
     let adEpoch=0, adRequest=0, adPending=null, adLast=0, adWanted=null, adOpened=null;
     let adResult={state:'idle',text:''};
-    let trailerUrl868=null,trailerPaused868=false;
+    let trailerUrl868=null,trailerPaused868=false,trailerFailed869=false;
     const sourceWrap868=$('#cinemaSourceWrap868'),sourceTrigger868=$('#cinemaSourceTrigger868'),sourceDialog869=$('#cinemaSourceMenu868');
+    const previewTrigger869=$('#previewSource869');
+    function activeSourceTrigger869(){return document.body.classList.contains('preview-only869')?previewTrigger869:sourceTrigger868;}
+    function previewAllowed869(){return navigator.onLine!==false&&!document.body.classList.contains('tv-mode')&&!document.body.classList.contains('sources-restricted869')&&cinemaAdActive()&&!copyrightRecovery&&copyrightAllowed(copyrightCurrent)&&['clear','uncertain'].includes(adResult.state);}
     function sourceMenu868(open,focus=false){
-      if(open&&(!cinemaAdActive()||document.body.classList.contains('tv-mode')||$('#cinemaDialog868r').open||sourceTrigger868.closest('[hidden]')))return;
-      if(open){sourceDialog869.hidden=false;sourceTrigger868.setAttribute('aria-expanded','true');if(!sourceDialog869.open){try{sourceDialog869.showModal();}catch(_){sourceDialog869.setAttribute('open','');$('#sourceShade869').hidden=false;}}document.body.classList.add('source-modal869');(playerSwitcher.querySelector('[role=tab]:not(:disabled)')||$('#cinemaSourceClose869')).focus({preventScroll:true});}
-      else{if(sourceDialog869.open){if(typeof sourceDialog869.close==='function')sourceDialog869.close();else sourceDialog869.removeAttribute('open');}sourceDialog869.hidden=true;$('#sourceShade869').hidden=true;sourceTrigger868.setAttribute('aria-expanded','false');document.body.classList.remove('source-modal869');if(focus&&!sourceTrigger868.closest('[hidden]'))sourceTrigger868.focus({preventScroll:true});}
+      const trigger=activeSourceTrigger869();
+      if(open&&(!previewAllowed869()||$('#cinemaDialog868r').open||trigger.closest('[hidden]')))return;
+      if(open){sourceDialog869.hidden=false;sourceTrigger868.setAttribute('aria-expanded','true');previewTrigger869.setAttribute('aria-expanded','true');if(!sourceDialog869.open){try{sourceDialog869.showModal();}catch(_){sourceDialog869.setAttribute('open','');$('#sourceShade869').hidden=false;}}document.body.classList.add('source-modal869');(playerSwitcher.querySelector('[role=tab]:not(:disabled)')||$('#cinemaSourceClose869')).focus({preventScroll:true});}
+      else{if(sourceDialog869.open){if(typeof sourceDialog869.close==='function')sourceDialog869.close();else sourceDialog869.removeAttribute('open');}sourceDialog869.hidden=true;$('#sourceShade869').hidden=true;sourceTrigger868.setAttribute('aria-expanded','false');previewTrigger869.setAttribute('aria-expanded','false');document.body.classList.remove('source-modal869');if(focus&&!trigger.closest('[hidden]')&&previewAllowed869())trigger.focus({preventScroll:true});}
     }
     function sourceCloseUser869(){if(adOpened===null&&adWanted!==null){++adRequest;adWanted=null;if(copyrightRecovery)copyrightRecovery.index=null;}sourceMenu868(false,true);}
-    sourceTrigger868.addEventListener('click',()=>sourceMenu868(true));
+    sourceTrigger868.addEventListener('click',()=>sourceMenu868(true));previewTrigger869.addEventListener('click',()=>sourceMenu868(true));
     sourceTrigger868.addEventListener('keydown',e=>{if(e.key==='ArrowDown'){e.preventDefault();sourceMenu868(true);}});
     $('#cinemaSourceClose869').onclick=sourceCloseUser869;
     $('#sourceShade869').onclick=sourceCloseUser869;
     sourceDialog869.addEventListener('cancel',e=>{e.preventDefault();sourceCloseUser869();});
     sourceDialog869.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();e.stopPropagation();sourceCloseUser869();}});
     sourceDialog869.addEventListener('click',e=>{if(e.target!==sourceDialog869)return;const r=sourceDialog869.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)sourceCloseUser869();});
-    $('#trailerToggle868').addEventListener('click',()=>{if(!trailerPaused868){trailerPaused868=true;stopTrailer868(false,true);}else{trailerPaused868=false;probeAccess().then(ok=>{if(ok)startTrailer868();});}});
-
+    $('#trailerToggle868').addEventListener('click',()=>{if(!previewAllowed869())return;trailerPaused868=true;stopTrailer868(false,true);previewTrigger869.focus({preventScroll:true});});
+    $('#previewRetry869').addEventListener('click',()=>{if(!previewAllowed869())return;trailerPaused868=false;trailerFailed869=false;probeAccess().then(ok=>{if(ok)startTrailer868();});});
+    function setPreview869(show){
+      const panel=$('#cinemaTrailer868');panel.classList.toggle('preview-only869',show);document.body.classList.toggle('preview-only869',show);
+      $('#cinemaPreview869').hidden=!show;$('#cinemaTrailerSlot868').hidden=show;sourceTrigger868.hidden=show;
+      $('#previewRetry869').hidden=!(show&&trailerPaused868&&trailerUrl868&&!trailerFailed869);
+      panel.setAttribute('aria-labelledby',show?'cinemaPreviewTitle869':'cinemaTrailerTitle868');
+    }
     function stopTrailer868(reset=false,keepPanel=false){
       const slot=$('#cinemaTrailerSlot868'),frame=slot._playerFrame;
-      if(frame){stopFrameLoading867r(slot);frame.remove();frame.removeAttribute('src');slot._playerFrame=null;}
-      slot.replaceChildren();$('#cinemaTrailer868').hidden=!keepPanel;
-      if(reset){trailerUrl868=null;trailerPaused868=false;}
-      if(keepPanel){const note=document.createElement('div');note.id='trailerStopped868';note.textContent='Трейлер остановлен';slot.append(note);}
-      $('#trailerToggle868').textContent=trailerPaused868?'Открыть трейлер':'Остановить трейлер';
+      if(frame){stopFrameLoading867r(slot);slot._playerFrame=null;frame.remove();frame.removeAttribute('src');}
+      slot.replaceChildren();if(reset){trailerUrl868=null;trailerPaused868=false;trailerFailed869=false;}
+      const show=keepPanel&&previewAllowed869();setPreview869(show);$('#cinemaTrailer868').hidden=!show;
     }
     function startTrailer868(){
-      if(!trailerUrl868||document.body.classList.contains('tv-mode')||!cinemaAdActive()||copyrightRecovery||!copyrightAllowed(copyrightCurrent)||!['clear','uncertain'].includes(adResult.state)||adWanted!==null||adOpened!==null||$('#cinemaDialog868r').open)return;
-      const slot=$('#cinemaTrailerSlot868');if(trailerPaused868){if($('#cinemaTrailer868').hidden)stopTrailer868(false,true);return;}if(slot._playerFrame)return;slot.replaceChildren();$('#trailerToggle868').textContent='Остановить трейлер';
-      // Reuse the existing iframe factory and sandbox policy, without creating a movie tab.
-      const block=createPlayerBlock('Трейлер',copyrightCurrent,trailerUrl868,-1);if(!block)return;
+      if(!previewAllowed869()||adWanted!==null||adOpened!==null||$('#cinemaDialog868r').open)return;
+      const slot=$('#cinemaTrailerSlot868');
+      if(!trailerUrl868||trailerPaused868||trailerFailed869){stopTrailer868(false,true);return;}
+      if(slot._playerFrame)return;
+      const block=createPlayerBlock('Трейлер',copyrightCurrent,trailerUrl868,-1);if(!block){trailerFailed869=true;stopTrailer868(false,true);return;}
+      setPreview869(false);slot.replaceChildren();
       const wrap=block.querySelector('.player-frame-wrap'),frame=wrap._playerFrame;
       frame.title='Трейлер к выбранному материалу';frame.allow='fullscreen; picture-in-picture; encrypted-media';
       const loading=wrap.querySelector('.frameLoading867r');loading.lastElementChild.textContent='Загрузка трейлера…';
       slot._playerFrame=frame;slot.append(loading);$('#cinemaTrailer868').hidden=false;
+      frame.addEventListener('error',()=>{if(slot._playerFrame===frame){trailerFailed869=true;stopTrailer868(false,true);}},{once:true});
       startFrameLoading867r(slot,frame);frame.src=frame.dataset.src;slot.append(frame);
     }
     function cinemaAdActive(){return document.body.classList.contains('has-results') && !!copyrightCurrent;}
     function cinemaAdReset(){
+      document.body.classList.remove('sources-restricted869');
       ++adEpoch;++adRequest;adPending=null;adLast=0;adWanted=null;adOpened=null;
       adResult={state:'idle',text:''};
       $('#accessNotice').hidden=true;$('#smartAdNotice').hidden=true;$('#cinemaAdChecking').hidden=true;playerContainer.hidden=false;
@@ -1600,7 +1645,7 @@ body:not(.tv-mode).has-results #cinemaSourceMenu868 #playerSwitcher{background:t
       Array.from(playerContainer.children).forEach(p=>p.classList.remove('active'));
       playerSwitcher.querySelectorAll('[role=tab]').forEach((b,i)=>{b.classList.remove('active');b.setAttribute('aria-selected','false');b.tabIndex=document.body.classList.contains('tv-mode')?(i===(index??0)?0:-1):(b.disabled?-1:0);});
       if(!document.body.classList.contains('tv-mode'))sourceMenu868(true);else{const tab=playerSwitcher.querySelectorAll('[role=tab]')[index??0];if(tab&&!tab.disabled)tab.focus({preventScroll:true});}
-      if(trailerUrl868&&!copyrightRecovery&&copyrightAllowed(copyrightCurrent)){const epoch=adEpoch,request=adRequest;probeAccess().then(ok=>{if(ok&&epoch===adEpoch&&request===adRequest)startTrailer868();});}
+      if(!document.body.classList.contains('tv-mode')&&!copyrightRecovery&&copyrightAllowed(copyrightCurrent)){const epoch=adEpoch,request=adRequest;probeAccess().then(ok=>{if(ok&&epoch===adEpoch&&request===adRequest)startTrailer868();});}
     }
     $('#cinemaClose868r').onclick=cinemaCloseUser868r;
     $('#cinemaDialog868r').addEventListener('cancel',e=>{e.preventDefault();cinemaCloseUser868r();});
@@ -1619,6 +1664,7 @@ body:not(.tv-mode).has-results #cinemaSourceMenu868 #playerSwitcher{background:t
     function cinemaAdRender(result){
       if(!cinemaAdActive()||copyrightRecovery)return false;
       const blocked=result.state==='blocked';
+      document.body.classList.toggle('sources-restricted869',blocked);
       const notice=$('#accessNotice');const wasBlocked=!notice.hidden;
       $('#smartAdNotice').hidden=result.state!=='uncertain';$('#smartAdText').textContent=result.text;
       $('#cinemaAdChecking').hidden=true;
@@ -1636,7 +1682,7 @@ body:not(.tv-mode).has-results #cinemaSourceMenu868 #playerSwitcher{background:t
       if(adPending)return adPending;
       if(!force&&adLast&&Date.now()-adLast<15000)return Promise.resolve(adResult.state!=='blocked');
       const epoch=adEpoch;
-      if(adResult.state==='idle'){$('#cinemaAdChecking').hidden=false;playerContainer.hidden=true;}
+      if(adResult.state==='idle'){document.body.classList.add('sources-restricted869');$('#cinemaAdChecking').hidden=false;playerContainer.hidden=true;}
       const task=smartAdRun(()=>epoch===adEpoch&&cinemaAdActive()).catch(()=>({state:'uncertain',text:'Не удалось выполнить диагностику рекламы.'})).then(result=>{
         if(epoch!==adEpoch||!cinemaAdActive())return false;
         adResult=result;adLast=Date.now();return cinemaAdRender(result);
@@ -1652,7 +1698,7 @@ body:not(.tv-mode).has-results #cinemaSourceMenu868 #playerSwitcher{background:t
     }
     $('#accessRetry').addEventListener('click',()=>cinemaAdRetry($('#accessRetry')));
     $('#smartAdRetry').addEventListener('click',()=>cinemaAdRetry($('#smartAdRetry')));
-    function cinemaAdRecheck(){if(!document.hidden&&!copyrightRecovery&&navigator.onLine!==false&&cinemaAdActive()&&adResult.state!=='blocked'&&(adOpened!==null||adWanted!==null||!!$('#cinemaTrailerSlot868')._playerFrame))probeAccess(true);}
+    function cinemaAdRecheck(){if(!document.hidden&&!copyrightRecovery&&navigator.onLine!==false&&cinemaAdActive()&&adResult.state!=='blocked'&&(adOpened!==null||adWanted!==null||!$('#cinemaTrailer868').hidden))probeAccess(true);}
     setInterval(cinemaAdRecheck,30000);
     document.addEventListener('visibilitychange',cinemaAdRecheck);
     window.addEventListener('online',cinemaAdRecheck);
@@ -2010,7 +2056,7 @@ body:not(.tv-mode).has-results #cinemaSourceMenu868 #playerSwitcher{background:t
       });
     }
 
-    async function searchPlayer() {if(navigator.onLine===false){cacheNotice869();showCacheDialog869(false);return;}closeCollections75();closePersonalView();
+    async function searchPlayer() {if(navigator.onLine===false){showCacheDialog869(false);return;}closeCollections75();closePersonalView();
       syncClear();
       const id = extractID(queryInput.value);
       if (!id) {
@@ -2141,7 +2187,7 @@ body:not(.tv-mode).has-results #cinemaSourceMenu868 #playerSwitcher{background:t
       function navigateActions(event) {
         if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
         const group=document.body.classList.contains('tv-mode')?$('#tvCinemaActions741'):$('#cinemaActions868');
-        const buttons = Array.from(group.querySelectorAll("button:not(:disabled)"));
+        const buttons = Array.from(group.querySelectorAll("button:not(:disabled)")).filter(b=>!b.closest("[hidden]")&&b.getClientRects().length);
         const index = buttons.indexOf(event.currentTarget);
         if (index < 0) return;
         event.preventDefault();
@@ -2169,7 +2215,7 @@ body:not(.tv-mode).has-results #cinemaSourceMenu868 #playerSwitcher{background:t
       // If no Alloha URL is returned, do not automatically enter an alternative iframe.
       const firstLaunch867r=tv85&&initial85>=0?activatePlayer(initial85,primary85>=0):Promise.resolve();
       if(tv85&&primary85<0)probeAccess();
-      if(!tv85&&trailerUrl868)probeAccess().then(ok=>{if(ok&&cinemaCurrent(id,searchToken))startTrailer868();});
+      if(!tv85)probeAccess().then(ok=>{if(ok&&cinemaCurrent(id,searchToken))startTrailer868();});
       personalOpened(id);
       const known867r=personalCurrent&&personalCurrent.id===id?personalCurrent:null;
       if(known867r?.name&&!/^ID \d+$/.test(known867r.name))$('#playerHeading').textContent=known867r.name+(cinemaYear(known867r.year)?' ('+cinemaYear(known867r.year)+')':'');
@@ -2211,7 +2257,7 @@ body:not(.tv-mode).has-results #cinemaSourceMenu868 #playerSwitcher{background:t
     const catalogueKeys = {hdvb: "8a22f8e7684404c3815e3ffa940f00a0", videoseed: "6091e1d0bf421f73804d2f0dcc2bf1cf", veoveo: 'eyJhbGciOiJIUzI1NiJ9.eyJ3ZWJTaXRlIjoiODE1IiwiaXNzIjoiYXBpLXdlYm1hc3RlciIsInN1YiI6IjgwMyIsImlhdCI6MTc3ODI2MTE1NywianRpIjoiM2Q5MDk5NjktOTNhOC00MDA0LWEzNDItMmE0NmMxMjUyMjc1Iiwic2NvcGUiOiJETEUifQ.w9ElOwW-i07LD5tX05TGYzgiViDqh8saEWmOwLAzyGU'};
     async function catalogGet(base,params,signal){
       const u=new URL(base); Object.entries(params).forEach(([k,v])=>u.searchParams.set(k,v));
-      try{if(navigator.onLine===false)throw Error('Offline');const r=await fetchWithTimeout(u.href,8000,signal); if(!r.ok)throw Error('HTTP '+r.status);const data=await r.json();cacheApiFailed869=false;cacheNotice869();return data;}catch(e){if(!signal?.aborted){cacheApiFailed869=true;cacheNotice869();}throw e;}
+      if(navigator.onLine===false)throw Error('Offline');const r=await fetchWithTimeout(u.href,8000,signal);if(!r.ok)throw Error('HTTP '+r.status);return r.json();
     }
     function classifyContent(x){
       const flatten=v=>Array.isArray(v)?v.flatMap(flatten):v&&typeof v==='object'?flatten(v.name||v.title||v.slug||v.genre||''):[String(v||'').toLowerCase().trim()];
@@ -2310,10 +2356,10 @@ body:not(.tv-mode).has-results #cinemaSourceMenu868 #playerSwitcher{background:t
       if(local.length)showMovies(local);
       if(navigator.onLine===false){if(!local.length)smartNote('В сохранённом каталоге ничего не найдено.');return;}
       await copyrightLoad();if(version!==smartVersion)return;
-      if(!copyrightReady){if(!local.length)smartNote('В сохранённом каталоге ничего не найдено.');return;}
-      if(cached&&Date.now()-cached.time<300000){showMovies(cached.items);return;}
+      if(!copyrightReady){if(!local.length)smartNote('Проверка доступности временно недоступна. В сохранённом каталоге ничего не найдено.');return;}
+      if(cached&&Date.now()-cached.time<300000){showMovies(rankMetadata([...cached.items,...local],parseTitleQuery(q).text,parseTitleQuery(q).year));return;}
       if(!local.length){smartNote('Ищем по вашему запросу: «'+q+'»');smartBox.firstElementChild.classList.add('kdb-searching');}smartController=typeof AbortController!=='undefined'?new AbortController():null;
-      try{const data=await directMetadata(q,smartController?smartController.signal:undefined,items=>{if(version===smartVersion&&items.length)showMovies(rankMetadata([...items,...local],parseTitleQuery(q).text,parseTitleQuery(q).year));});if(version!==smartVersion)return;if(!Array.isArray(data.items))throw Error('Invalid response');const items=data.items.filter(x=>x&&/^\d{1,10}$/.test(String(x.kinopoisk_id))&&typeof x.name==='string');if(smartCache.size>=50)smartCache.delete(smartCache.keys().next().value);smartCache.set(key,{time:Date.now(),items});try{sessionStorage.setItem("kdb.beta.search462",JSON.stringify([...smartCache].slice(-10)));}catch(_){}if(items.length)cacheWrite869('search:'+key,{time:Date.now(),rows:items});showMovies(rankMetadata([...items,...local],parseTitleQuery(q).text,parseTitleQuery(q).year));}catch(e){if(version===smartVersion){cacheApiFailed869=true;cacheNotice869();if(!local.length)smartNote('Поиск временно недоступен. В сохранённом каталоге ничего не найдено.');}}finally{if(version===smartVersion)smartController=null;}
+      try{const data=await directMetadata(q,smartController?smartController.signal:undefined,items=>{if(version===smartVersion&&items.length)showMovies(rankMetadata([...items,...local],parseTitleQuery(q).text,parseTitleQuery(q).year));});if(version!==smartVersion)return;if(!Array.isArray(data.items))throw Error('Invalid response');const items=data.items.filter(x=>x&&/^\d{1,10}$/.test(String(x.kinopoisk_id))&&typeof x.name==='string');if(smartCache.size>=50)smartCache.delete(smartCache.keys().next().value);smartCache.set(key,{time:Date.now(),items});try{sessionStorage.setItem("kdb.beta.search462",JSON.stringify([...smartCache].slice(-10)));}catch(_){}if(items.length)cacheWrite869('search:'+key,{time:Date.now(),rows:items});showMovies(rankMetadata([...items,...local],parseTitleQuery(q).text,parseTitleQuery(q).year));}catch(e){if(version===smartVersion){if(!local.length)smartNote('Поиск временно недоступен. В сохранённом каталоге ничего не найдено.');else{showMovies(local);const note=document.createElement('div');note.className='smart-note cache-search-note869';note.setAttribute('role','status');note.textContent='Онлайн-поиск временно недоступен. Показаны сохранённые результаты.';smartBox.prepend(note);}}}finally{if(version===smartVersion)smartController=null;}
     }
     async function localSearch869(q){const parsed=parseTitleQuery(q),norm=x=>String(x||'').toLowerCase().replace(/ё/g,'е').trim(),needle=norm(parsed.text);if(!needle)return [];const all=[...all865.rows,...news861.rows,...cinemaPool(),...Object.values(discoveryPool).flat()];for(const k of ['favorites','history'])for(const x of personalRead(k))all.push({...x,kinopoisk_id:x.id});for(const x of smartCache.values())all.push(...(x.items||[]));for(const key of ['kdb.beta.category865','kdb.beta.collections865'])try{for(const x of Object.values(JSON.parse(localStorage.getItem(key)||'{}')))all.push(...(x.rows||[]));}catch(_){}for(const e of await cacheAll869())if(Array.isArray(e.value?.rows)&&!['directory','genres'].includes(e.key))all.push(...e.value.rows);const matches=all.filter(x=>x&&browseAllowed869(x.kinopoisk_id)&&(!parsed.year||String(x.year)===parsed.year)&&[x.name,x.origin_name].some(t=>norm(t).includes(needle)));return rankMetadata(matches,parsed.text,parsed.year);}
     const clearQuery=$('#clearQuery');
@@ -2952,11 +2998,12 @@ body:not(.tv-mode).has-results #cinemaSourceMenu868 #playerSwitcher{background:t
     $('#allRefresh865').onclick=()=>{allVisible865=fullRows703(20);fetchAll865(true);};$('#allMore865').onclick=()=>{allVisible865+=fullRows703(20);renderAll865();if(allRows865().length<allVisible865)fetchAll865(false);};
     window.addEventListener('resize',()=>{if(home861())renderAll865();},{passive:true});
 
-    async function hydrate869(){const [home,news,dir]=await Promise.all(['home','news','directory'].map(cacheRead869));if(home?.rows?.length&&home.time>=all865.time&&!allBusy865){all865=home;}if(news?.rows?.length&&news.time>=news861.time&&!news861.busy){Object.assign(news861,news);}if(dir?.rows?.length&&dir.time>=collectionDirectoryAt75&&!directoryBusy751){collectionDirectory75=dir.rows.map(validDirectoryEntry80).filter(Boolean);collectionDirectoryAt75=dir.time;drawDirectory751();}renderAll865();renderUpdates861();cacheNotice869();}
+    async function hydrate869(){const [home,news,dir]=await Promise.all(['home','news','directory'].map(cacheRead869));if(home?.rows?.length&&home.time>=all865.time&&!allBusy865){all865=home;}if(news?.rows?.length&&news.time>=news861.time&&!news861.busy){Object.assign(news861,news);}if(dir?.rows?.length&&dir.time>=collectionDirectoryAt75&&!directoryBusy751){collectionDirectory75=dir.rows.map(validDirectoryEntry80).filter(Boolean);collectionDirectoryAt75=dir.time;drawDirectory751();}renderAll865();renderUpdates861();}
     hydrate869().then(()=>copyrightLoad(true)).then(()=>{if(!initialId){refreshDiscovery();scheduleUpdates861();}});
-    window.addEventListener('online',()=>{const wasOffline=cacheOffline869;cacheOffline869=false;cacheApiFailed869=false;cacheNotice869();if(wasOffline)showCacheDialog869(true);copyrightLoad(true).then(ok=>{if(!ok)return;allAttempt865=0;directoryAttempt865=0;news861.attempt=0;refreshDiscovery();catalog60.reconnect();if(collectionState75&&!collectionState75.busy&&(collectionState75.error||!collectionState75.rows.size||Date.now()-collectionState75.time>=cacheDay869))selectCollection75(collectionState75.id,true);if(searchModal868()&&queryInput.value.trim().length>=2&&!extractID(queryInput.value))smartSearch();});});
-    window.addEventListener('offline',()=>{cacheOffline869=true;cacheNotice869();});
-    document.addEventListener('click',e=>{if(navigator.onLine!==false||!e.target.closest?.('[data-kdb-id]'))return;e.preventDefault();e.stopImmediatePropagation();cacheNotice869();showCacheDialog869(false);},true);
+    window.addEventListener('online',()=>{const wasOffline=cacheOffline869;cacheOffline869=false;const epoch=++cacheConnectionEpoch869;if(wasOffline)showCacheDialog869(true,true);copyrightLoad(true).then(ok=>{if(epoch!==cacheConnectionEpoch869||navigator.onLine===false)return;if(!ok){if($('#cacheDialog869').open&&$('#cacheTitle869').textContent==='Соединение восстановлено')$('#cacheText869').textContent='Интернет подключён. Проверка доступности пока не завершена. Сохранённый каталог остаётся доступен.';return;}allAttempt865=0;directoryAttempt865=0;news861.attempt=0;refreshDiscovery();catalog60.reconnect();if(collectionState75&&!collectionState75.busy&&(collectionState75.error||!collectionState75.rows.size||Date.now()-collectionState75.time>=cacheDay869))selectCollection75(collectionState75.id,true);if((searchModal868()||(document.body.classList.contains('tv-mode')&&document.body.classList.contains('search-open61')&&!document.body.classList.contains('has-results')))&&queryInput.value.trim().length>=2&&!extractID(queryInput.value))smartSearch();if($('#cacheDialog869').open&&$('#cacheTitle869').textContent==='Соединение восстановлено')$('#cacheText869').textContent='Интернет подключён. Проверка доступности завершена; каталог снова доступен для синхронизации.';});});
+    window.addEventListener('offline',()=>{const wasOffline=cacheOffline869;cacheOffline869=true;const epoch=++cacheConnectionEpoch869;if(!wasOffline)queueMicrotask(()=>{if(epoch===cacheConnectionEpoch869&&navigator.onLine===false)showCacheDialog869(false,true);});});
+    if(navigator.onLine===false)queueMicrotask(()=>showCacheDialog869(false,true));
+    document.addEventListener('click',e=>{if(navigator.onLine!==false||!e.target.closest?.('[data-kdb-id]'))return;e.preventDefault();e.stopImmediatePropagation();showCacheDialog869(false);},true);
     setInterval(()=>{if(!document.hidden)copyrightLoad(true);},30000);
     document.addEventListener('visibilitychange',copyrightConnectionCheck);
     window.addEventListener('online',copyrightConnectionCheck);
