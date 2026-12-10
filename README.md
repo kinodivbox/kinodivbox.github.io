@@ -1,6 +1,6 @@
 <p align="center">
   <a href="https://kinodivbox.github.io/">
-    <img src="https://kinodivbox.github.io/css_js/logo3.png" alt="KinoDivBox" width="100%">
+    <img src="https://kinodivbox.github.io/319529_O.png" alt="KinoDivBox" width="100%">
   </a>
 </p>
 
