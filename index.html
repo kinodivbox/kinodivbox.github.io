@@ -1329,13 +1329,31 @@ body.tv-mode #tvCinemaActions741 .player-tab{display:inline-flex;align-items:cen
 body.tv-mode #tvEnterPlayer900:not([hidden]){display:block;margin:0 auto 8px;min-height:40px;padding:5px 16px;border:1px solid #a78343;border-radius:9px;background:#282219;color:#ffe1a0;font-size:clamp(13px,1.3vw,18px)}
 #tvEnterPlayer900[hidden]{display:none!important}
 body.tv-mode .tv-wait:not([hidden]){flex-direction:column;gap:clamp(4px,1vh,12px);padding:clamp(8px,2vw,24px);background:radial-gradient(ellipse at 50% 20%,#2d2418,#101014 72%);color:#e4d7bf;font-size:clamp(11px,1.45vw,19px);line-height:1.28;overflow:auto}
-body.tv-mode .tvWelcomeMark900{color:#e8c47e;font-size:clamp(16px,3vw,40px);line-height:1}body.tv-mode .tvWelcomeTitle900{font-size:clamp(17px,2.5vw,32px);color:#ffe1a0;overflow-wrap:anywhere;line-height:1.12}body.tv-mode .tvWelcomeRemote900{color:#ffe1a0;font-weight:750}
+
 body.tv-mode #cinemaSourceMenu868 .player-tab small{display:block;font-size:.68em;line-height:1.25;font-weight:600;opacity:.85}
 body.tv-mode.has-results #tvSourceNote85:not([hidden]){margin-top:9px;padding:8px 8px 2px}body.tv-mode #tvSourceNote85 strong{font-size:clamp(14px,1.4vw,20px);margin:0 0 2px}body.tv-mode #tvSourceNote85 span{font-size:clamp(12px,1.2vw,16px)}
 body.tv-mode #cinemaFranchiseGrid71{max-width:1120px;gap:9px}body.tv-mode #cinemaFranchiseGrid71>.kdb-card{flex:0 0 clamp(78px,9.5vw,104px);width:clamp(78px,9.5vw,104px);max-width:104px}body.tv-mode #cinemaFranchiseGrid71 .discovery-copy{padding:4px;min-height:0}body.tv-mode #cinemaFranchiseGrid71 .discovery-copy strong{font-size:clamp(11px,1.25vw,14px)}body.tv-mode #cinemaFranchiseGrid71 .discovery-card{padding:0;min-height:0}body.tv-mode #cinemaFranchiseGrid71 .kdb-card-favorite{width:30px;height:30px;min-width:30px;min-height:30px}body.tv-mode #cinemaFranchiseGrid71 .kdb-card-rating{min-height:23px;font-size:10px;padding:2px 4px}body.tv-mode #cinemaFranchise71{margin-top:12px;padding-top:8px}
 @media(max-width:850px){body.tv-mode:not(.has-results):not(.tv-all900) #tvDirectoryGrid900{grid-template-columns:repeat(5,minmax(0,1fr));max-width:620px}}
 @media(max-width:420px){body.tv-mode:not(.has-results):not(.tv-all900) #tvDirectoryGrid900{grid-template-columns:repeat(3,minmax(0,1fr))}body.tv-mode #tvCinemaActions741 #tvSources900{min-width:85px}}
-@media(max-height:550px){body.tv-mode:not(.has-results) main{padding-top:10px}body.tv-mode:not(.has-results) #search{padding:10px!important}body.tv-mode:not(.tv-all900) #tvDirectoryGrid900{max-width:960px}body.tv-mode .tv-wait:not([hidden]){gap:3px;padding:6px;font-size:clamp(10px,2.2vh,15px)}body.tv-mode .tvWelcomeTitle900{font-size:clamp(13px,3vh,22px)}body.tv-mode .tvWelcomeMark900{font-size:clamp(12px,3vh,23px)}}
+@media(max-height:550px){body.tv-mode:not(.has-results) main{padding-top:10px}body.tv-mode:not(.has-results) #search{padding:10px!important}body.tv-mode:not(.tv-all900) #tvDirectoryGrid900{max-width:960px}body.tv-mode .tv-wait:not([hidden]){gap:3px;padding:6px;font-size:clamp(10px,2.2vh,15px)}}
+</style>
+<style id="tv-cinema-welcome-900">
+/* 9.0 Stable: TV welcome only. No extra player, request, image download or animation. */
+body.tv-mode.has-results #playerHeading{font-size:clamp(23px,3.2vw,48px);line-height:1.15;overflow-wrap:anywhere;margin:0 0 clamp(8px,1.4vh,15px)}
+body.tv-mode.has-results .player-block .tv-wait:not([hidden]){display:flex;justify-content:center;align-items:center;padding:clamp(8px,1.6vh,22px) 4%;overflow:auto;background:radial-gradient(ellipse at 50% 12%,#5a3b1466,transparent 58%),linear-gradient(180deg,#13100d,#080809);color:#fff4db;box-shadow:inset 0 0 40px #0009;isolation:isolate}
+body.tv-mode.has-results .tv-wait:not([hidden])::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%201200%20675%22%3E%3Cg%20fill%3D%22none%22%20stroke%3D%22%23d5a856%22%20stroke-width%3D%224%22%20opacity%3D%22.24%22%3E%3Cg%20transform%3D%22translate%28-32%20210%29%20rotate%28-13%20180%20130%29%22%3E%3Crect%20x%3D%2220%22%20y%3D%22102%22%20width%3D%22290%22%20height%3D%22165%22%20rx%3D%2212%22%20fill%3D%22%2321180f%22%2F%3E%3Cpath%20d%3D%22M20%20102h290v42H20z%22%20fill%3D%22%235b4120%22%2F%3E%3Cpath%20d%3D%22M20%20102l-8-44%20285-56%208%2044z%22%20fill%3D%22%23302214%22%2F%3E%3Cpath%20d%3D%22M40%2095%2073%2048m35%2035%2033-49m35%2035%2033-49m35%2035%2033-49M45%20144l38-42m35%2042%2038-42m35%2042%2038-42m35%2042%2038-42%22%20stroke-width%3D%2212%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate%281095%20400%29%20rotate%2815%29%22%3E%3Ccircle%20r%3D%22193%22%20fill%3D%22%2321180f%22%2F%3E%3Ccircle%20r%3D%22173%22%2F%3E%3Ccircle%20r%3D%2232%22%2F%3E%3Ccircle%20cy%3D%22-102%22%20r%3D%2249%22%2F%3E%3Ccircle%20cy%3D%22102%22%20r%3D%2249%22%2F%3E%3Ccircle%20cx%3D%22-102%22%20r%3D%2249%22%2F%3E%3Ccircle%20cx%3D%22102%22%20r%3D%2249%22%2F%3E%3Cpath%20d%3D%22M-160%20112Q-230%20154-193%20260T-320%20305%22%20stroke-width%3D%2222%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E") center/cover no-repeat;opacity:.65}
+body.tv-mode .tvWelcomeContent900{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(4px,1.05vh,12px);width:100%;margin:auto;text-align:center;min-width:0}
+body.tv-mode .tvWelcomeMark900{display:grid;place-items:center;flex:none;width:clamp(52px,13.8vh,158px);height:clamp(52px,13.8vh,158px);color:#ffdc82;filter:drop-shadow(0 0 9px #edaa4280)}
+body.tv-mode .tvWelcomeMark900 svg{display:block;width:100%;height:100%}
+body.tv-mode .tvWelcomeBrand900{display:block;font-size:clamp(33px,6.8vh,80px);font-weight:850;letter-spacing:-.045em;line-height:1;color:#fff4dc}
+body.tv-mode .tvWelcomeRemote900{display:inline-flex;align-items:center;justify-content:center;gap:.45em;max-width:100%;padding:.28em .8em;border:1px solid #e4b85e;border-radius:999px;background:#302317;color:#ffe4a8;font-size:clamp(15px,3vh,34px);line-height:1.18;font-weight:800}
+body.tv-mode .tvWelcomeRemote900 svg{width:1.2em;height:1.2em;flex:none;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+body.tv-mode .tvWelcomeDetails900,body.tv-mode .tvWelcomeHint900{display:block;max-width:100%;font-size:clamp(13px,2.4vh,28px);line-height:1.25;color:#e3d8c6;overflow-wrap:anywhere}
+body.tv-mode .tvWelcomeHint900{color:#ffda8b;font-weight:700}
+body.tv-mode.has-results #tvCinemaActions741 #tvSources900{min-width:clamp(116px,19vw,285px);font-size:clamp(16px,2vw,27px);font-weight:850;color:#211506;background:linear-gradient(180deg,#ffe6a1,#e8b74e);border-color:#ffe1a0;box-shadow:0 0 12px #d4ae6540}
+body.tv-mode.has-results #tvCinemaActions741 #tvSources900:focus{outline:3px solid #fff4d8!important;outline-offset:3px;box-shadow:0 0 0 5px #d4ae6544!important}
+@media(max-height:550px){body.tv-mode .tvWelcomeContent900{gap:4px}body.tv-mode .tvWelcomeMark900{width:clamp(40px,12vh,66px);height:clamp(40px,12vh,66px)}body.tv-mode .tvWelcomeBrand900{font-size:clamp(25px,6vh,36px)}body.tv-mode .tvWelcomeRemote900{font-size:clamp(12px,2.9vh,17px)}body.tv-mode .tvWelcomeDetails900,body.tv-mode .tvWelcomeHint900{font-size:clamp(11px,2.4vh,15px)}}
+@media(max-width:600px){body.tv-mode .tvWelcomeContent900{gap:4px}body.tv-mode .tvWelcomeMark900{width:clamp(36px,11vw,65px);height:clamp(36px,11vw,65px)}body.tv-mode .tvWelcomeBrand900{font-size:clamp(24px,6vw,35px)}body.tv-mode .tvWelcomeRemote900{font-size:clamp(11px,3vw,16px)}body.tv-mode .tvWelcomeDetails900,body.tv-mode .tvWelcomeHint900{font-size:clamp(10px,2.7vw,14px)}body.tv-mode.has-results #tvCinemaActions741 #tvSources900{min-width:100px;font-size:15px}}
 </style>
 </head>
 <body>
@@ -2175,7 +2193,7 @@ body.tv-mode #cinemaFranchiseGrid71{max-width:1120px;gap:9px}body.tv-mode #cinem
         iframe.tabIndex = -1;
         const hint = document.createElement("div");
         hint.className = "tv-wait";
-        hint.innerHTML='<span class="tvWelcomeMark900" aria-hidden="true">▶</span><strong class="tvWelcomeTitle900">Кинозал</strong><span>Выберите источник для начала просмотра</span><span class="tvWelcomeRemote900">Alloha — управление обычным пультом</span><span>Остальные источники — указка, мышь или сенсор.<br>Если Alloha недоступен, для обычного пульта дождитесь его доступности.</span>';
+        hint.innerHTML='<div class="tvWelcomeContent900"><span class="tvWelcomeMark900" aria-hidden="true"><svg viewBox="0 0 100 100" focusable="false"><circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" stroke-width="3"/><path d="M39 29Q36 27 36 32V68Q36 73 40 71L69 53Q74 50 69 47Z" fill="currentColor"/></svg></span><strong class="tvWelcomeBrand900">Alloha</strong><span class="tvWelcomeRemote900"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="7" y="2" width="10" height="20" rx="3"/><circle cx="12" cy="7" r="2"/><path d="M10 12h4m-4 4h4m-2-2v4"/></svg>Работает с обычным пультом</span><span class="tvWelcomeDetails900">Другие источники — указка, мышь или сенсор.</span><span class="tvWelcomeHint900">Выберите источник для просмотра.</span></div>';
         frameWrap.appendChild(hint);
       }
       frameWrap._playerFrame = iframe;
@@ -2426,7 +2444,7 @@ body.tv-mode #cinemaFranchiseGrid71{max-width:1120px;gap:9px}body.tv-mode #cinem
       });
       if(tv85)personalOpened(id);
       const known867r=personalCurrent&&personalCurrent.id===id?personalCurrent:null;
-      if(known867r?.name&&!/^ID \d+$/.test(known867r.name))$('#playerHeading').textContent=known867r.name+(cinemaYear(known867r.year)?' ('+cinemaYear(known867r.year)+')':'');if(tv85)syncTVWelcome900();
+      if(known867r?.name&&!/^ID \d+$/.test(known867r.name))$('#playerHeading').textContent=known867r.name+(cinemaYear(known867r.year)?' ('+cinemaYear(known867r.year)+')':'');
       // The welcome and authorized controls must be painted before secondary card construction.
       Promise.resolve(ready900).catch(()=>{}).then(()=>{
         const secondary=()=>{if(cinemaCurrent(id,searchToken)){updateCinemaHeading(id,searchToken);showCinemaFranchise71(id,searchToken);}};
@@ -2654,7 +2672,7 @@ body.tv-mode #cinemaFranchiseGrid71{max-width:1120px;gap:9px}body.tv-mode #cinem
       function draw(n,y,finished=false){
         if(!cinemaCurrent(id,token))return;
         const label=n?n+(y?' ('+y+')':''):(tv?'Кинозал':finished?'Название недоступно':'Название уточняется…');
-        if(heading.textContent!==label)heading.textContent=label;if(tv)syncTVWelcome900();
+        if(heading.textContent!==label)heading.textContent=label;
         if(!tv&&$('#cinemaDialog868r').open&&!trailerModal900)syncContentModal900();
       }
       draw(name,year);
@@ -3122,7 +3140,6 @@ body.tv-mode #cinemaFranchiseGrid71{max-width:1120px;gap:9px}body.tv-mode #cinem
     function openCollections75(id){if(document.body.classList.contains('tv-mode')||!collectionDirectory75.some(x=>x.id===id))return;if(!document.body.classList.contains('catalog-open61')){closePersonalView();catalog60.leave();stopSmart();queryInput.value='';syncClear();}backupPanel.hidden=true;document.body.classList.remove('backup-open865');$('#backupToggle').setAttribute('aria-expanded','false');collectionBrand75=id;document.body.classList.add('collections-open75');collectionPanel75.hidden=false;collectionBrands751.querySelectorAll('button:not([data-collection75=all])').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.collection75===id)));selectCollection75(id);try{collectionPanel75.scrollIntoView({block:'start',behavior:'smooth'});}catch(e){}}
 
     function tvSourcesAllowed900(){return navigator.onLine!==false&&cinemaAdActive()&&!copyrightRecovery&&copyrightAllowed(copyrightCurrent)&&!cinemaSourcesPending900&&!document.body.classList.contains('sources-restricted869')&&['clear','uncertain'].includes(adResult.state);}
-    function syncTVWelcome900(){const title=$('#playerHeading').textContent.trim();playerContainer.querySelectorAll('.tvWelcomeTitle900').forEach(el=>{el.textContent=title;});}
     function tvSourceLabel900(tab){const sub=document.createElement('small');sub.textContent='Мышь / указка / сенсор';tab.appendChild(sub);tab.title='Дополнительный источник — управление мышью, указкой или сенсором';}
     function tvSourceNote900(name,hasAlloha){const note=$('#tvSourceNote85');note.hidden=!name;note.replaceChildren();if(!name)return;const strong=document.createElement('strong');strong.textContent=name==='Alloha'?'Alloha — управление обычным пультом':'Для этого источника: мышь, указка или сенсор';const span=document.createElement('span');span.textContent=name==='Alloha'?'Нажмите «Управление плеером», чтобы передать фокус. Возврат зависит от телевизора и плеера.':hasAlloha?'Для обычного пульта выберите Alloha.':'Для обычного пульта дождитесь доступности Alloha.';note.append(strong,span);}
     function tvOrdered900(){const order=[/netflix|нетфликс/,/marvel|марвел/,/\bdc\b|диси/,/apple\s*tv|эппл/,/disney|дисней/,/kinopoisk|кинопоиск/,/amazon|амазон/,/\bfox\b|фокс/];const rest=collectionDirectory75.slice(),first=[];for(const pattern of order){const i=rest.findIndex(x=>pattern.test(collectionNorm75(x.name)));if(i>=0)first.push(rest.splice(i,1)[0]);}return [...first,...rest];}
