@@ -1382,6 +1382,36 @@ body.tv-mode #collectionMore75[aria-busy=true]{cursor:wait;opacity:.75}
 /* 9.02: keep remote navigation inside the open collection. */
 body.tv-mode:not(.has-results):is(.collections-open75,.tv-all900) #tvHomeFoot900{display:none!important}
 </style>
+<style id="cinemaBanner903">
+/* 9.0.3: desktop/mobile preview only. Existing source selection, access gates and TV UI retained. */
+body:not(.tv-mode) #cinemaPreview869{isolation:isolate;position:relative;overflow:hidden;padding:clamp(20px,3vw,34px) 14px;min-height:clamp(300px,38vh,430px);gap:clamp(10px,1.5vw,16px);background:radial-gradient(ellipse at 50% 43%,var(--studio-halo2),transparent 72%),var(--glass-card867);}
+body:not(.tv-mode) #cinemaPreview869 .previewOrnament903{position:absolute;inset:0;pointer-events:none;z-index:-1;background:linear-gradient(153deg,transparent 11%,var(--studio-halo2) 11.3%,transparent 11.7%,transparent 17%,var(--studio-halo2) 17.3%,transparent 17.7%),linear-gradient(207deg,transparent 11%,var(--studio-halo2) 11.3%,transparent 11.7%,transparent 17%,var(--studio-halo2) 17.3%,transparent 17.7%);opacity:.6;}
+body:not(.tv-mode) #cinemaPreview869 .cinema-heading{order:-2;width:100%;padding:0!important;margin:0!important;}
+body:not(.tv-mode) #cinemaPreview869 #playerHeading{font-size:clamp(20px,3vw,32px);line-height:1.2;color:var(--studio-light);overflow-wrap:anywhere;}
+body:not(.tv-mode) #cinemaPreview869 #playerSubheading{display:none!important;}
+body:not(.tv-mode) #cinemaPreview869 #previewSource869{position:relative;inset:auto;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-height:0;max-width:100%;padding:12px 8px 4px;border:0;border-radius:14px;background:transparent!important;color:var(--studio-light)!important;box-shadow:none!important;white-space:normal;overflow:visible;}
+body:not(.tv-mode) #cinemaPreview869 #previewSource869 .playDisc903{position:relative;isolation:isolate;display:grid;place-items:center;flex:none;width:clamp(76px,10vw,94px);height:clamp(76px,10vw,94px);margin:7px 0 12px;border:2px solid var(--studio-accent);border-radius:50%;background:var(--action869,var(--studio-button));color:var(--studio-on);box-shadow:0 0 12px var(--studio-halo);}
+body:not(.tv-mode) #cinemaPreview869 #previewSource869 .playDisc903::before{content:"";position:absolute;inset:-12px;border:1px solid var(--studio-accent);border-radius:50%;background:radial-gradient(circle,transparent 46%,var(--studio-halo) 66%,transparent 74%);opacity:.45;pointer-events:none;z-index:-1;}
+body:not(.tv-mode).has-results.preview-only869:not(.cinema-preparing900):not(.cinema-modal868r):not(.source-modal869):not(.sources-restricted869):not(.cache-modal869):not(.banner-paused903) #previewSource869:not(:disabled) .playDisc903::before{animation:kdbBreathe903 4s ease-in-out infinite;}
+@keyframes kdbBreathe903{0%,100%{transform:scale(.94);opacity:.32}50%{transform:scale(1.23);opacity:.9}}
+body:not(.tv-mode) #cinemaPreview869 #previewSource869 .playDisc903 svg{width:44%;height:44%;margin-left:5%;}
+body:not(.tv-mode) #cinemaPreview869 .playLabel903{font-size:clamp(19px,2.5vw,27px);font-weight:780;line-height:1.25;color:var(--studio-light);}
+body:not(.tv-mode) #cinemaPreview869 #previewInstructions869{font-size:clamp(12px,1.4vw,16px);font-weight:500;line-height:1.4;color:var(--muted);}
+body:not(.tv-mode) #cinemaPreview869 #previewSource869:is(:hover,:focus-visible) .playDisc903{outline:2px solid var(--studio-accent);outline-offset:4px;}
+body:not(.tv-mode) #cinemaPreview869 #previewSource869:disabled{opacity:.55;cursor:wait;}
+body:not(.tv-mode) #cinemaPreview869 .previewChoices869{width:auto;border-top:1px solid var(--studio-rim);padding-top:12px;}
+body:not(.tv-mode) #cinemaPreview869 #previewRetry869{background:var(--glass-btn867,var(--studio-card))!important;color:var(--studio-light)!important;border-color:var(--studio-accent)!important;box-shadow:none;}
+body:not(.tv-mode) #cinemaPreview869 #previewRetry869:disabled{opacity:.55;cursor:not-allowed;}
+body:not(.tv-mode) #cinemaTrailer868.preview-only869>#cinemaActions868{margin:8px 0 0;padding:0;gap:6px;}
+body:not(.tv-mode) #cinemaTrailer868.preview-only869>#cinemaActions868>#favoriteCurrent{display:none!important;}
+body:not(.tv-mode).has-results #cinemaSourceMenu868 #playerSwitcher{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
+body:not(.tv-mode).has-results #cinemaSourceMenu868 .player-tab{min-height:52px;border-radius:11px;font-size:15px;}
+body:not(.tv-mode) #cinemaSourceMenu868 .sourceHead869 p{display:none;}
+body:not(.tv-mode) #cinemaDialog868r .cinemaModalHead868r h2{text-align:left;}
+@media(max-width:600px){body:not(.tv-mode) #cinemaPreview869{min-height:290px;padding:18px 10px;gap:10px}body:not(.tv-mode) #cinemaPreview869 #previewSource869{max-width:100%;padding:9px 5px 2px}body:not(.tv-mode) #cinemaPreview869 .previewChoices869{padding-top:10px}body:not(.tv-mode).has-results #cinemaSourceMenu868 .player-tab{min-height:46px;font-size:14px}}
+@media(max-height:430px){body:not(.tv-mode).has-results #cinemaSourceMenu868 #playerSwitcher{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}body:not(.tv-mode).has-results #cinemaSourceMenu868 .player-tab{min-height:38px;font-size:13px}}
+@media(prefers-reduced-motion:reduce){body:not(.tv-mode) #cinemaPreview869 #previewSource869 .playDisc903::before{animation:none!important;}}
+</style>
 </head>
 <body>
   <header class="shell topbar studio-header62">
@@ -1450,7 +1480,7 @@ body.tv-mode:not(.has-results):is(.collections-open75,.tv-all900) #tvHomeFoot900
           <h2 id="playerHeading">Кинозал</h2>
           <p id="playerSubheading">Выберите источник для просмотра.</p>
         </div>
-        <section id="cinemaTrailer868" hidden aria-labelledby="cinemaTrailerTitle868"><div class="trailer-head868"><h3 id="cinemaTrailerTitle868" class="sr-only">Трейлер</h3><button type="button" id="trailerToggle868">Закрыть трейлер</button></div><div id="cinemaTrailerSlot868"></div><div id="cinemaPreview869" hidden><button id="previewSource869" type="button" title="Выбрать источник для просмотра фильма" aria-haspopup="dialog" aria-expanded="false" aria-controls="cinemaSourceMenu868"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m10 8 6 4-6 4z"/></svg>Источники для просмотра</button><svg class="preview-icon869" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="23" width="48" height="32" rx="5"/><path d="M8 23 5 12 51 3l3 11-46 9ZM19 9l8 9M36 6l8 9M27 32l13 7-13 8Z"/></svg><h3 id="cinemaPreviewTitle869">Приятного просмотра!</h3><div class="previewChoices869"><button id="previewRetry869" type="button" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m10 8 6 4-6 4z"/></svg>Смотреть трейлер</button></div><p id="previewPreparing900" hidden role="status" aria-live="polite">Подготавливаем источники для просмотра…</p><div class="previewGuide900"><p id="previewInstructions869" class="previewWatch900">Для просмотра фильма или сериала выберите источник.</p><p class="previewDirection900"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M8 5h11v11"/></svg>«Источники для просмотра» — в правом верхнем углу</p><p class="previewNote900">Трейлеры доступны не для всех материалов. Они будут появляться автоматически по мере добавления источниками.</p><p class="previewNote900">Некоторые источники также предлагают собственные трейлеры. Если в видеоплеере есть кнопка «Трейлер», воспользуйтесь ею для ознакомления и переключитесь обратно на фильм.</p></div></div></section>
+        <section id="cinemaTrailer868" hidden aria-labelledby="cinemaTrailerTitle868"><div class="trailer-head868"><h3 id="cinemaTrailerTitle868" class="sr-only">Трейлер</h3><button type="button" id="trailerToggle868">Закрыть трейлер</button></div><div id="cinemaTrailerSlot868"></div><div id="cinemaPreview869" hidden><div class="previewOrnament903" aria-hidden="true"></div><button id="previewSource869" type="button" title="Выбрать источник для просмотра фильма" aria-haspopup="dialog" aria-expanded="false" aria-controls="cinemaSourceMenu868" aria-label="Начать просмотр — выбрать источник"><span class="playDisc903" aria-hidden="true"><svg viewBox="0 0 48 48" focusable="false"><path d="M15 8Q12 6 12 11V37Q12 42 17 39L39 26Q43 24 39 21Z" fill="currentColor"/></svg></span><span class="playLabel903">Начать просмотр</span><span id="previewInstructions869">Выберите источник воспроизведения</span></button><div class="previewChoices869"><button id="previewRetry869" type="button" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m10 8 6 4-6 4z"/></svg>Смотреть трейлер</button></div><p id="previewPreparing900" hidden role="status" aria-live="polite">Подготавливаем источники для просмотра…</p></div></section>
         <div id="cinemaActions868" hidden role="group" aria-label="Управление кинозалом"><div id="cinemaSourceWrap868"><button type="button" id="cinemaSourceTrigger868" aria-haspopup="dialog" aria-expanded="false" aria-controls="cinemaSourceMenu868"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m10 8 6 4-6 4z"/></svg><span>Источники для просмотра</span><span aria-hidden="true">⌄</span></button><dialog id="cinemaSourceMenu868" hidden aria-labelledby="cinemaSourceTitle869"><div class="sourceHead869"><div><h2 id="cinemaSourceTitle869">Источники для просмотра</h2><p>Выберите удобный видеоплеер.</p></div><button id="cinemaSourceClose869" type="button" aria-label="Закрыть выбор источника" title="Закрыть">✕</button></div></dialog><div id="sourceShade869" hidden></div></div></div><div id="playerSwitcher" role="tablist" aria-label="Выбор видеоплеера"></div><p id="tvSourceNote85" hidden role="status"></p>
       </div>
       <div id="connectionRecovery" hidden role="status" aria-live="polite" style="padding:16px;text-align:center;border:1px solid #d4ae6544;border-radius:12px;margin:12px auto;background:var(--aurora-panel,#17171c);color:inherit"><strong>Восстанавливаем соединение…</strong><p id="connectionRecoveryText">Ожидаем восстановления подключения и повторной проверки ограничений.</p><button id="connectionRetry" type="button" class="category-refresh">↻ Повторить проверку</button></div>
@@ -1751,6 +1781,7 @@ body.tv-mode:not(.has-results):is(.collections-open75,.tv-all900) #tvHomeFoot900
     let cinemaSourcesPending900=false;
     const sourceWrap868=$('#cinemaSourceWrap868'),sourceTrigger868=$('#cinemaSourceTrigger868'),sourceDialog869=$('#cinemaSourceMenu868');
     const previewTrigger869=$('#previewSource869');
+    document.addEventListener('visibilitychange',()=>document.body.classList.toggle('banner-paused903',document.hidden));
     function activeSourceTrigger869(){return document.body.classList.contains('preview-only869')?previewTrigger869:sourceTrigger868;}
     function previewAllowed869(){return !cinemaSourcesPending900&&!document.body.classList.contains('cinema-preparing900')&&navigator.onLine!==false&&!document.body.classList.contains('tv-mode')&&!document.body.classList.contains('sources-restricted869')&&cinemaAdActive()&&!copyrightRecovery&&copyrightAllowed(copyrightCurrent)&&['clear','uncertain'].includes(adResult.state);}
     function sourceMenu868(open,focus=false){
@@ -1770,18 +1801,18 @@ body.tv-mode:not(.has-results):is(.collections-open75,.tv-all900) #tvHomeFoot900
     sourceDialog869.addEventListener('click',e=>{if(e.target!==sourceDialog869)return;const r=sourceDialog869.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)sourceCloseUser869();});
     $('#trailerToggle868').addEventListener('click',()=>{if(!previewAllowed869())return;trailerPaused868=true;stopTrailer868(false,true);previewTrigger869.focus({preventScroll:true});});
     $('#previewRetry869').addEventListener('click',async()=>{
-      if(!previewAllowed869()||!trailerUrl868||trailerFailed869)return;
+      if(!previewAllowed869()||!trailerUrl868)return;
       const epoch=adEpoch,request=adRequest,id=copyrightCurrent,button=$('#previewRetry869');
       button.disabled=true;
-      try{const [ok,policy]=await Promise.all([probeAccess(),copyrightLoad()]);if(ok&&policy&&epoch===adEpoch&&request===adRequest&&id===copyrightCurrent&&previewAllowed869()&&!sourceDialog869.open&&!$('#cinemaDialog868r').open){trailerPaused868=false;startTrailer868();}}
+      try{const [ok,policy]=await Promise.all([probeAccess(),copyrightLoad()]);if(ok&&policy&&epoch===adEpoch&&request===adRequest&&id===copyrightCurrent&&previewAllowed869()&&!sourceDialog869.open&&!$('#cinemaDialog868r').open){trailerFailed869=false;trailerPaused868=false;startTrailer868();}}
       finally{button.disabled=false;}
     });
     function layoutPreview869(show,visible){
       const toolbar=playerSection.querySelector('.player-toolbar'),panel=$('#cinemaTrailer868'),preview=$('#cinemaPreview869'),heading=$('#playerHeading').parentElement,actions=$('#cinemaActions868');
-      const headingHost=visible?panel:toolbar;
+      const headingHost=visible?(show?preview:panel):toolbar;
       if(heading.parentElement!==headingHost)headingHost.prepend(heading);
       const modal=$('#cinemaDialog868r');
-      const actionsHost=show&&visible?preview:visible?panel.querySelector('.trailer-head868'):toolbar;
+      const actionsHost=show&&visible?panel:visible?panel.querySelector('.trailer-head868'):toolbar;
       if(!(modal.open&&modal.contains(actions))&&actions.parentElement!==actionsHost){if(actionsHost===toolbar)panel.after(actions);else if(actionsHost.classList.contains('trailer-head868'))actionsHost.insertBefore(actions,$('#trailerToggle868'));else actionsHost.append(actions);}
       const triggerHost=visible&&!show?panel.querySelector('.trailer-head868'):sourceWrap868;
       if(sourceTrigger868.parentElement!==triggerHost){if(triggerHost===sourceWrap868)triggerHost.prepend(sourceTrigger868);else triggerHost.insertBefore(sourceTrigger868,$('#trailerToggle868'));}
@@ -1789,8 +1820,9 @@ body.tv-mode:not(.has-results):is(.collections-open75,.tv-all900) #tvHomeFoot900
     function setPreview869(show){
       const panel=$('#cinemaTrailer868');panel.classList.toggle('preview-only869',show);document.body.classList.toggle('preview-only869',show);
       $('#cinemaPreview869').hidden=!show;$('#cinemaTrailerSlot868').hidden=show;sourceTrigger868.hidden=show;
-      $('#previewRetry869').hidden=!(show&&trailerUrl868&&!trailerFailed869);
-      $('#previewInstructions869').textContent=trailerFailed869||!trailerUrl868?'Трейлер недоступен. Выберите источник для просмотра фильма или сериала.':'Для просмотра фильма или сериала выберите источник.';
+      const trailerButton=$('#previewRetry869');trailerButton.hidden=!show;
+      if(show){trailerButton.disabled=cinemaSourcesPending900||!trailerUrl868;trailerButton.title=trailerUrl868?'Смотреть трейлер':'Адрес трейлера недоступен';}
+      $('#previewInstructions869').textContent='Выберите источник воспроизведения';
       panel.setAttribute('aria-labelledby','playerHeading');
     }
     function stopTrailer868(reset=false,keepPanel=false){
@@ -1813,7 +1845,7 @@ body.tv-mode:not(.has-results):is(.collections-open75,.tv-all900) #tvHomeFoot900
       slot._playerFrame=frame;slot.append(loading);$('#cinemaTrailer868').hidden=false;
       frame.addEventListener('error',()=>{if(slot._playerFrame===frame){trailerFailed869=true;stopTrailer868(false,true);}},{once:true});
       startFrameLoading867r(slot,frame);frame.src=frame.dataset.src;slot.append(frame);
-      trailerModal900=true;const d=$('#cinemaDialog868r');$('#cinemaDialogTitle868r').textContent='Трейлер';$('#cinemaDialogTitle868r').title='Трейлер';$('#cinemaModalSlot868r').append(slot);$('#cinemaModalControls869').prepend($('#cinemaActions868'));$('#trailerSources900').hidden=false;$('#cinemaClose868r').setAttribute('aria-label','Закрыть трейлер');$('#cinemaClose868r').title='Закрыть трейлер';document.body.classList.add('cinema-modal868r');
+      trailerModal900=true;const d=$('#cinemaDialog868r');syncContentModal900();$('#cinemaModalSlot868r').append(slot);$('#cinemaModalControls869').prepend($('#cinemaActions868'));$('#trailerSources900').hidden=false;$('#cinemaClose868r').setAttribute('aria-label','Закрыть трейлер');$('#cinemaClose868r').title='Закрыть трейлер';document.body.classList.add('cinema-modal868r');
       if(!d.open){try{d.showModal();}catch(_){d.setAttribute('open','');$('#cinemaShade868r').hidden=false;}}$('#cinemaClose868r').focus({preventScroll:true});
     }
     function cinemaAdActive(){return document.body.classList.contains('has-results') && !!copyrightCurrent;}
@@ -1835,9 +1867,9 @@ body.tv-mode:not(.has-results):is(.collections-open75,.tv-all900) #tvHomeFoot900
     }
     // 9.0: the source name remains in the source menu, not in the player header.
     function syncContentModal900(){
-      if(document.body.classList.contains('tv-mode')||trailerModal900)return;
+      if(document.body.classList.contains('tv-mode'))return;
       const title=$('#cinemaDialogTitle868r'),name=$('#playerHeading').textContent.trim();
-      const label=name&&name!=='Кинозал'?name:'Название уточняется…';
+      const label=(name&&name!=='Кинозал'?name:'Название уточняется…')+(trailerModal900?' — трейлер':'');
       if(title.textContent!==label)title.textContent=label;
       title.title=label;
     }
@@ -1859,7 +1891,7 @@ body.tv-mode:not(.has-results):is(.collections-open75,.tv-all900) #tvHomeFoot900
       cinemaAdStopFrames(true);
       Array.from(playerContainer.children).forEach(p=>p.classList.remove('active'));
       playerSwitcher.querySelectorAll('[role=tab]').forEach((b,i)=>{b.classList.remove('active');b.setAttribute('aria-selected','false');b.tabIndex=document.body.classList.contains('tv-mode')?(i===(index??0)?0:-1):(b.disabled?-1:0);});
-      if(!document.body.classList.contains('tv-mode'))sourceMenu868(true);else{const tab=playerSwitcher.querySelectorAll('[role=tab]')[index??0];if(tab&&!tab.disabled)tab.focus({preventScroll:true});}
+      if(!document.body.classList.contains('tv-mode')){sourceMenu868(false);if(previewAllowed869()){setPreview869(true);$('#cinemaTrailer868').hidden=false;layoutPreview869(true,true);previewTrigger869.focus({preventScroll:true});}}else{const tab=playerSwitcher.querySelectorAll('[role=tab]')[index??0];if(tab&&!tab.disabled)tab.focus({preventScroll:true});}
       if(!document.body.classList.contains('tv-mode')&&!copyrightRecovery&&copyrightAllowed(copyrightCurrent)){const epoch=adEpoch,request=adRequest;probeAccess().then(ok=>{if(ok&&epoch===adEpoch&&request===adRequest)startTrailer868();});}
     }
     $('#trailerSources900').onclick=()=>{if(!trailerModal900||!previewAllowed869())return;trailerPaused868=true;stopTrailer868(false,true);sourceMenu868(true);};
@@ -1887,7 +1919,7 @@ body.tv-mode:not(.has-results):is(.collections-open75,.tv-all900) #tvHomeFoot900
       document.body.classList.add('cinema-preparing900');
       setPreview869(true);$('#cinemaTrailer868').hidden=false;layoutPreview869(true,true);
       $('#previewRetry869').hidden=false;previewTrigger869.disabled=true;$('#previewRetry869').disabled=true;
-      $('#previewInstructions869').textContent='Для просмотра фильма или сериала выберите источник.';
+      $('#previewInstructions869').textContent='Выберите источник воспроизведения';
       $('#previewPreparing900').hidden=false;
       playerContainer.hidden=true;
     }
@@ -2757,7 +2789,7 @@ body.tv-mode:not(.has-results):is(.collections-open75,.tv-all900) #tvHomeFoot900
         if(!cinemaCurrent(id,token))return;
         const label=n?n+(y?' ('+y+')':''):(tv?'Кинозал':finished?'Название недоступно':'Название уточняется…');
         if(heading.textContent!==label)heading.textContent=label;
-        if(!tv&&$('#cinemaDialog868r').open&&!trailerModal900)syncContentModal900();
+        if(!tv&&$('#cinemaDialog868r').open)syncContentModal900();
       }
       draw(name,year);
       if(name&&year)return;
