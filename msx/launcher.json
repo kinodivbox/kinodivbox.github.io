@@ -7,24 +7,24 @@
       "items": [
         {
           "id": "kinodivbox",
-          "type": "button",
+          "type": "default",
           "layout": "3,2,3,2",
           "focus": true,
-          "color": "#69491F",
-          "action": "link:https://kinodivbox.github.io/?tv=1",
-          "label": "KinoDivBox",
-          "icon": "msx-yellow:movie",
-          "iconSize": "large"
+          "color": "#24201A",
+          "image": "https://kinodivbox.github.io/msx/assets/kino-tile.png",
+          "action": "link:https://kinodivbox.github.io/?tv=1&msx=1",
+          "imageFiller": "fit",
+          "imageOverlay": 0
         },
         {
           "id": "lampa",
-          "type": "button",
+          "type": "default",
           "layout": "6,2,3,2",
-          "color": "#293441",
+          "color": "#19232C",
+          "image": "https://kinodivbox.github.io/msx/assets/lampa-tile.png",
           "action": "link:https://yumata.github.io/lampa/",
-          "label": "Lampa",
-          "icon": "msx-blue:play-circle-outline",
-          "iconSize": "large"
+          "imageFiller": "fit",
+          "imageOverlay": 0
         }
       ]
     }
