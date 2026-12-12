@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#090a0d">
   <script>try{var kdbInitialTheme=localStorage.getItem('kdb.theme');document.documentElement.setAttribute('data-kdb-theme',kdbInitialTheme==='sapphire'?'sapphire':(kdbInitialTheme==='aurora'||kdbInitialTheme==='violet')?'aurora':'gold');}catch(e){}</script>
-  <title>KinoDivBox — фильмы и сериалы по названию или ID</title>
+  <title>KinoDivBox · TV для Lampa</title>
   <meta name="description" content="KinoDivBox — поиск сторонних видеоплееров по ID или ссылке КиноПоиска. Адаптивный интерфейс для компьютеров, телефонов, планшетов и Smart TV.">
   <meta name="robots" content="noindex, follow">
   <link rel="canonical" href="https://kinodivbox.github.io/tv.html">
@@ -1405,11 +1405,46 @@ body:not(.tv-mode) #catalogPanel .catalog60-head{flex-wrap:nowrap;align-items:ce
 body:not(.tv-mode) #catalogPanel .catalog60-head h2{min-width:0;overflow-wrap:anywhere}
 </style>
 
+
+<style id="kdbLampaTV0701">
+html,body.kdb-lampa-tv{background:#0b0a09!important;overflow-x:hidden!important}
+body.kdb-lampa-tv{min-height:100vh;min-height:100dvh;color:#f5e7cc;}
+body.kdb-lampa-tv :is(.studio-header62,.hero-copy,.hero-art,#tvNavigation617,#tvHomeFoot900,#tvDirectory900,.studio-rail62,.studio-content62,#voiceTrigger,#searchMic868,#voicePanel,#voiceShade865,#backTop,#cinemaFranchise71,#cinemaRecommendations,#supportSlot701,.kdb-card-favorite,#playerSubheading,#favoriteFeedback){display:none!important}
+body.kdb-lampa-tv main{display:block!important;min-height:0!important;padding:clamp(10px,2vw,24px)!important;width:100%;max-width:none!important}
+body.kdb-lampa-tv:not(.has-results) #search{display:block!important;max-width:980px!important;margin:0 auto!important;padding:clamp(12px,2.4vw,25px)!important}
+body.kdb-lampa-tv #search .hero-content{display:flex!important;flex-direction:column;max-width:none!important;width:100%!important}
+body.kdb-lampa-tv #searchForm{display:flex!important;max-width:100%!important;width:100%!important;margin:0!important;order:1}
+body.kdb-lampa-tv #searchHint{order:2;margin:8px 0;color:#c4b391;font-size:clamp(12px,1.3vw,16px)}
+body.kdb-lampa-tv #status{order:3;max-width:none!important;margin:8px 0!important}
+body.kdb-lampa-tv #smartResults:not([hidden]){display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr))!important;gap:12px!important;width:100%!important;max-width:none!important;margin:16px 0 0!important;order:4;}
+body.kdb-lampa-tv #smartResults .smart-note{grid-column:1/-1}
+body.kdb-lampa-tv #smartResults .kdb-card{min-width:0!important;width:100%!important}
+body.kdb-lampa-tv #smartResults .smart-item{display:flex!important;flex-direction:column!important;width:100%!important;min-width:0!important;height:100%!important;padding:0!important;overflow:hidden;text-align:left!important;align-items:stretch!important}
+body.kdb-lampa-tv #smartResults .smart-poster{width:100%!important;height:auto!important;aspect-ratio:2/3;min-height:0!important;display:block!important;overflow:hidden}
+body.kdb-lampa-tv #smartResults .smart-poster img{width:100%!important;height:100%!important;object-fit:cover!important;display:block}
+body.kdb-lampa-tv #smartResults .smart-item>span:last-child{padding:8px!important;display:block;min-width:0;white-space:normal!important}
+body.kdb-lampa-tv #smartResults .smart-item strong{display:block;font-size:clamp(12px,1.4vw,17px)!important;overflow-wrap:anywhere;white-space:normal!important}
+body.kdb-lampa-tv #smartResults .smart-item small{font-size:clamp(10px,1.1vw,14px)!important;white-space:normal!important}
+body.kdb-lampa-tv #kdbLampaInfo{display:block!important;max-width:740px;margin:22px auto 0;padding:20px;border:1px solid #806438;border-radius:16px;background:#17130f;color:#e3d5bb;font-size:clamp(14px,1.4vw,18px);line-height:1.55}
+#kdbLampaInfo h2,#kdbLampaInfo h3{margin:0 0 8px;color:#ffe1a0;line-height:1.3}#kdbLampaInfo p{margin:0 0 18px}#kdbLampaInfo ol{padding-left:22px;margin:0 0 14px}#kdbLampaInfo li{margin:5px 0}
+.kdbInstallAddress{display:grid;gap:10px}.kdbInstallAddress code{padding:12px;background:#0b0a09;border:1px solid #5b492d;border-radius:8px;overflow-wrap:anywhere;user-select:all;color:#f5d69c;font-size:.86em}
+#kdbCopyPlugin,.kdbInfoLink,#kdbCinemaExit{font:inherit;min-height:44px;background:#2c2419;color:#ffe1a0;border:1px solid #a78343;border-radius:10px;padding:8px 15px;cursor:pointer;text-align:center}
+.kdbInfoLink{display:block;width:max-content;margin:16px auto 0}#kdbCopyStatus:empty{display:none}
+body.kdb-lampa-tv.has-results #kdbLampaInfo,body.kdb-lampa-embedded #kdbLampaInfo,body.kdb-lampa-embedded #tvTitle900,body.kdb-lampa-embedded #playerSection .cinema-heading,body.kdb-lampa-embedded .footer{display:none!important}
+body.kdb-lampa-tv.has-results #search{display:none!important}
+body.kdb-lampa-tv.has-results #playerSection.visible{margin:0 auto!important;width:100%!important;max-width:1200px!important;padding:clamp(8px,1.3vw,18px)!important}
+body.kdb-lampa-tv.has-results #tvCinemaActions741:not([hidden]){display:flex!important;flex-direction:column!important;gap:12px!important;width:100%!important;max-width:650px!important;margin:12px auto!important}
+body.kdb-lampa-tv.has-results #tvCinemaActions741 #tvSources900{width:100%!important;min-height:56px!important;font-size:clamp(19px,2.3vw,30px)!important;white-space:normal!important;box-shadow:0 0 18px #d4ae6540!important}
+#kdbSearchExit{display:none}body.kdb-lampa-embedded.kdb-lampa-bridge-ui:not(.has-results) #kdbSearchExit{display:block;margin:16px auto 0;min-height:44px;padding:8px 16px;border:1px solid #a78343;border-radius:10px;background:#2c2419;color:#ffe1a0}body.kdb-lampa-embedded:not(.kdb-lampa-bridge-ui) #kdbCinemaExit{display:none!important}#kdbCinemaExit{width:min(100%,300px);font-size:clamp(14px,1.5vw,19px)}
+body.kdb-lampa-tv button:focus-visible,body.kdb-lampa-tv a:focus-visible{outline:3px solid #fff4d8!important;outline-offset:3px}
+body.kdb-lampa-tv .tvWelcomeRemote900[hidden]{display:none!important}
+body.kdb-lampa-tv .footer{margin-top:0!important}
+@media(max-width:900px){body.kdb-lampa-tv #smartResults:not([hidden]){grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:9px!important}}
+@media(max-width:430px){body.kdb-lampa-tv #smartResults:not([hidden]){grid-template-columns:repeat(2,minmax(0,1fr))!important}body.kdb-lampa-tv #searchForm .search-icon{display:none!important}body.kdb-lampa-tv #searchForm #query{min-width:0!important;font-size:15px!important}body.kdb-lampa-tv #searchForm #searchButton{padding:8px!important;min-width:0!important}body.kdb-lampa-tv #kdbLampaInfo{padding:14px}}
+</style>
 </head>
-<body>
-
-
-  <header class="shell topbar studio-header62">
+<body class="kdb-lampa-tv">
+<script>window.kdbLampaBridgeUI=new URLSearchParams(location.search).get("kdbembed")==="1";window.kdbEmbeddedLampa=window.parent!==window&&(new URLSearchParams(location.search).has("id")||new URLSearchParams(location.search).has("kdbq")||new URLSearchParams(location.search).get("kdbembed")==="1");if(window.kdbEmbeddedLampa)document.body.classList.add("kdb-lampa-embedded");if(window.kdbLampaBridgeUI)document.body.classList.add("kdb-lampa-bridge-ui");</script>  <header class="shell topbar studio-header62">
     <div class="studio-mainnav62"><h1 class="center-brand"><button id="brandHomeButton" type="button" aria-label="KinoDivBox — на главную"><span class="brand-mark" aria-hidden="true">▶</span><span class="cinematicBrand70">KinoDivBox</span><span class="brand-home868" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 15 16 4l13 11M7 12v15h18V12M13 27v-9h6v9"/></svg></span></button><span id="brandTVSlot705"></span></h1><div id="cinematicSearchSlot70"><div id="searchLaunch868" role="group" aria-label="Поиск и коллекция"><button id="searchOpen868" type="button" aria-label="Поиск" title="Поиск" aria-haspopup="dialog" aria-controls="searchDialog868"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><span>Поиск</span></button><button id="searchMic868" type="button" aria-label="Голосовой поиск" title="Голосовой поиск" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M8 22h8"/></svg></button><button id="personal865" type="button" aria-pressed="false" aria-label="Моя коллекция — избранное и история" title="Моя коллекция"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg></button></div></div><div class="navigation61" role="group" aria-label="Разделы сайта"><button type="button" id="favoritesToggle" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg>Избранное</button><button type="button" id="historyToggle" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2.5 6.5M3 4v7h7M12 7v5l3 2"/></svg>История</button></div><div class="studio-theme62"><div id="themeToggle" role="group" aria-label="Цветовая тема"><button type="button" data-theme861="gold" aria-pressed="true"><span class="theme-label861 theme-gold861">Gold</span></button><button type="button" data-theme861="aurora" aria-pressed="false"><span class="theme-label861 theme-aurora861">Aurora</span></button><button type="button" data-theme861="sapphire" aria-pressed="false"><span class="theme-label861 theme-sapphire861">Sapphire</span></button></div></div></div>
     <span id="supportAnchor701" hidden></span><nav class="top-links" aria-label="Сервисы и поддержка"><a href="/contact.html"><svg class="service-icon704" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2.3"/><path d="M5.5 16c.4-3.8 6.6-3.8 7 0M15 9h3m-3 4h3m-3 3h3"/></svg><span>Контакты</span></a>
       <a href="https://t.me/kinodivbox_Official" target="_blank" rel="noopener noreferrer"><svg class="service-icon704" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m21.5 3.5-4 17-6-4.8-3.3 3 .6-5.8L19 5.8 6.5 11.6l-4.2-1.5c-.9-.3-.8-1 .2-1.4l18-6.1c.7-.2 1.2.2 1 .9Z"/></svg><span>Telegram</span></a>
@@ -1430,10 +1465,10 @@ body:not(.tv-mode) #catalogPanel .catalog60-head h2{min-width:0;overflow-wrap:an
 <button type="button" id="tvFavorites617" aria-pressed="false" aria-controls="personalList"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78Z"/></svg>Избранное</button>
 <button type="button" id="tvHistory617" aria-pressed="false" aria-controls="personalList"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>История</button>
 </nav>
-      <div id="tvTitle900" hidden><strong>KinoDivBox TV</strong><span>Кино начинается здесь</span></div><span id="cinematicSearchAnchor70" hidden></span><form class="search-card" id="searchForm" autocomplete="off">
+      <div id="tvTitle900" hidden><strong>KinoDivBox</strong><span>Online for Lampa · TV</span></div><span id="cinematicSearchAnchor70" hidden></span><form class="search-card" id="searchForm" autocomplete="off">
         <span class="search-icon" aria-hidden="true">⌕</span>
         <label class="sr-only" for="query">Название, ID или ссылка КиноПоиска</label>
-        <div class="query-field"><input id="query" name="query" autocomplete="off" type="text" inputmode="search" placeholder="Название фильма, ID или ссылка КиноПоиска" aria-describedby="searchHint"><button id="clearQuery" type="button" hidden aria-label="Очистить поиск" title="Очистить поиск">×</button></div>
+        <div class="query-field"><input id="query" name="query" autocomplete="off" type="text" inputmode="search" placeholder="Название или КП ID" aria-describedby="searchHint"><button id="clearQuery" type="button" hidden aria-label="Очистить поиск" title="Очистить поиск">×</button></div>
         <div class="search-actions">
           <button class="btn voice-trigger" id="voiceTrigger" type="button" aria-label="Голосовой поиск" title="Голосовой поиск" hidden><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 10v2a7 7 0 0 0 14 0v-2M12 19v3M8 22h8"/></svg></button><button class="btn btn-primary" id="searchButton" type="submit"><span>Найти</span></button>
         </div>
@@ -1467,7 +1502,7 @@ body:not(.tv-mode) #catalogPanel .catalog60-head h2{min-width:0;overflow-wrap:an
 
 <section id="allCinema865" aria-labelledby="allTitle865"><div class="allHead865"><h2 id="allTitle865" class="sr-only">Всё кино</h2><button id="allRefresh865" type="button" class="category-refresh">↻ Обновить</button></div><div id="allGrid865" class="discovery-grid"></div><p id="allStatus865" role="status" hidden></p><button id="allMore865" type="button" class="category-refresh">Показать ещё</button></section><section class="catalog-wrap" id="catalogWrap" aria-label="Подборки кино">
 <div class="discovery-head"><h2>Откройте для себя кино</h2></div>
-<div id="discoveryRows"></div></section></div></div><div id="tvHomeFoot900" hidden><button id="tvSectionClose900" type="button" hidden>Закрыть</button><div id="tvExitSlot900"></div><p>Оптимизировано для управления пультом</p></div></section>
+<div id="discoveryRows"></div></section></div></div><button id="kdbSearchExit" type="button" onclick="kdbLampaExit()">← Назад в Lampa</button><section id="kdbLampaInfo" aria-labelledby="kdbLampaInfoTitle"><h2 id="kdbLampaInfoTitle">KinoDivBox для Lampa</h2><p>Этот поиск разработан для приложения Lampa. Плагин определяет КП ID, а если точного соответствия нет — предлагает подходящие карточки для выбора источника просмотра.</p><h3>Установка плагина</h3><ol><li>Откройте настройки приложения Lampa.</li><li>Перейдите в раздел «Плагины» и выберите добавление плагина.</li><li>Введите или скопируйте адрес ниже.</li><li>Перезапустите Lampa. В карточке фильма появится кнопка «Смотреть в KinoDivBox».</li></ol><div class="kdbInstallAddress"><code id="kdbPluginAddress">https://kinodivbox.github.io/lampa/plugin.js?v=07-ui1</code><button type="button" id="kdbCopyPlugin">Копировать адрес плагина</button><span id="kdbCopyStatus" role="status" aria-live="polite"></span></div><a class="kdbInfoLink" href="/">Информация</a></section><div id="tvHomeFoot900" hidden><button id="tvSectionClose900" type="button" hidden>Закрыть</button><div id="tvExitSlot900"></div><p>Оптимизировано для управления пультом</p></div></section>
 
     <section class="shell section player-shell" id="playerSection" aria-labelledby="playerHeading">
       <div class="player-toolbar">
@@ -1937,7 +1972,7 @@ body:not(.tv-mode) #catalogPanel .catalog60-head h2{min-width:0;overflow-wrap:an
     function personalRead(key){try{const a=JSON.parse(localStorage.getItem('kdb.personal.'+key)||'[]');return Array.isArray(a)?a.filter(x=>x&&/^\d{1,10}$/.test(String(x.id))):[];}catch(_){return [];}}
     function personalWrite(key,a){try{localStorage.setItem('kdb.personal.'+key,JSON.stringify(a));return true;}catch(_){setStatus('error','Хранилище недоступно','Не удалось сохранить личную коллекцию.');return false;}}
     function personalRecord(item,button){personalSelected={id:String(item.kinopoisk_id),name:String(item.name||''),poster:typeof item.poster==='string'&&item.poster.startsWith('https://')?item.poster:'',category:item.category||'',year:cinemaYear(item.year),quality:quality861(item.quality),rating:discoveryRating(item),origin_name:typeof item.origin_name==='string'?item.origin_name:''};personalOrigin=button;button.dataset.kdbId=personalSelected.id;}
-    function personalOpened(id){const old=personalRead('history');personalCurrent=personalSelected&&personalSelected.id===id?personalSelected:old.find(x=>x.id===id)||personalRead('favorites').find(x=>x.id===id)||{id,name:'ID '+id,poster:''};personalWrite('history',[personalCurrent,...old.filter(x=>x.id!==id)].slice(0,500));personalFavoriteLabel();}
+    function personalOpened(id){const old=personalRead('history');personalCurrent=personalSelected&&personalSelected.id===id?personalSelected:old.find(x=>x.id===id)||personalRead('favorites').find(x=>x.id===id)||{id,name:'ID '+id,poster:''};/* Lampa TV does not record viewing history. */personalFavoriteLabel();}
     function favoriteIds(){return new Set(personalRead('favorites').map(x=>copyrightKey(x.id)));}
     function syncCardFavorite(button,ids){const yes=ids.has(button.dataset.favoriteId);button.setAttribute('aria-pressed',String(yes));const label=(yes?'Удалить из избранного: ':'Добавить в избранное: ')+button.dataset.favoriteName;button.setAttribute('aria-label',label);button.title=label;}
     function personalFavoriteLabel(){const ids=favoriteIds(),b=favoriteCurrent;const yes=!!personalCurrent&&ids.has(copyrightKey(personalCurrent.id));b.setAttribute('aria-pressed',String(yes));const label=yes?'В избранном':'В избранное';b.title=label;b.setAttribute('aria-label',yes?'Удалить из избранного':'Добавить в избранное');if(document.body.classList.contains('tv-mode'))b.textContent=yes?'★':'☆';else{b.replaceChildren();const star=document.createElement('span');star.className='cinemaStar869';star.setAttribute('aria-hidden','true');star.textContent=yes?'★':'☆';const text=document.createElement('span');text.className='cinemaFavoriteLabel869';text.textContent=label;b.append(star,text);}document.querySelectorAll('.kdb-card-favorite').forEach(button=>syncCardFavorite(button,ids));}
@@ -2364,6 +2399,7 @@ body:not(.tv-mode) #catalogPanel .catalog60-head h2{min-width:0;overflow-wrap:an
         const block = item.pending?document.createElement('article'):createPlayerBlock(item.name, id, item.url, index);
         if(item.pending){block.id='player-panel-'+index;block.className='player-block kdb-pending';block.innerHTML='<div class="player-frame-wrap"></div>';block.setAttribute('role','tabpanel');}
         if (!block) return;
+        if(primary85<0){const welcome=block.querySelector('.tvWelcomeContent900');if(welcome){welcome.querySelector('.tvWelcomeBrand900').textContent='KinoDivBox';welcome.querySelector('.tvWelcomeRemote900').hidden=true;welcome.querySelector('.tvWelcomeDetails900').textContent='Управление зависит от выбранного источника.';}}
         block.classList.toggle("active",tv85&&index===initial85);
         playerContainer.appendChild(block);
 
@@ -2415,7 +2451,7 @@ body:not(.tv-mode) #catalogPanel .catalog60-head h2{min-width:0;overflow-wrap:an
         const actions=$('#tvCinemaActions741'),note=$('#tvSourceNote85');
         $('#cinemaSourceMenu868').append(playerSwitcher);playerContainer.after(actions,note);note.hidden=false;
         tvSourceNote900('',primary85>=0);
-        actions.hidden=false;const left=document.createElement('div');left.className='tvActionLeft900';left.append(back,...(resume?[resume]:[]));const sources=document.createElement('button');sources.type='button';sources.id='tvSources900';sources.className='player-tab';sources.textContent='Источники';sources.setAttribute('aria-haspopup','dialog');sources.setAttribute('aria-controls','cinemaSourceMenu868');sources.setAttribute('aria-expanded','false');sources.onclick=()=>sourceMenu868(true);sources.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){const list=[...actions.querySelectorAll('button')];e.preventDefault();list[(list.indexOf(sources)+(e.key==='ArrowRight'?1:list.length-1))%list.length]?.focus();}};const up=document.createElement('button');up.type='button';up.id='tvUp900';up.className='player-tab';up.title='К началу кинозала';up.setAttribute('aria-label',up.title);up.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 11l7-7 7 7M12 4v16"/></svg>';up.onclick=()=>{const h=$('#playerHeading');h.tabIndex=-1;h.focus({preventScroll:true});window.scrollTo(0,0);};up.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){const list=[...actions.querySelectorAll('button:not(:disabled)')];e.preventDefault();e.stopImmediatePropagation();list[(list.indexOf(up)+(e.key==='ArrowRight'?1:list.length-1))%list.length]?.focus();}},true);actions.append(left,sources,favoriteCurrent,up);const enter=document.createElement('button');enter.type='button';enter.id='tvEnterPlayer900';enter.className='player-tab';enter.textContent='Управление плеером';enter.hidden=true;enter.onclick=()=>{const frame=playerContainer.querySelector('.active[data-player-name="Alloha"] iframe');if(frame&&!playerContainer.hidden){frame.focus();}};playerContainer.before(enter);
+        actions.hidden=false;const left=document.createElement('div');left.className='tvActionLeft900';left.append(back,...(resume?[resume]:[]));const sources=document.createElement('button');sources.type='button';sources.id='tvSources900';sources.className='player-tab';sources.textContent='Источники';sources.setAttribute('aria-haspopup','dialog');sources.setAttribute('aria-controls','cinemaSourceMenu868');sources.setAttribute('aria-expanded','false');sources.onclick=()=>sourceMenu868(true);sources.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){const list=[...actions.querySelectorAll('button')];e.preventDefault();list[(list.indexOf(sources)+(e.key==='ArrowRight'?1:list.length-1))%list.length]?.focus();}};const up=document.createElement('button');up.type='button';up.id='tvUp900';up.className='player-tab';up.title='К началу кинозала';up.setAttribute('aria-label',up.title);up.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 11l7-7 7 7M12 4v16"/></svg>';up.onclick=()=>{const h=$('#playerHeading');h.tabIndex=-1;h.focus({preventScroll:true});window.scrollTo(0,0);};up.addEventListener('keydown',e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){const list=[...actions.querySelectorAll('button:not(:disabled)')];e.preventDefault();e.stopImmediatePropagation();list[(list.indexOf(up)+(e.key==='ArrowRight'?1:list.length-1))%list.length]?.focus();}},true);actions.append(sources);const exit=document.createElement('button');exit.type='button';exit.id='kdbCinemaExit';exit.textContent=window.kdbEmbeddedLampa?'← Назад в Lampa':'Новый поиск';exit.onclick=()=>{if(window.kdbEmbeddedLampa){kdbLampaExit();}else{returnToSearch(false);}};actions.append(exit);const enter=document.createElement('button');enter.type='button';enter.id='tvEnterPlayer900';enter.className='player-tab';enter.textContent='Управление плеером';enter.hidden=true;enter.onclick=()=>{const frame=playerContainer.querySelector('.active[data-player-name="Alloha"] iframe');if(frame&&!playerContainer.hidden){frame.focus();}};playerContainer.before(enter);
       }else{playerSwitcher.querySelectorAll('[role=tab]').forEach(b=>b.tabIndex=b.disabled?-1:0);}
       playerSection.classList.add("visible");
       document.body.classList.add("has-results");
@@ -2430,7 +2466,7 @@ body:not(.tv-mode) #catalogPanel .catalog60-head h2{min-width:0;overflow-wrap:an
       if(known867r?.name&&!/^ID \d+$/.test(known867r.name))$('#playerHeading').textContent=known867r.name+(cinemaYear(known867r.year)?' ('+cinemaYear(known867r.year)+')':'');
       // The welcome and authorized controls must be painted before secondary card construction.
       Promise.resolve(ready900).catch(()=>{}).then(()=>{
-        const secondary=()=>{if(cinemaCurrent(id,searchToken)){updateCinemaHeading(id,searchToken);showCinemaFranchise71(id,searchToken);}};
+        const secondary=()=>{if(cinemaCurrent(id,searchToken)){if(!window.kdbEmbeddedLampa)updateCinemaHeading(id,searchToken);}};
         if(tv85){setTimeout(secondary,0);return;}
         if(document.hidden){setTimeout(secondary,250);return;}
         requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(secondary,0)));
@@ -2448,7 +2484,7 @@ body:not(.tv-mode) #catalogPanel .catalog60-head h2{min-width:0;overflow-wrap:an
       if (!event.defaultPrevented && !(document.body.classList.contains('tv-mode')&&event.repeat) && (event.key === 'Escape'||event.key==='GoBack'||event.key==='BrowserBack'||event.keyCode===10009||event.keyCode===461) && document.body.classList.contains("has-results") && !document.fullscreenElement && !document.webkitFullscreenElement) {
         event.preventDefault();
         if(sourceDialog869.open){sourceCloseUser869();return;}if($('#cinemaDialog868r').open){cinemaCloseUser868r();return;}
-        if(cinemaReturn869)restoreCinemaReturn869();else returnToSearch();
+        if(window.kdbEmbeddedLampa&&window.kdbLampaBridgeUI)kdbLampaExit();else returnToSearch();
       }
     });
 
@@ -2555,7 +2591,7 @@ body:not(.tv-mode) #catalogPanel .catalog60-head h2{min-width:0;overflow-wrap:an
     function resetSmart868(){smartRowsReturn869=[];document.body.classList.remove('search-open61');smartRenderKey="";clearTimeout(smartTimer);++smartVersion;if(smartController)smartController.abort();smartController=null;smartBox.hidden=true;smartBox.replaceChildren();}function stopSmart(){if(searchModal868())closeSearch868(false);else resetSmart868();closeCollections75();}
     function smartNote(message){smartRowsReturn869=[];smartRenderKey="";smartBox.replaceChildren();const n=document.createElement('div');n.className='smart-note';n.textContent=message;smartBox.appendChild(n);smartBox.hidden=false;}
     function showMovies(items){
-      items=items.filter(x=>browseAllowed869(x.kinopoisk_id));
+      items=items.filter(x=>browseAllowed869(x.kinopoisk_id)).slice(0,6);
       const focus=document.activeElement;const focusedId=focus&&smartBox.contains(focus)?(focus.dataset.kdbId||focus.dataset.favoriteId):null;
       if(focusedId)return;
       const renderKey=JSON.stringify(items.map(x=>[x.kinopoisk_id,x.name,x.origin_name,x.year,x.poster,x.quality]));if(renderKey===smartRenderKey&&!smartBox.hidden)return;smartRenderKey=renderKey;smartRowsReturn869=items.slice();
@@ -2565,7 +2601,7 @@ body:not(.tv-mode) #catalogPanel .catalog60-head h2{min-width:0;overflow-wrap:an
         const poster=document.createElement('span');poster.className='smart-poster';
         poster.textContent='Нет постера';if(item.poster){try{const u=new URL(item.poster);if(u.protocol==='https:'){const img=document.createElement('img');img.alt=item.name;img.loading='lazy';img.decoding='async';img.src=u.href;img.referrerPolicy='no-referrer';img.onerror=()=>{img.remove();poster.prepend(document.createTextNode('Нет постера'));};poster.replaceChildren(img);}}catch(_){}}b.appendChild(poster);
         const text=document.createElement('span'), title=document.createElement('strong'), sub=document.createElement('small');title.textContent=item.name;appendCardYear6112(sub,item.year,item.origin_name);text.append(title,sub);b.appendChild(text);
-        b.dataset.kdbId=String(item.kinopoisk_id);bindFilmTab(b,item.kinopoisk_id);b.addEventListener('click',()=>{kdbLampaMark06(item);captureCinemaReturn869(b);personalRecord(item,b);stopSmart();queryInput.value=String(item.kinopoisk_id);searchPlayer();});const card=wrapFavoriteCard(b,item,ids);card.classList.add('card-subtitle863');fragment.appendChild(card);
+        b.dataset.kdbId=String(item.kinopoisk_id);bindFilmTab(b,item.kinopoisk_id);b.addEventListener('click',()=>{kdbLampaMark06(item);captureCinemaReturn869(b);personalRecord(item,b);stopSmart();queryInput.value=String(item.kinopoisk_id);searchPlayer();});const card=document.createElement('div');card.className='kdb-card card-subtitle863';qualityBadge861(b,item);card.appendChild(b);const rating=makeRatingBadge(item);if(rating)card.appendChild(rating);fragment.appendChild(card);
       });
       smartBox.replaceChildren(fragment);
     }
@@ -2654,11 +2690,13 @@ body:not(.tv-mode) #catalogPanel .catalog60-head h2{min-width:0;overflow-wrap:an
         queryInput.value=kdbLampaQuery06(a.original);syncClear();await smartSearch();
       }
     }
-    const initialId = (()=>{const u=new URL(location.href),explicit=u.searchParams.get("id");u.searchParams.delete("id");u.searchParams.delete("tv");["kdbq","kdbo","kdby","kdbkind","kdbparent","kdbnonce"].forEach(k=>u.searchParams.delete(k));history.replaceState(null,"",u.pathname+u.search);if(kdbLampaLaunch06){try{sessionStorage.removeItem("kdb.current");}catch(_){}return null;}if(explicit!==null){try{sessionStorage.removeItem("kdb.current");}catch(_){}return /^\d{1,10}$/.test(explicit)?explicit:null;}try{return sessionStorage.getItem("kdb.current");}catch(_){return null;}})();
-    const tvBootSnapshot06=tvReadReturn902(),tvBootReturn902=kdbLampaLaunch06?null:tvBootSnapshot06,tvBootVersion902=smartVersion;
+    const kdbHost08=(()=>{try{const p=new URLSearchParams(location.search),h=p.get("kdbhost"),u=new URL(h);return /^https?:$/.test(u.protocol)&&u.origin===h?h:"*";}catch(_){return "*";}})();
+    function kdbLampaExit(){if(window.kdbEmbeddedLampa)window.parent.postMessage({type:"kdb:lampa:close"},kdbHost08);}
+    const initialId = (()=>{const u=new URL(location.href),explicit=u.searchParams.get("id");u.searchParams.delete("id");u.searchParams.delete("tv");["kdbq","kdbo","kdby","kdbkind","kdbparent","kdbnonce","kdbembed","kdbhost"].forEach(k=>u.searchParams.delete(k));history.replaceState(null,"",u.pathname+u.search);if(kdbLampaLaunch06){try{sessionStorage.removeItem("kdb.current");}catch(_){}return null;}if(explicit!==null){try{sessionStorage.removeItem("kdb.current");}catch(_){}return /^\d{1,10}$/.test(explicit)?explicit:null;}try{sessionStorage.removeItem("kdb.current");}catch(_){}return null;})();
+    const tvBootSnapshot06=tvReadReturn902(),tvBootReturn902=null,tvBootVersion902=smartVersion;
     if (!initialId) queryInput.value = kdbLampaLaunch06?kdbLampaQuery06(kdbLampaLaunch06.title):tvBootReturn902?.query||"";syncClear();
     if(!initialId&&(tvBootReturn902?.query||kdbLampaLaunch06))document.body.classList.add('search-open61');
-    if (!initialId && document.body.classList.contains("tv-mode")) { setTimeout(()=>{if(!document.body.classList.contains("has-results"))queryInput.focus();},0); }
+    /* Initial query is populated without opening the keyboard. */
     if (initialId && /^\d+$/.test(initialId)) {
       queryInput.value = initialId;
       setTimeout(searchPlayer,0);
@@ -2836,7 +2874,8 @@ body:not(.tv-mode) #catalogPanel .catalog60-head h2{min-width:0;overflow-wrap:an
       else if(signature===franchiseSignature71)grid.scrollLeft=previousScroll;
       updateFranchiseArrows711();
     }
-    async function showCinemaFranchise71(id,token){
+    async function showCinemaFranchise71(id,token){return; // No secondary catalogue in the Lampa shell.
+
       if(!cinemaCurrent(id,token)||franchiseJob71)return;
       clearTimeout(franchiseTimer71);franchiseTimer71=null;
       const later=ms=>{if(token===activeSearchToken&&copyrightCurrent===id)franchiseTimer71=setTimeout(()=>showCinemaFranchise71(id,token),ms);};
@@ -2870,7 +2909,8 @@ body:not(.tv-mode) #catalogPanel .catalog60-head h2{min-width:0;overflow-wrap:an
     }
     function clearCinemaRecommendations(){++recommendationEpoch711;recommendationPending711=false;clearTimeout(cinemaRecommendationTimer);cinemaRecommendationTimer=null;recommendationPrevious=[];$('#playerHeading').textContent='Кинозал';const root=$('#cinemaRecommendations');root.hidden=true;$('#cinemaRecommendationGrid').replaceChildren();}
     function pruneCinemaRecommendations(){const grid=$('#cinemaRecommendationGrid');grid.querySelectorAll('.kdb-card').forEach(card=>{const b=card.querySelector('[data-kdb-id]');if(!b||!copyrightAllowed(b.dataset.kdbId))card.remove();});grid.dataset.count=String(grid.children.length);if(!grid.children.length)$('#cinemaRecommendations').hidden=true;}
-    async function showCinemaRecommendations(id,token,force=false){
+    async function showCinemaRecommendations(id,token,force=false){return;
+
       clearTimeout(cinemaRecommendationTimer);cinemaRecommendationTimer=null;
       if(recommendationPending711||!$('#cinemaFranchise71').hidden)return;
       const epoch=++recommendationEpoch711;
@@ -3188,7 +3228,8 @@ body:not(.tv-mode) #catalogPanel .catalog60-head h2{min-width:0;overflow-wrap:an
     function drawDirectory751(){if(document.body.classList.contains('tv-mode'))drawTVDirectory900();const active=document.activeElement,focus=active?.dataset?.collection75,inList=allList752.contains(active),frag=document.createDocumentFragment();for(const x of featuredCollections752())frag.append(collectionButton752(x));const all=document.createElement('button');all.type='button';all.dataset.collection75='all';all.setAttribute('aria-controls','collectionAll752');all.setAttribute('aria-haspopup','dialog');all.style.cssText="--brand-bg:var(--studio-card);--brand-fg:var(--studio-light);--brand-rim:var(--studio-rim)";all.innerHTML="<svg aria-hidden=\"true\" viewbox=\"0 0 24 24\"><rect height=\"7\" rx=\"1\" width=\"7\" x=\"3\" y=\"3\"></rect><rect height=\"7\" rx=\"1\" width=\"7\" x=\"14\" y=\"3\"></rect><rect height=\"7\" rx=\"1\" width=\"7\" x=\"3\" y=\"14\"></rect><rect height=\"7\" rx=\"1\" width=\"7\" x=\"14\" y=\"14\"></rect></svg>"+'<span>Все подборки</span>';all.disabled=!collectionDirectory75.length;all.onclick=()=>setAll752(true);frag.append(all);collectionBrands751.replaceChildren(frag);setAll752(!allPanel752.hidden);if(focus){const parent=inList?allList752:collectionBrands751;Array.from(parent.children).find(b=>b.dataset.collection75===focus)?.focus({preventScroll:true});}}
     function collectionArray75(data,keys){if(Array.isArray(data))return data;let x=data;for(let i=0;i<5;i++){if(!x||typeof x!=='object')break;let next;for(const k of keys){if(Array.isArray(x[k]))return x[k];if(!next&&x[k]&&typeof x[k]==='object')next=x[k];}if(!next)break;x=next;}throw Error('Unknown response');}
 
-    async function collectionDirectoryLoad75(force=false){if(directoryBusy751||navigator.onLine===false)return;if(!force&&collectionDirectory75.length&&Date.now()-collectionDirectoryAt75<86400000)return;directoryBusy751=true;directoryRetry751.disabled=true;directoryStatus751.textContent='Загружаем доступные подборки…';if(document.body.classList.contains('tv-mode'))drawTVDirectory900();const dict=new Map(),seen=new Set();let mode=0,limited=false,ended=false,failed=false,interrupted=false;
+    async function collectionDirectoryLoad75(force=false){return;
+if(directoryBusy751||navigator.onLine===false)return;if(!force&&collectionDirectory75.length&&Date.now()-collectionDirectoryAt75<86400000)return;directoryBusy751=true;directoryRetry751.disabled=true;directoryStatus751.textContent='Загружаем доступные подборки…';if(document.body.classList.contains('tv-mode'))drawTVDirectory900();const dict=new Map(),seen=new Set();let mode=0,limited=false,ended=false,failed=false,interrupted=false;
       try{for(let page=1;page<=50;page++){if(document.body.classList.contains('tv-mode')&&document.body.classList.contains('has-results')){interrupted=true;break;}let d;const common={token:SMART_TOKEN,format:'json'};try{d=await catalogGet('https://api.bhcesh.me/collection',mode===0?{...common,limit:500,page}:mode===1?{...common,page}:common);}catch(e){if(page!==1){limited=true;interrupted=true;break;}try{mode=1;d=await catalogGet('https://api.bhcesh.me/collection',{...common,page});}catch(e2){mode=2;d=await catalogGet('https://api.bhcesh.me/collection',common);}}
         const raw=collectionArray75(d,['data','result','results','items','list','rows','collections']);if(!raw.length){ended=true;break;}const ids=[];let added=0;for(const x of raw){const entry=validDirectoryEntry80(x);if(!entry)continue;ids.push(entry.id);if(!dict.has(entry.id))added++;dict.set(entry.id,entry);}if(!ids.length)throw Error('Invalid collection directory');const fingerprint=[...new Set(ids)].sort().join(',');if(seen.has(fingerprint)||!added){limited=true;break;}seen.add(fingerprint);if(!collectionDirectory75.length){collectionDirectory75=[...dict.values()].sort((a,b)=>a.name.localeCompare(b.name,'ru'));drawDirectory751();}directoryStatus751.textContent=collectionDirectory75.length?'':'Загрузка подборок…';if(mode===2){limited=true;break;}}
       }catch(e){failed=true;}finally{directoryBusy751=false;directoryRetry751.disabled=false;if((failed||interrupted)&&collectionDirectory75.length){for(const x of collectionDirectory75)if(!dict.has(x.id))dict.set(x.id,x);}if(dict.size){collectionDirectory75=[...dict.values()].sort((a,b)=>a.name.localeCompare(b.name,'ru'));if(!failed&&!interrupted){collectionDirectoryAt75=Date.now();if(force)collectionAvailability752.clear();saveDirectory80(ended&&!limited);}}else if(ended&&!collectionDirectory75.length){collectionDirectory75=[];collectionDirectoryAt75=Date.now();collectionAvailability752.clear();try{sessionStorage.removeItem(directoryCacheKey80);}catch(_){}}drawDirectory751();directoryStatus751.textContent=failed&&!collectionDirectory75.length?'Не удалось загрузить список подборок.':collectionDirectory75.length?(failed?'Не удалось обновить список. Сохранены доступные подборки.':''):'Доступных подборок пока нет.';if(document.body.classList.contains('tv-mode'))drawTVDirectory900();}}
@@ -3241,7 +3282,7 @@ body:not(.tv-mode) #catalogPanel .catalog60-head h2{min-width:0;overflow-wrap:an
     function readSmallCache861(type,id){try{const c=JSON.parse(localStorage.getItem('kdb.862.'+type)||'{}')[id];return c&&Date.now()-c.time<86400000&&Array.isArray(c.rows)?c.rows:null;}catch(_){return null;}}
     function writeSmallCache861(type,id,rows){try{const key='kdb.862.'+type,dict=JSON.parse(localStorage.getItem(key)||'{}');dict[id]={time:Date.now(),rows};const sorted=Object.entries(dict).sort((a,b)=>b[1].time-a[1].time).slice(0,40);localStorage.setItem(key,JSON.stringify(Object.fromEntries(sorted)));}catch(_){}}
     try{const c=JSON.parse(localStorage.getItem(newsKey861)||'null');if(c&&Array.isArray(c.rows)){news861.rows=c.rows.slice(0,500);news861.time=Number(c.time)||0;news861.page=Number(c.page)||0;news861.done=!!c.done;if(c.schema!==862)news861.time=0;}}catch(_){}
-    function home861(){return !document.hidden&&!['tv-mode','has-results','catalog-open61','personal-open61','search-open61','search-modal868','collections-open75','collections-hub865','backup-open865','backup-modal866','collections-modal867'].some(c=>document.body.classList.contains(c));}
+    function home861(){return false && !document.hidden&&!['tv-mode','has-results','catalog-open61','personal-open61','search-open61','search-modal868','collections-open75','collections-hub865','backup-open865','backup-modal866','collections-modal867'].some(c=>document.body.classList.contains(c));}
     function date861(x){const t=Date.parse(String(x||'').replace(' ','T'));return Number.isFinite(t)?t:0;}
     function scoreQuality861(q){return q==='TS'?1:Number(q)||0;}
     function sortNews861(rows){return rows.slice().sort((a,b)=>date861(b.activate_time)-date861(a.activate_time));}
@@ -3271,7 +3312,8 @@ body:not(.tv-mode) #catalogPanel .catalog60-head h2{min-width:0;overflow-wrap:an
       if(!fresh.length&&news861.rows.length&&!more)throw Error("Empty refresh");const previousSize=news861.rows.length;news861.rows=dedupNews861(more?[...news861.rows,...fresh]:fresh).slice(0,500);news861.done=!raw.length||news861.rows.length>=500||(more&&news861.rows.length===previousSize);news861.page=page;if(!more)news861.time=Date.now();cacheWrite869("news",{rows:news861.rows,time:news861.time,page:news861.page,done:news861.done});try{localStorage.setItem(newsKey861,JSON.stringify({schema:862,rows:news861.rows,time:news861.time,page:news861.page,done:news861.done}));}catch(_){}
       }catch(_){news861.error='Не удалось обновить ленту.';}finally{news861.busy=false;btn.disabled=false;renderUpdates861();}}
     let updatesTimer861=null;
-    function scheduleUpdates861(){if(document.body.classList.contains('tv-mode')){if(!document.hidden&&!['has-results','collections-open75','personal-open61','search-open61'].some(c=>document.body.classList.contains(c))&&navigator.onLine!==false&&!directoryBusy751&&Date.now()-collectionDirectoryAt75>=day861&&Date.now()-directoryAttempt865>60000){directoryAttempt865=Date.now();collectionDirectoryLoad75();}return;}if(navigator.onLine===false){renderUpdates861();renderAll865();return;}if(!document.hidden&&!document.body.classList.contains('has-results')&&!directoryBusy751&&Date.now()-collectionDirectoryAt75>=day861&&Date.now()-directoryAttempt865>60000){directoryAttempt865=Date.now();collectionDirectoryLoad75();}scheduleAll865();if(!home861()||!copyrightReady||news861.busy)return;if(!news861.time||Date.now()-news861.time>=day861){if(updatesTimer861===null)updatesTimer861=setTimeout(()=>{updatesTimer861=null;fetchNews861();},500);}else if(!$('#updatesGrid86').children.length&&news861.rows.length)renderUpdates861();if(collectionDirectory75.length&&Date.now()-collectionDirectoryAt75>=day861&&!directoryBusy751)collectionDirectoryLoad75();}
+    function scheduleUpdates861(){return;
+if(document.body.classList.contains('tv-mode')){if(!document.hidden&&!['has-results','collections-open75','personal-open61','search-open61'].some(c=>document.body.classList.contains(c))&&navigator.onLine!==false&&!directoryBusy751&&Date.now()-collectionDirectoryAt75>=day861&&Date.now()-directoryAttempt865>60000){directoryAttempt865=Date.now();collectionDirectoryLoad75();}return;}if(navigator.onLine===false){renderUpdates861();renderAll865();return;}if(!document.hidden&&!document.body.classList.contains('has-results')&&!directoryBusy751&&Date.now()-collectionDirectoryAt75>=day861&&Date.now()-directoryAttempt865>60000){directoryAttempt865=Date.now();collectionDirectoryLoad75();}scheduleAll865();if(!home861()||!copyrightReady||news861.busy)return;if(!news861.time||Date.now()-news861.time>=day861){if(updatesTimer861===null)updatesTimer861=setTimeout(()=>{updatesTimer861=null;fetchNews861();},500);}else if(!$('#updatesGrid86').children.length&&news861.rows.length)renderUpdates861();if(collectionDirectory75.length&&Date.now()-collectionDirectoryAt75>=day861&&!directoryBusy751)collectionDirectoryLoad75();}
     function updateArrows861(){for(const [g,p,n] of [['#updatesGrid86','#updatesPrev861','#updatesNext861'],['#cinemaRecommendationGrid','#cinemaRecommendationPrev86','#cinemaRecommendationNext86']]){const grid=$(g);if(!grid)continue;const left=grid.scrollLeft<=2,right=grid.scrollLeft+grid.clientWidth>=grid.scrollWidth-2;if($(p).disabled!==left)$(p).disabled=left;if($(n).disabled!==right)$(n).disabled=right;}}
     function wireStrip861(grid,prev,next){const el=$(grid);$(prev).onclick=()=>el.scrollBy({left:-Math.max(120,el.clientWidth*.85),behavior:'smooth'});$(next).onclick=()=>el.scrollBy({left:Math.max(120,el.clientWidth*.85),behavior:'smooth'});el.addEventListener('scroll',updateArrows861,{passive:true});if(typeof ResizeObserver==='function')new ResizeObserver(updateArrows861).observe(el);}
     wireStrip861('#updatesGrid86','#updatesPrev861','#updatesNext861');wireStrip861('#cinemaRecommendationGrid','#cinemaRecommendationPrev86','#cinemaRecommendationNext86');
@@ -3359,65 +3401,6 @@ body:not(.tv-mode) #catalogPanel .catalog60-head h2{min-width:0;overflow-wrap:an
 <script>if('serviceWorker' in navigator && window.top===window.self && location.protocol==='https:' && location.pathname==='/tv.html'){navigator.serviceWorker.register('/kdb-sw.js',{scope:'/',updateViaCache:'none'}).catch(function(e){console.warn('PWA',e);});}</script><button id="backTop" type="button" hidden aria-label="Наверх" title="Наверх"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg></button>
 <script>
 (function(){var b=document.getElementById('backTop');function clean(){if(location.hash){try{history.replaceState(history.state,'',location.pathname+location.search);}catch(e){}}}function update(){var show=window.pageYOffset>320;if(b.hidden===show)b.hidden=!show;}window.addEventListener('hashchange',clean);window.addEventListener('pageshow',clean);clean();window.addEventListener('scroll',update,{passive:true});update();b.addEventListener('click',function(){var reduced=document.body.classList.contains('tv-mode')||(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);try{window.scrollTo({top:0,behavior:reduced?'instant':'smooth'});}catch(e){window.scrollTo(0,0);} });})();
-</script><script>
-(function(){
-  'use strict';
-  // KinoDivBox 9.0.2 Stable — microphone compatibility only.
-  var R=window.SpeechRecognition||window.webkitSpeechRecognition;
-  var get=function(id){return document.getElementById(id);};
-  var trigger=get('voiceTrigger'),header=get('searchMic868'),panel=get('voicePanel'),start=get('voiceStart'),close=get('voiceClose'),title=get('voiceTitle'),msg=get('voiceText'),input=get('query'),form=get('searchForm'),check=get('voiceCheck902'),manual=get('voiceManual902'),langs=panel.querySelectorAll('[data-lang]');
-  var embedded=window.top!==window.self, operaDesktop=/\bOPR\//i.test(navigator.userAgent)&&!/Android|Mobile|SmartTV|Smart-TV|Tizen|webOS|HbbTV|VIDAA/i.test(navigator.userAgent);
-  if(!R&&!embedded&&!document.body.classList.contains('tv-mode'))return;
-  var lang='ru-RU',rec=null,timer=null,generation=0,origin=null,micVerified=false;
-  var shade=document.createElement('div');shade.id='voiceShade865';shade.hidden=true;document.body.append(shade,panel);
-  try{if(localStorage.getItem('kdb.voiceLang')==='en-US')lang='en-US';}catch(e){}
-  function sync(){for(var i=0;i<langs.length;i++)langs[i].setAttribute('aria-pressed',String(langs[i].getAttribute('data-lang')===lang));}
-  function focus(el){if(el&&el.isConnected)try{el.focus({preventScroll:true});}catch(e){el.focus();}}
-  function restoreFocus(){focus(origin||trigger);}
-  function stop(){generation++;clearTimeout(timer);timer=null;var old=rec;rec=null;panel.classList.remove('listening');start.disabled=false;check.disabled=false;if(old)try{old.abort();}catch(e){}}
-  function hide(){stop();panel.hidden=true;shade.hidden=true;var d=get('searchDialog868');if(d)d.classList.remove('voice-only900');if(panel.parentElement!==document.body)document.body.append(shade,panel);}
-  function closePanel(){hide();restoreFocus();}
-  function canCheck(){return !!((navigator.mediaDevices&&typeof navigator.mediaDevices.getUserMedia==='function')||navigator.getUserMedia||navigator.webkitGetUserMedia);}
-  function fallback(){manual.hidden=false;check.hidden=!canCheck();}
-  function fail(text){stop();title.textContent='Голосовой поиск';msg.textContent=text;fallback();}
-  function isTV(){return document.body.classList.contains('tv-mode');}
-  function manualText(){return isTV()?' Вы можете использовать голосовой ввод системной клавиатуры ТВ, если он доступен.':' Используйте обычный поиск или другой браузер.';}
-  function goManual(){var from=origin;hide();if(!isTV()&&!document.body.classList.contains('has-results')&&!searchModal868())openSearch868(from||header,false,[]);focus(input);}
-  function permissionBlocked(){try{var p=document.permissionsPolicy||document.featurePolicy;return !!(p&&typeof p.allowsFeature==='function'&&!p.allowsFeature('microphone'));}catch(e){return false;}}
-  function accessError(name){if(name==='NotAllowedError'||name==='PermissionDeniedError'||name==='SecurityError')return (embedded?'Встроенное приложение не предоставило доступ к микрофону. Проверьте разрешения Media Station X или откройте сайт в браузере ТВ.':'Доступ к микрофону отклонён. Проверьте разрешение сайта и настройки конфиденциальности ОС.');if(name==='NotFoundError'||name==='DevicesNotFoundError')return 'Микрофон не найден. Проверьте устройство записи.';if(name==='NotReadableError'||name==='TrackStartError'||name==='AbortError')return 'Не удалось открыть микрофон. Возможно, он занят или отключён в системе.';return 'Не удалось проверить микрофон.';}
-  function recognitionError(code){switch(code){case 'not-allowed':return (embedded?'Встроенная среда запретила распознавание речи. Проверьте разрешения приложения.':'Браузер не разрешил распознавание речи. Проверьте разрешения микрофона.')+manualText();case 'service-not-allowed':return 'Браузер запретил службу распознавания речи.'+manualText();case 'audio-capture':return 'Службе распознавания не удалось получить звук с микрофона.'+manualText();case 'network':return 'Служба распознавания речи недоступна по сети.'+manualText();case 'language-not-supported':return 'Выбранный язык не поддерживается службой распознавания.';case 'no-speech':return 'Речь не обнаружена. Нажмите микрофон и произнесите название.';case 'aborted':return 'Распознавание прервано. Нажмите микрофон и повторите.';default:return 'Не удалось распознать речь.'+manualText();}}
-  function recognize(){
-    stop();if(!R){fail('В этой версии браузера или приложения нет службы распознавания речи.'+manualText());return;}
-    var r,stage='connecting';try{
-      r=new R();rec=r;r.lang=lang;r.continuous=false;r.interimResults=true;r.maxAlternatives=1;
-      function arm(ms){clearTimeout(timer);timer=setTimeout(function(){if(rec!==r)return;if(stage==='connecting')fail((micVerified?'Микрофон доступен, но служба распознавания не запустилась.':'Служба распознавания не подтвердила запуск. Проверьте микрофон.')+manualText());else if(stage==='service')fail('Служба запустилась, но получение звука не подтверждено.'+manualText());else fail('Результат распознавания не получен. Нажмите микрофон и повторите.');},ms);}
-      function listening(audio){if(rec!==r)return;stage=audio||stage==='audio'?'audio':'service';title.textContent='Слушаю вас…';msg.textContent=lang==='en-US'?'Say a movie or series title':'Произнесите название фильма или сериала';panel.classList.add('listening');arm(20000);}
-      r.onstart=function(){listening(false);};r.onaudiostart=function(){listening(true);};r.onspeechstart=function(){listening(true);};
-      r.onresult=function(e){if(rec!==r)return;for(var i=e.resultIndex;i<e.results.length;i++){var t=e.results[i][0].transcript.trim();msg.textContent=t;stage='audio';arm(20000);if(e.results[i].isFinal&&t){var from=origin;hide();if(!isTV()&&!document.body.classList.contains('has-results')&&!searchModal868())openSearch868(from||header,false,[]);input.value=t;form.dispatchEvent(new Event('submit',{bubbles:true,cancelable:true}));return;}}};
-      r.onerror=function(e){if(rec===r)fail(recognitionError(e.error));};r.onend=function(){if(rec===r)fail(stage==='connecting'?'Служба распознавания завершилась до начала записи.'+manualText():'Речь не распознана. Нажмите микрофон и повторите.');};
-      start.disabled=true;check.disabled=true;check.hidden=true;manual.hidden=true;title.textContent='Подключаем микрофон…';msg.textContent='Ожидаем запуска службы распознавания речи.';arm(12000);r.start();
-    }catch(e){fail(recognitionError(e.name==='NotAllowedError'||e.name==='SecurityError'?'not-allowed':'unknown'));}
-  }
-  function requestMic(){if(navigator.mediaDevices&&typeof navigator.mediaDevices.getUserMedia==='function')return navigator.mediaDevices.getUserMedia({audio:true});var legacy=navigator.getUserMedia||navigator.webkitGetUserMedia;return new Promise(function(resolve,reject){legacy.call(navigator,{audio:true},resolve,reject);});}
-  function verifyMic(){
-    stop();if(permissionBlocked()){fail('Доступ к микрофону заблокирован политикой встроенной страницы.'+manualText());return;}
-    if(!canCheck()){recognize();return;}
-    micVerified=false;var run=generation;start.disabled=true;check.disabled=true;check.hidden=true;manual.hidden=false;title.textContent='Проверяем микрофон…';msg.textContent='Если браузер запросит разрешение, разрешите доступ к микрофону.';
-    timer=setTimeout(function(){if(generation===run)fail('Браузер не ответил на запрос доступа к микрофону.'+manualText());},20000);
-    var pending;try{pending=requestMic();}catch(e){fail(accessError(e.name)+manualText());return;}
-    Promise.resolve(pending).then(function(stream){var tracks=stream.getTracks(),audio=tracks.some(function(t){return t.kind==='audio'&&t.readyState==='live';});tracks.forEach(function(t){try{t.stop();}catch(e){}});if(generation!==run||panel.hidden)return;stop();if(!audio){fail('Микрофон не предоставил активный аудиопоток.'+manualText());return;}micVerified=true;if(!R){fail('Микрофон доступен, но встроенная служба распознавания речи отсутствует.'+manualText());return;}if(!navigator.userActivation||navigator.userActivation.isActive){recognize();return;}title.textContent='Микрофон доступен';msg.textContent='Разрешение получено. Нажмите микрофон ещё раз, чтобы начать распознавание.';manual.hidden=false;focus(start);},function(e){if(generation===run&&!panel.hidden)fail(accessError(e&&e.name)+manualText());});
-  }
-  function listen(){if((operaDesktop||embedded)&&!micVerified&&(canCheck()||permissionBlocked()))verifyMic();else recognize();}
-  function openPanel(from){if(!panel.hidden){closePanel();return;}origin=from;var d=get('searchDialog868');if(d.open){d.append(shade,panel);d.classList.add('voice-only900');}shade.hidden=false;panel.hidden=false;check.hidden=true;manual.hidden=true;listen();if(start.disabled)focus(close);else if(!manual.hidden)focus(manual);else focus(start);}
-  for(var i=0;i<langs.length;i++)langs[i].addEventListener('click',function(){stop();lang=this.getAttribute('data-lang');sync();try{localStorage.setItem('kdb.voiceLang',lang);}catch(e){}listen();});
-  sync();trigger.hidden=false;header.hidden=false;
-  // Bind the header directly: no synthetic click before permission/recognition.
-  header.onclick=function(){openPanel(header);};trigger.addEventListener('click',function(){openPanel(trigger);});
-  start.addEventListener('click',listen);check.addEventListener('click',verifyMic);manual.addEventListener('click',goManual);close.addEventListener('click',closePanel);shade.onclick=closePanel;
-  panel.addEventListener('keydown',function(e){if(e.key==='Escape'||e.key==='GoBack'||e.key==='BrowserBack'||e.keyCode===10009||e.keyCode===461){e.preventDefault();e.stopPropagation();closePanel();}else if(e.key==='Tab'){var bs=Array.from(panel.querySelectorAll('button:not(:disabled):not([hidden])'));if(e.shiftKey&&document.activeElement===bs[0]){e.preventDefault();focus(bs[bs.length-1]);}else if(!e.shiftKey&&document.activeElement===bs[bs.length-1]){e.preventDefault();focus(bs[0]);}}});
-  input.addEventListener('input',hide);form.addEventListener('submit',hide);window.addEventListener('pagehide',hide);document.addEventListener('visibilitychange',function(){if(document.hidden)hide();});
-})();
-
 </script><script id="stable-posters900">
 (function(){
   'use strict';
@@ -3444,6 +3427,14 @@ body:not(.tv-mode) #catalogPanel .catalog60-head h2{min-width:0;overflow-wrap:an
   window.addEventListener('resize',schedule,{passive:true});window.addEventListener('pageshow',schedule);window.addEventListener('load',schedule);
   if(!observer)window.addEventListener('scroll',schedule,{passive:true,capture:true});
   document.addEventListener('visibilitychange',function(){if(!document.hidden)schedule();});schedule();
+})();
+</script><script id="kdbLampaUI0701">
+(function(){
+ var box=document.getElementById('smartResults'),content=document.querySelector('#search .hero-content');content.appendChild(box);
+ var copy=document.getElementById('kdbCopyPlugin'),address=document.getElementById('kdbPluginAddress'),status=document.getElementById('kdbCopyStatus');
+ copy.addEventListener('click',function(){var value=address.textContent.trim();function ok(){status.textContent='Адрес скопирован.';}function fallback(){var r=document.createRange();r.selectNodeContents(address);var sel=window.getSelection();sel.removeAllRanges();sel.addRange(r);try{if(document.execCommand('copy')){ok();return;}}catch(e){}status.textContent='Адрес выделен — скопируйте его вручную.';}if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(value).then(ok,fallback);else fallback();});
+ document.documentElement.setAttribute('data-kdb-theme','gold');
+ if(window.kdbEmbeddedLampa&&window.kdbLampaBridgeUI){window.parent.postMessage({type:'kdb:lampa:ready'},kdbHost08);}
 })();
 </script></body>
 </html>
