@@ -81,7 +81,7 @@
     frame.setAttribute('sandbox','allow-scripts allow-same-origin allow-presentation allow-forms allow-popups');
     function cleanup(){if(closed)return false;closed=true;modalOpen=false;returnUntil=Date.now()+650;if(obs)obs.disconnect();w.removeEventListener('message',receive);try{frame.blur();frame.src='about:blank';frame.remove();}catch(_){}return true;}
     function close(){if(!cleanup())return;try{var shown=L.Modal.render&&L.Modal.render(),node=shown&&(shown.nodeType?shown:shown[0]);if(!node||node===modalRoot||node.contains(wrap))L.Modal.close();}catch(_){}restore(previous,activity);}
-    function goBack(){if(closed)return;if(ready&&innerState!=='room'){try{frame.contentWindow.postMessage({type:'kdb:lampa:back'},origin);}catch(_){}return;}close();}
+    function goBack(){if(closed)return;if(ready){try{frame.contentWindow.postMessage({type:'kdb:lampa:back'},origin);}catch(_){}return;}close();}
     bind(back,goBack);bar.appendChild(back);wrap.appendChild(frame);wrap.appendChild(bar);
     // Keep an external, focusable Back button as a fallback outside the player iframe.
     back.addEventListener('keydown',function(e){if(e.key==='ArrowUp'){e.preventDefault();e.stopPropagation();frame.focus();}else if(e.key==='Escape'||e.key==='BrowserBack'||e.key==='GoBack'){e.preventDefault();e.stopPropagation();goBack();}});
