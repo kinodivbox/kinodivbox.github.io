@@ -8,54 +8,28 @@
         {
           "id": "kinodivbox",
           "type": "default",
-          "layout": "0,0,12,2",
+          "layout": "0,0,12,3",
           "focus": true,
           "color": "#69491F",
           "headline": "{ico:msx-yellow:movie}  KinoDivBox TV",
           "text": "Основной кинотеатр{br}Фильмы · Сериалы · Мультфильмы · Аниме{br}Открыть ТВ-версию",
-          "action": "link:https://kinodivbox.github.io/?tv=1"
+          "action": "link:https://kinodivbox.netlify.app/?tv=1"
         },
         {
           "id": "lampa",
           "type": "default",
-          "layout": "0,2,12,2",
+          "layout": "0,3,12,3",
           "color": "#293441",
           "headline": "{ico:msx-blue:play-circle-outline}  LAMPA",
           "text": [
             "Каталог и интерфейс Lampa. Для просмотра через KinoDivBox подключите наш плагин.{br}",
-            "{col:msx-yellow}https://kinodivbox.github.io/lampa/plugin.js?v=07-ui1{col}{br}",
+            "{col:msx-yellow}https://kinodivbox.github.io/lampa/plugin.js{col}{br}",
             "Открыть Lampa · выбор плагинов остаётся за вами"
           ],
           "action": "link:https://yumata.github.io/lampa/"
-        },
-        {
-          "id": "zona",
-          "type": "default",
-          "layout": "0,4,6,1",
-          "color": "#1C3B4B",
-          "headline": "{ico:play-circle-outline}  ZONA",
-          "text": "Экспериментальный запуск",
-          "action": "link:https://m.zona.ms/"
-        },
-        {
-          "id": "hdrezka",
-          "type": "default",
-          "layout": "6,4,6,1",
-          "color": "#443027",
-          "headline": "{ico:movie}  HDRezka",
-          "text": "Экспериментальный запуск",
-          "action": "link:https://rezka.fi/"
-        },
-        {
-          "id": "plugin-info",
-          "type": "default",
-          "layout": "0,5,12,1",
-          "color": "#30261A",
-          "headline": "{ico:info-outline}  KinoDivBox Online для Lampa",
-          "text": "Инструкция по установке · Пульт / указка / мышь / клавиатура / сенсор",
-          "action": "link:https://kinodivbox.github.io/tv.html"
         }
       ]
     }
-  ]
+  ],
+  "cache": false
 }
