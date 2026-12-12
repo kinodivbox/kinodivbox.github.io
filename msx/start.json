@@ -1,5 +1,5 @@
 {
-  "name": "KinoDivBox Launcher",
-  "version": "2.3.0",
-  "parameter": "content:https://kinodivbox.github.io/msx/launcher.json?v=2.3"
+  "name": "KinoDivBox Smart TV Launcher",
+  "version": "1.1",
+  "parameter": "content:https://kinodivbox.github.io/msx/launcher.json?v=11"
 }

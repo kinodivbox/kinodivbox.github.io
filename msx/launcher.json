@@ -1,35 +1,59 @@
 {
   "type": "pages",
-  "headline": "KinoDivBox",
-  "restore": true,
-  "cache": false,
-  "action": "link:https://kinodivbox.github.io/msx/custom.html?v=2.3",
+  "headline": "KinoDivBox  ·  Smart TV Launcher",
+  "background": "https://kinodivbox.github.io/msx/assets/launcher-background.jpg",
   "pages": [
     {
       "items": [
         {
+          "id": "kinodivbox",
           "type": "default",
-          "id": "launcher",
-          "layout": "0,0,12,3",
-          "label": "Открыть лаунчер",
-          "color": "#72552C",
-          "action": "link:https://kinodivbox.github.io/msx/custom.html?v=2.3"
+          "layout": "0,0,12,2",
+          "focus": true,
+          "color": "#69491F",
+          "headline": "{ico:msx-yellow:movie}  KinoDivBox TV",
+          "text": "Основной кинотеатр{br}Фильмы · Сериалы · Мультфильмы · Аниме{br}Открыть ТВ-версию",
+          "action": "link:https://kinodivbox.github.io/?tv=1"
         },
         {
+          "id": "lampa",
           "type": "default",
-          "id": "kino",
-          "layout": "0,3,6,3",
-          "label": "KinoDivBox",
-          "color": "#292218",
-          "action": "link:https://kinodivbox.github.io/msx/custom.html?v=2.3&open=kino"
+          "layout": "0,2,12,2",
+          "color": "#293441",
+          "headline": "{ico:msx-blue:play-circle-outline}  LAMPA",
+          "text": [
+            "Каталог и интерфейс Lampa. Для просмотра через KinoDivBox подключите наш плагин.{br}",
+            "{col:msx-yellow}https://kinodivbox.github.io/lampa/plugin.js?v=07-ui1{col}{br}",
+            "Открыть Lampa · выбор плагинов остаётся за вами"
+          ],
+          "action": "link:https://yumata.github.io/lampa/"
         },
         {
+          "id": "zona",
           "type": "default",
-          "id": "youtube",
-          "layout": "6,3,6,3",
-          "label": "YouTube",
-          "color": "#292218",
-          "action": "link:https://kinodivbox.github.io/msx/custom.html?v=2.3&open=youtube"
+          "layout": "0,4,6,1",
+          "color": "#1C3B4B",
+          "headline": "{ico:play-circle-outline}  ZONA",
+          "text": "Экспериментальный запуск",
+          "action": "link:https://m.zona.ms/"
+        },
+        {
+          "id": "hdrezka",
+          "type": "default",
+          "layout": "6,4,6,1",
+          "color": "#443027",
+          "headline": "{ico:movie}  HDRezka",
+          "text": "Экспериментальный запуск",
+          "action": "link:https://rezka.fi/"
+        },
+        {
+          "id": "plugin-info",
+          "type": "default",
+          "layout": "0,5,12,1",
+          "color": "#30261A",
+          "headline": "{ico:info-outline}  KinoDivBox Online для Lampa",
+          "text": "Инструкция по установке · Пульт / указка / мышь / клавиатура / сенсор",
+          "action": "link:https://kinodivbox.github.io/tv.html"
         }
       ]
     }
