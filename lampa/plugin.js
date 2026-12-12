@@ -1,4 +1,4 @@
-/* KinoDivBox Online 0.7 UI1 | TV cinema bridge + Smart ID Search */
+/* KinoDivBox Smart TV · Lampa 0.7 | Guard test | TV cinema bridge + Smart ID Search */
 (function (w) {
   'use strict';
   if (w.__kdbLampaBridge || w.__kdbLampaAlpha) return;
@@ -61,10 +61,11 @@
   function openCinema(url,card,previous,trigger,fallback){
     if(modalOpen)return;modalOpen=true;
     var wrap=element('div','kdb-cinema-wrap'),bar=element('div','kdb-cinema-bar'),back=element('button','selector kdb-cinema-action','← Назад в Lampa'),frame=element('iframe','kdb-cinema-frame');
-    var closed=false,obs=null,nonce='',key='',origin=new URL(cinema).origin;
-    var bridgeURL=new URL(url);bridgeURL.searchParams.set('kdbembed','1');if(/^https?:$/.test(w.location.protocol))bridgeURL.searchParams.set('kdbhost',w.location.origin);url=bridgeURL.href;
+    var closed=false,obs=null,nonce='',key='',origin=new URL(cinema).origin,guardTicket=selectionNonce(),guardAnswered=false;
+    if(!guardTicket){modalOpen=false;notify('Не удалось создать защищённый сеанс KinoDivBox.');restore(previous,trigger);return;}
+    var bridgeURL=new URL(url);bridgeURL.searchParams.set('kdbembed','1');bridgeURL.searchParams.set('kdbhost',/^https?:$/.test(w.location.protocol)?w.location.origin:'null');bridgeURL.searchParams.set('kdbguard',guardTicket);url=bridgeURL.href;
     if(fallback){key=cacheIdentity(card);nonce=key?selectionNonce():'';if(nonce&&/^https?:$/.test(w.location.protocol)){var u=new URL(url);u.searchParams.set('kdbnonce',nonce);u.searchParams.set('kdbparent',w.location.origin);url=u.href;}else nonce='';}
-    function receive(e){if(closed||e.origin!==origin||e.source!==frame.contentWindow)return;var m=e.data;if(!m)return;if(m.type==='kdb:lampa:ready'){bar.hidden=true;try{frame.focus();}catch(_){}return;}if(m.type==='kdb:lampa:close'){close();return;}if(nonce&&m.type==='kdb:lampa:confirmed'&&m.nonce===nonce&&numeric(m.id)){remember(key,numeric(m.id));nonce='';}}
+    function receive(e){if(closed||e.origin!==origin||e.source!==frame.contentWindow)return;var m=e.data;if(!m)return;if(m.type==='kdb:guard:hello'){if(m.ticket!==guardTicket||!(/^[a-f0-9]{32}$/).test(m.challenge||''))return;try{frame.contentWindow.postMessage({type:'kdb:guard:allow',ticket:guardTicket,challenge:m.challenge},origin);guardAnswered=true;}catch(_){}return;}if(!guardAnswered)return;if(m.type==='kdb:lampa:ready'){bar.hidden=true;try{frame.focus();}catch(_){}return;}if(m.type==='kdb:lampa:close'){close();return;}if(nonce&&m.type==='kdb:lampa:confirmed'&&m.nonce===nonce&&numeric(m.id)){remember(key,numeric(m.id));nonce='';}}
     w.addEventListener('message',receive);
 
     back.type='button';
