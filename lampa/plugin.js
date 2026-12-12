@@ -1,4 +1,4 @@
-/* KinoDivBox Online 0.7 | TV cinema bridge + Smart ID Search */
+/* KinoDivBox Online 0.7 UI1 | TV cinema bridge + Smart ID Search */
 (function (w) {
   'use strict';
   if (w.__kdbLampaBridge || w.__kdbLampaAlpha) return;
@@ -60,22 +60,22 @@
   function bind(node,fn){var last=0;function run(e){if(e&&e.preventDefault)e.preventDefault();var now=Date.now();if(now-last<350)return;last=now;fn();}node.addEventListener('click',run);node.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.stopPropagation();run(e);}});if(w.$)w.$(node).on('hover:enter',run);}
   function openCinema(url,card,previous,trigger,fallback){
     if(modalOpen)return;modalOpen=true;
-    var wrap=element('div','kdb-cinema-wrap'),bar=element('div','kdb-cinema-bar'),label=element('span','kdb-cinema-label','KinoDivBox · TV'),back=element('button','selector kdb-cinema-action','← Назад в Lampa'),enter=element('button','selector kdb-cinema-action','Управление кинозалом'),external=element('button','selector kdb-cinema-action','Открыть на сайте'),frame=element('iframe','kdb-cinema-frame');
+    var wrap=element('div','kdb-cinema-wrap'),bar=element('div','kdb-cinema-bar'),back=element('button','selector kdb-cinema-action','← Назад в Lampa'),frame=element('iframe','kdb-cinema-frame');
     var closed=false,obs=null,nonce='',key='',origin=new URL(cinema).origin;
+    var bridgeURL=new URL(url);bridgeURL.searchParams.set('kdbembed','1');if(/^https?:$/.test(w.location.protocol))bridgeURL.searchParams.set('kdbhost',w.location.origin);url=bridgeURL.href;
     if(fallback){key=cacheIdentity(card);nonce=key?selectionNonce():'';if(nonce&&/^https?:$/.test(w.location.protocol)){var u=new URL(url);u.searchParams.set('kdbnonce',nonce);u.searchParams.set('kdbparent',w.location.origin);url=u.href;}else nonce='';}
-    function receive(e){if(!nonce||closed||e.origin!==origin||e.source!==frame.contentWindow)return;var m=e.data;if(m&&m.type==='kdb:lampa:confirmed'&&m.nonce===nonce&&numeric(m.id)){remember(key,numeric(m.id));nonce='';}}
-    if(nonce)w.addEventListener('message',receive);
+    function receive(e){if(closed||e.origin!==origin||e.source!==frame.contentWindow)return;var m=e.data;if(!m)return;if(m.type==='kdb:lampa:ready'){bar.hidden=true;try{frame.focus();}catch(_){}return;}if(m.type==='kdb:lampa:close'){close();return;}if(nonce&&m.type==='kdb:lampa:confirmed'&&m.nonce===nonce&&numeric(m.id)){remember(key,numeric(m.id));nonce='';}}
+    w.addEventListener('message',receive);
 
-    [back,enter,external].forEach(function(b){b.type='button';});
+    back.type='button';
     frame.title='Кинозал KinoDivBox TV';frame.tabIndex=0;frame.setAttribute('allow','fullscreen; autoplay; encrypted-media');frame.setAttribute('allowfullscreen','');frame.setAttribute('referrerpolicy','no-referrer');
     // The cinema itself manages its own player frames and content restrictions.
     frame.setAttribute('sandbox','allow-scripts allow-same-origin allow-presentation allow-forms allow-popups');
     function cleanup(){if(closed)return false;closed=true;modalOpen=false;if(obs)obs.disconnect();w.removeEventListener('message',receive);frame.src='about:blank';return true;}
     function close(){if(!cleanup())return;try{L.Modal.close();}catch(_){}restore(previous,trigger);}
-    bind(back,close);bind(enter,function(){frame.focus();try{frame.contentWindow.focus();}catch(_){}});
-    bind(external,function(){close();try{w.location.assign(url);}catch(_){notify('Не удалось открыть сайт');}});
-    bar.appendChild(back);bar.appendChild(label);bar.appendChild(enter);bar.appendChild(external);wrap.appendChild(bar);wrap.appendChild(frame);
-    bar.addEventListener('keydown',function(e){var a=[back,enter,external],i=a.indexOf(d.activeElement);if(i<0)return;if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();e.stopPropagation();a[(i+(e.key==='ArrowRight'?1:2))%3].focus();}else if(e.key==='Escape'||e.key==='BrowserBack'||e.key==='GoBack'){e.preventDefault();e.stopPropagation();close();}});
+    bind(back,close);bar.appendChild(back);wrap.appendChild(frame);wrap.appendChild(bar);
+    // Fallback return remains visible only until the updated TV page signals readiness.
+    back.addEventListener('keydown',function(e){if(e.key==='ArrowUp'){e.preventDefault();e.stopPropagation();frame.focus();}else if(e.key==='Escape'||e.key==='BrowserBack'||e.key==='GoBack'){e.preventDefault();e.stopPropagation();close();}});
     frame.src=url;
     try{L.Modal.open({title:card.title||card.name||'KinoDivBox',html:w.$?w.$(wrap):wrap,size:'full',align:'top',mask:false,onBack:close});}catch(_){cleanup();restore(previous,trigger);notify('Не удалось открыть кинозал');return;}
     if(w.MutationObserver){obs=new w.MutationObserver(function(){if(!d.documentElement.contains(wrap)){cleanup();}});obs.observe(d.body,{childList:true,subtree:true});}
@@ -111,6 +111,6 @@
     first();if(w.MutationObserver){var observer=new w.MutationObserver(function(){if(!d.documentElement.contains(root)){observer.disconnect();if(buttonObserver===observer)buttonObserver=null;return;}if(target.contains(btn))first();});buttonObserver=observer;observer.observe(target,{childList:true});}
 
   }
-  function init(){if(registered)return;registered=true;var style=element('style');style.textContent=' .full-start__button.view--kdb-tv{display:inline-flex!important;align-items:center!important;justify-content:center;flex:0 0 auto!important;order:-999!important;width:auto!important;min-width:8.5em;max-width:none!important;height:auto;min-height:2.8em;padding:.35em .8em!important;box-sizing:border-box;gap:.45em;background:#302519!important;border:1px solid #d4ae65;color:#f8dfaf!important;white-space:nowrap;cursor:pointer;opacity:1!important}.view--kdb-tv>svg{display:block!important;width:1.35em!important;height:1.35em!important;flex:none;color:inherit}.view--kdb-tv>span.kdb-tv-caption{display:block!important;visibility:visible!important;opacity:1!important;color:inherit!important;font-size:1em!important;width:auto!important;max-width:none!important;overflow:visible!important;margin:0!important;white-space:nowrap}.view--kdb-tv.focus,.view--kdb-tv:focus,.view--kdb-tv:hover{background:#e2bb72!important;color:#19130b!important;outline:2px solid #fff0c8;outline-offset:-2px}.view--kdb-tv[aria-busy=true]{opacity:.75!important}.kdb-cinema-wrap{width:100%;background:#100e0c}.kdb-cinema-bar{display:flex;align-items:center;gap:.5em;flex-wrap:wrap;padding:.45em}.kdb-cinema-label{flex:1;color:#eac27c}.kdb-cinema-action{font:inherit;background:#302619;color:#ffe0a0;border:1px solid #98733f;border-radius:.35em;padding:.45em .7em;cursor:pointer}.kdb-cinema-action.focus,.kdb-cinema-action:focus{outline:2px solid #f4cb7c;color:#15100a;background:#e4bb72}.kdb-cinema-frame{display:block;width:100%;height:72vh;border:0;background:#090909}@supports(height:1dvh){.kdb-cinema-frame{height:72dvh}}';d.head.appendChild(style);L.Listener.follow('full',addButton);}
+  function init(){if(registered)return;registered=true;var style=element('style');style.textContent=' .full-start__button.view--kdb-tv{display:inline-flex!important;align-items:center!important;justify-content:center;flex:0 0 auto!important;order:-999!important;width:auto!important;min-width:8.5em;max-width:none!important;height:auto;min-height:2.8em;padding:.35em .8em!important;box-sizing:border-box;gap:.45em;background:#302519!important;border:1px solid #d4ae65;color:#f8dfaf!important;white-space:nowrap;cursor:pointer;opacity:1!important}.view--kdb-tv>svg{display:block!important;width:1.35em!important;height:1.35em!important;flex:none;color:inherit}.view--kdb-tv>span.kdb-tv-caption{display:block!important;visibility:visible!important;opacity:1!important;color:inherit!important;font-size:1em!important;width:auto!important;max-width:none!important;overflow:visible!important;margin:0!important;white-space:nowrap}.view--kdb-tv.focus,.view--kdb-tv:focus,.view--kdb-tv:hover{background:#e2bb72!important;color:#19130b!important;outline:2px solid #fff0c8;outline-offset:-2px}.view--kdb-tv[aria-busy=true]{opacity:.75!important}.kdb-cinema-wrap{width:100%;background:#100e0c}.kdb-cinema-bar{display:flex;justify-content:center;align-items:center;padding:.45em}.kdb-cinema-bar[hidden]{display:none!important}.kdb-cinema-label{flex:1;color:#eac27c}.kdb-cinema-action{font:inherit;background:#302619;color:#ffe0a0;border:1px solid #98733f;border-radius:.35em;padding:.45em .7em;cursor:pointer}.kdb-cinema-action.focus,.kdb-cinema-action:focus{outline:2px solid #f4cb7c;color:#15100a;background:#e4bb72}.kdb-cinema-frame{display:block;width:100%;height:76vh;border:0;background:#090909}@supports(height:1dvh){.kdb-cinema-frame{height:76dvh}}';d.head.appendChild(style);L.Listener.follow('full',addButton);}
   if(w.appready)init();else L.Listener.follow('app',function(e){if(e.type==='ready')init();});
 })(window);
