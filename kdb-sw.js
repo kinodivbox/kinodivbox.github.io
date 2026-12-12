@@ -1,6 +1,6 @@
 /* KinoDivBox GitHub Mirror — Smart Cache, application integration. */
 'use strict';
-const PREFIX='kdb-smart-', SHELL=PREFIX+'shell-github-1000-tv-test2', POSTERS=PREFIX+'posters-900m', META=PREFIX+'poster-meta-900m';
+const PREFIX='kdb-smart-', SHELL=PREFIX+'shell-1000-git-tv-native1', POSTERS=PREFIX+'posters-900m', META=PREFIX+'poster-meta-900m';
 const ORIGIN=self.location.origin, ROOT=new URL('/',ORIGIN).href;
 const IMAGE_LIMIT=100, MAX_TTL=7*86400000, DEFAULT_TTL=86400000;
 const KEEP=new Set([SHELL,POSTERS,META]);

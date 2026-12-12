@@ -1429,15 +1429,25 @@ body.tv-mode #tvCinemaActions741 .tvActionLeft900{justify-self:start}body.tv-mod
 #cinemaSourceMenu868[open] #playerSwitcher{max-height:none!important;overflow:visible!important}#cinemaSourceMenu868 #playerSwitcher .player-tab[hidden]{display:none!important}
 @media(max-width:540px){#kdbPlayerControls10 button{font-size:12px;padding:5px 7px;min-height:36px}}
 </style>
-<style id="kdbMSXKeyboard10">
-#kdbMSXKeyboard[hidden]{display:none!important}#kdbMSXKeyboard{position:fixed;inset:0;z-index:2147483600;background:rgba(0,0,0,.88);display:flex;align-items:center;justify-content:center;padding:2vh 3vw;box-sizing:border-box;color:#fff}
-#kdbMSXKeyboard .msx-key-panel{width:100%;max-width:950px;max-height:96vh;overflow:auto;padding:14px;background:#171410;border:1px solid #d4ae65;border-radius:14px;box-sizing:border-box}
-#kdbMSXKeyboard .msx-key-value{display:block;width:100%;min-height:44px;padding:8px 12px;border:1px solid #b8944d;background:#090909;color:#ffe1a0;font-size:clamp(16px,2.2vw,26px);border-radius:8px;overflow-wrap:anywhere;box-sizing:border-box;margin-bottom:10px}
-#kdbMSXKeyboard .msx-keys{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:5px}
-#kdbMSXKeyboard button{min-width:0;min-height:clamp(30px,6vh,56px);font-size:clamp(14px,1.8vw,22px);padding:3px;border:1px solid #70582e;border-radius:6px;color:#ffe1a0;background:#262018;box-shadow:none}
-#kdbMSXKeyboard button:focus{outline:2px solid #fff!important;background:#f1ce7b!important;color:#1b1309!important;outline-offset:0!important}
-#kdbMSXKeyboard .msx-key-actions{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin-top:8px}#kdbMSXKeyboard .msx-key-actions button{font-size:clamp(12px,1.4vw,18px)}
-@media(max-height:400px){#kdbMSXKeyboard .msx-key-panel{padding:7px}#kdbMSXKeyboard .msx-key-value{min-height:30px;margin-bottom:5px}#kdbMSXKeyboard .msx-keys{gap:3px}#kdbMSXKeyboard button{min-height:27px}}
+<style id="kdbTVHomeLite10">
+/* TV home only. Leave the established cinema and normal device layouts untouched. */
+body.tv-mode:not(.has-results) #search{max-width:1080px!important;padding:clamp(12px,2vw,26px)!important;background:#101014!important;box-shadow:none!important;border-radius:14px!important}
+body.tv-mode:not(.has-results) main{padding-top:clamp(10px,2vh,28px)}
+body.tv-mode:not(.has-results) #tvTitle900{margin:0 0 12px;gap:2px}
+body.tv-mode:not(.has-results) #tvTitle900 strong{font-size:clamp(24px,3vw,36px)}
+body.tv-mode:not(.has-results) #tvTitle900 span{font-size:13px}
+body.tv-mode:not(.has-results) #searchForm{max-width:880px;box-shadow:none!important;background:#17171b!important;border-radius:10px;gap:8px}
+body.tv-mode:not(.has-results) #query{font-size:clamp(16px,1.8vw,22px);min-height:44px}
+body.tv-mode:not(.has-results) #tvNavigation617{margin:10px auto 0;gap:10px}
+body.tv-mode:not(.has-results) #tvNavigation617 button{min-height:44px;max-width:calc(50% - 5px);box-shadow:none!important}
+body.tv-mode:not(.has-results):not(.tv-all900) #tvDirectoryGrid900{grid-template-columns:repeat(4,minmax(0,1fr));max-width:880px;gap:8px}
+body.tv-mode:not(.has-results):not(.tv-all900) #tvDirectoryGrid900 button{aspect-ratio:auto;min-height:clamp(48px,8vh,76px);flex-direction:row;gap:8px;padding:8px;background:var(--brand-bg,#22201d);font-size:clamp(12px,1.35vw,17px);box-shadow:none!important}
+body.tv-mode:not(.has-results):not(.tv-all900) #tvDirectoryGrid900 svg{width:24px;height:24px}
+body.tv-mode:not(.has-results):not(.tv-all900) #tvDirectoryGrid900 #tvDirectoryAll900{grid-column:1/-1;min-height:40px;max-width:100%;margin:0;justify-content:center;aspect-ratio:auto}
+body.tv-mode:not(.has-results) #tvHomeFoot900{margin-top:12px;padding-top:8px}
+body.tv-mode:not(.has-results) #tvHomeFoot900 p{margin:6px 0 0}
+body.tv-mode:not(.has-results) #search :is(button,input):focus{outline:2px solid #ffe1a0!important;outline-offset:2px;box-shadow:none!important}
+@media(max-width:600px){body.tv-mode:not(.has-results):not(.tv-all900) #tvDirectoryGrid900{grid-template-columns:repeat(2,minmax(0,1fr))}body.tv-mode:not(.has-results) #searchForm{padding:5px!important}body.tv-mode:not(.has-results) #query{font-size:14px}}
 </style>
 </head>
 <body>
@@ -2095,6 +2105,7 @@ body.tv-mode #tvCinemaActions741 .tvActionLeft900{justify-self:start}body.tv-mod
     }
     // 9.01 Stable: TV playback lifecycle; never reach into third-party frames.
     let tvInputRearm901=false;
+    const msxNativeInput10=new URLSearchParams(location.search).get('msx')==='1';
     function tvReleaseCinema901(){
       if(!document.body.classList.contains('tv-mode')||!document.body.classList.contains('has-results'))return;
       const active=document.activeElement;
@@ -2107,7 +2118,8 @@ body.tv-mode #tvCinemaActions741 .tvActionLeft900{justify-self:start}body.tv-mod
       });
     }
     function tvRestoreInput901(){
-      tvInputRearm901=true;
+      tvInputRearm901=!msxNativeInput10;
+      if(msxNativeInput10){try{queryInput.focus({preventScroll:true});}catch(_){queryInput.focus();}return;}
       try{queryInput.blur();queryInput.focus({preventScroll:true});}catch(_){queryInput.focus();}
     }
     // 9.02: reset the page's input/WebView state on explicit return from playback.
@@ -2661,7 +2673,7 @@ body.tv-mode #tvCinemaActions741 .tvActionLeft900{justify-self:start}body.tv-mod
     clearQuery.onclick=()=>{queryInput.value='';queryInput.dispatchEvent(new Event('input',{bubbles:true}));queryInput.focus();setStatus('','Готово к поиску','Введите название, ID или ссылку КиноПоиска.');};
     queryInput.addEventListener('focus',syncClear);
     function tvReopenKeyboard901(e){
-      if(!tvInputRearm901||!document.body.classList.contains('tv-mode')||document.body.classList.contains('has-results')||!$('#voicePanel').hidden)return;
+      if(msxNativeInput10||!tvInputRearm901||!document.body.classList.contains('tv-mode')||document.body.classList.contains('has-results')||!$('#voicePanel').hidden)return;
       if(e.type==='keydown'&&(e.repeat||!(e.key==='Enter'||e.key==='Accept'||e.keyCode===13)))return;
       tvInputRearm901=false;
       // A fresh user gesture is important for native keyboards in embedded WebViews.
@@ -2677,6 +2689,7 @@ body.tv-mode #tvCinemaActions741 .tvActionLeft900{justify-self:start}body.tv-mod
 
     searchForm.addEventListener("submit", event => {
       event.preventDefault();syncClear();
+      if(msxNativeInput10&&document.body.classList.contains("tv-mode")&&!queryInput.value.trim()){if(document.activeElement!==queryInput)queryInput.focus();return;}
       if(extractID(queryInput.value)){if(navigator.onLine===false){showCacheDialog869(false);return;}captureCinemaReturn869();stopSmart();searchPlayer();}else smartSearch();
     });
     document.addEventListener("keydown", event => {
@@ -3486,31 +3499,6 @@ body.tv-mode #tvCinemaActions741 .tvActionLeft900{justify-self:start}body.tv-mod
   window.addEventListener('resize',schedule,{passive:true});window.addEventListener('pageshow',schedule);window.addEventListener('load',schedule);
   if(!observer)window.addEventListener('scroll',schedule,{passive:true,capture:true});
   document.addEventListener('visibilitychange',function(){if(!document.hidden)schedule();});schedule();
-})();
-</script><script id="kdbMSXKeyboardLogic10">
-(function(){
- var q=new URLSearchParams(location.search);if(q.get('msx')!=='1'||!document.body.classList.contains('tv-mode'))return;
- var input=document.getElementById('query'),form=document.getElementById('searchForm');if(!input||!form)return;
- var layer=document.createElement('div');layer.id='kdbMSXKeyboard';layer.hidden=true;layer.setAttribute('role','dialog');layer.setAttribute('aria-label','Экранная клавиатура');layer.setAttribute('aria-modal','true');
- layer.innerHTML='<div class="msx-key-panel"><div class="msx-key-value" role="status" aria-live="polite"></div><div class="msx-keys"></div><div class="msx-key-actions"></div></div>';document.body.appendChild(layer);
- var value=layer.querySelector('.msx-key-value'),keys=layer.querySelector('.msx-keys'),actions=layer.querySelector('.msx-key-actions'),draft='',lang='ru';
- input.readOnly=true;input.setAttribute('inputmode','none');
- function paint(){value.textContent=draft||'Введите название или КП ID';}
- function button(root,label,fn){var b=document.createElement('button');b.type='button';b.textContent=label;b.onclick=fn;root.appendChild(b);return b;}
- function append(ch){if(draft.length<512)draft+=ch;paint();}
- function render(){keys.textContent='';actions.textContent='';var alphabet=lang==='ru'?'ЙЦУКЕНГШЩЗХФЫВАПРОЛДЖЭЯЧСМИТЬБЮЁЪ':'QWERTYUIOPASDFGHJKLZXCVBNM';('1234567890'+alphabet+'-').split('').forEach(function(ch){button(keys,ch,function(){append(ch);});});
- button(actions,lang==='ru'?'EN':'РУС',function(){lang=lang==='ru'?'en':'ru';render();actions.firstElementChild.focus();});button(actions,'Пробел',function(){append(' ');});button(actions,'⌫',function(){draft=draft.slice(0,-1);paint();});button(actions,'Очистить',function(){draft='';paint();});button(actions,'Найти',function(){close(true);});}
- function open(){if(!layer.hidden||document.body.classList.contains('has-results')||!document.body.classList.contains('tv-mode'))return;draft=input.value;render();paint();layer.hidden=false;input.blur();keys.firstElementChild.focus();}
- function close(submit){layer.hidden=true;if(submit){input.value=draft.trim();input.dispatchEvent(new Event('input',{bubbles:true}));if(input.value){var go=document.getElementById('searchButton');go.focus();go.click();}else input.focus();}else input.focus();}
- input.addEventListener('click',function(e){e.preventDefault();e.stopImmediatePropagation();open();},true);
- input.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key==='Accept'||e.keyCode===13){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat)open();}},true);
- document.addEventListener('keydown',function(e){if(layer.hidden)return;var k=e.key;if(k==='Escape'||k==='BrowserBack'||k==='GoBack'||e.keyCode===10009||e.keyCode===461){e.preventDefault();e.stopImmediatePropagation();close(false);return;}
- if(k==='Backspace'){e.preventDefault();e.stopImmediatePropagation();draft=draft.slice(0,-1);paint();return;}
- if(k==='Enter'||k==='Accept'||e.keyCode===13){e.preventDefault();e.stopImmediatePropagation();if(!e.repeat&&layer.contains(document.activeElement))document.activeElement.click();return;}
- if(['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].indexOf(k)>=0){e.preventDefault();e.stopImmediatePropagation();var a=document.activeElement,bs=Array.prototype.slice.call(layer.querySelectorAll('button')),r=a.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,best=null,score=Infinity;bs.forEach(function(b){if(b===a)return;var t=b.getBoundingClientRect(),dx=t.left+t.width/2-x,dy=t.top+t.height/2-y,v=k==='ArrowUp'||k==='ArrowDown',primary=(v?dy:dx)*(k==='ArrowUp'||k==='ArrowLeft'?-1:1),cross=Math.abs(v?dx:dy);if(primary>3&&primary+cross*3<score){score=primary+cross*3;best=b;}});if(best)best.focus();return;}
- if(k&&k.length===1&&!e.ctrlKey&&!e.metaKey&&!e.altKey){e.preventDefault();e.stopImmediatePropagation();append(k);}
- },true);
- window.addEventListener('pagehide',function(){layer.hidden=true;});
 })();
 </script>
 </body>
