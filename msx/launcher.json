@@ -1,32 +1,30 @@
 {
   "type": "pages",
-  "headline": "KinoDivBox  ·  Smart TV Launcher",
+  "headline": "KinoDivBox Smart TV",
   "background": "https://kinodivbox.github.io/msx/assets/launcher-background.jpg",
   "pages": [
     {
       "items": [
         {
           "id": "kinodivbox",
-          "type": "default",
-          "layout": "0,0,12,3",
+          "type": "button",
+          "layout": "3,2,3,2",
           "focus": true,
           "color": "#69491F",
-          "headline": "{ico:msx-yellow:movie}  KinoDivBox TV",
-          "text": "Основной кинотеатр{br}Фильмы · Сериалы · Мультфильмы · Аниме{br}Открыть ТВ-версию",
-          "action": "link:https://kinodivbox.netlify.app/?tv=1"
+          "action": "link:https://kinodivbox.github.io/?tv=1",
+          "label": "KinoDivBox",
+          "icon": "msx-yellow:movie",
+          "iconSize": "large"
         },
         {
           "id": "lampa",
-          "type": "default",
-          "layout": "0,3,12,3",
+          "type": "button",
+          "layout": "6,2,3,2",
           "color": "#293441",
-          "headline": "{ico:msx-blue:play-circle-outline}  LAMPA",
-          "text": [
-            "Каталог и интерфейс Lampa. Для просмотра через KinoDivBox подключите наш плагин.{br}",
-            "{col:msx-yellow}https://kinodivbox.github.io/lampa/plugin.js{col}{br}",
-            "Открыть Lampa · выбор плагинов остаётся за вами"
-          ],
-          "action": "link:https://yumata.github.io/lampa/"
+          "action": "link:https://yumata.github.io/lampa/",
+          "label": "Lampa",
+          "icon": "msx-blue:play-circle-outline",
+          "iconSize": "large"
         }
       ]
     }
