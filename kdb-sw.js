@@ -1,6 +1,6 @@
-/* KinoDivBox 9.0 Stable — Smart Cache, internal maintenance revision. */
+/* KinoDivBox GitHub Mirror — Smart Cache, application integration. */
 'use strict';
-const PREFIX='kdb-smart-', SHELL=PREFIX+'shell-900m', POSTERS=PREFIX+'posters-900m', META=PREFIX+'poster-meta-900m';
+const PREFIX='kdb-smart-', SHELL=PREFIX+'shell-github-1000-apps', POSTERS=PREFIX+'posters-900m', META=PREFIX+'poster-meta-900m';
 const ORIGIN=self.location.origin, ROOT=new URL('/',ORIGIN).href;
 const IMAGE_LIMIT=100, MAX_TTL=7*86400000, DEFAULT_TTL=86400000;
 const KEEP=new Set([SHELL,POSTERS,META]);
@@ -23,15 +23,10 @@ let shellQueue=Promise.resolve();
 function savePage(c,r){if(!c||!validPage(r))return Promise.resolve();shellQueue=shellQueue.catch(()=>{}).then(()=>c.put(ROOT,r)).catch(()=>{});return shellQueue;}
 self.addEventListener('install',event=>event.waitUntil((async()=>{const c=await openCache(SHELL);try{const r=await boundedFetch(ROOT,{cache:'reload'},8000);if(validPage(r))await savePage(c,r);}catch(_){}await self.skipWaiting();})()));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{const c=await openCache(SHELL);
-  // Preserve the last offline page if deployment coincides with a network failure.
-  if(c){try{if(!await cachedRoot(c)){const old=await caches.match(ROOT,{cacheName:PREFIX+'shell-869'});if(old&&validPage(old))await savePage(c,old);}}catch(_){} }
   try{for(const key of await caches.keys())if(key.startsWith(PREFIX)&&!KEEP.has(key)){
-    // Do not discard the old shell if the new one could not be populated.
-    if(key===PREFIX+'shell-869'&&(!c||!await cachedRoot(c)))continue;
     await caches.delete(key);
   }}catch(_){}await self.clients.claim();})()));
 async function mainPage(req){const c=await openCache(SHELL);let previous=await cachedRoot(c);
-  if(!previous){try{const old=await caches.match(ROOT,{cacheName:PREFIX+'shell-869'});if(old&&validPage(old))previous=old;}catch(_){}}
   try{const r=await boundedFetch(req,{cache:'no-cache'},previous?8000:20000);
     // Explicit HTTP errors and access decisions are not masked by old pages.
     const done=!new URL(req.url).search&&validPage(r)?savePage(c,r.clone()):Promise.resolve();
