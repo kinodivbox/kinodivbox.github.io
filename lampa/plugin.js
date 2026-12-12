@@ -1,4 +1,4 @@
-/* KinoDivBox Smart TV · Lampa 0.7 | Guard test | TV cinema bridge + Smart ID Search */
+/* KinoDivBox Smart TV · Lampa 0.7 | Guard | TV cinema bridge + Smart ID Search */
 (function (w) {
   'use strict';
   if (w.__kdbLampaBridge || w.__kdbLampaAlpha) return;
