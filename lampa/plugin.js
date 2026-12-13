@@ -71,9 +71,26 @@
     if(/\b(?:msx|media[ -]?station[ -]?x)\b/i.test(ua))return false;
     return !!w.AndroidJS||(/Android/i.test(ua)&&/\blampa_client\b/i.test(ua));
   }
+  // Suspend Lampa's own saver independently of the Android screen wake lock.
+  // Never write the user's screensaver settings; restore only a suspension we own.
+  function lampaSaverSession(){
+    var held=null,disposed=false;
+    function stop(){var saver=held;held=null;if(saver){try{saver.enable();}catch(_){}}}
+    function sync(active){
+      if(disposed||!active){stop();return;}
+      var saver=L.Screensaver;
+      if(!saver||typeof saver.disable!=='function'||typeof saver.enable!=='function')return;
+      if(held&&held!==saver)stop();
+      if(saver.enabled===false)return;
+      if(held===saver&&typeof saver.enabled!=='boolean')return;
+      try{if(typeof saver.stop==='function')saver.stop();}catch(_){}
+      try{saver.disable();held=saver;}catch(_){}
+    }
+    return {set:sync,dispose:function(){disposed=true;stop();}};
+  }
   // Hold a screen wake lock only while this player session is visible. No synthetic input.
   function androidWakeSession(){
-    var active=false,disposed=false,suspended=false,lock=null,pending=false,retry=0;
+    var active=false,disposed=false,suspended=false,lock=null,pending=false,retry=0,saver=lampaSaverSession();
     function eligible(){return active&&!disposed&&!suspended&&d.visibilityState!=='hidden';}
     function release(s){if(s&&!s.released){try{Promise.resolve(s.release()).catch(function(){});}catch(_){}}}
     function clear(){if(retry){w.clearTimeout(retry);retry=0;}}
@@ -89,11 +106,11 @@
         if(s.released){lock=null;later();}
       },function(){pending=false;later();});
     }
-    function visibility(){clear();sync();}
-    function hide(){suspended=true;stop();}
+    function visibility(){clear();saver.set(eligible());sync();}
+    function hide(){suspended=true;saver.set(false);stop();}
     function show(){suspended=false;visibility();}
     d.addEventListener('visibilitychange',visibility);w.addEventListener('pagehide',hide);w.addEventListener('pageshow',show);
-    return {set:function(v){active=!!v;if(!active)stop();else sync();},dispose:function(){disposed=true;active=false;stop();d.removeEventListener('visibilitychange',visibility);w.removeEventListener('pagehide',hide);w.removeEventListener('pageshow',show);}};
+    return {set:function(v){if(disposed)return;active=!!v;saver.set(eligible());if(!active)stop();else sync();},dispose:function(){disposed=true;active=false;saver.dispose();stop();d.removeEventListener('visibilitychange',visibility);w.removeEventListener('pagehide',hide);w.removeEventListener('pageshow',show);}};
   }
 
   function openCinema(url,card,previous,trigger,fallback){
