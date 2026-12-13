@@ -1,0 +1,33 @@
+{
+  "type": "pages",
+  "headline": "KinoDivBox Smart TV",
+  "background": "https://kinodivbox.github.io/msx/assets/launcher-background.jpg",
+  "pages": [
+    {
+      "items": [
+        {
+          "id": "kinodivbox",
+          "type": "default",
+          "layout": "3,2,3,2",
+          "focus": true,
+          "color": "#24201A",
+          "image": "https://kinodivbox.github.io/msx/assets/kino-tile.png",
+          "action": "link:https://kinodivbox.github.io/msx/cinema.html?msx=1",
+          "imageFiller": "fit",
+          "imageOverlay": 0
+        },
+        {
+          "id": "lampa",
+          "type": "default",
+          "layout": "6,2,3,2",
+          "color": "#19232C",
+          "image": "https://kinodivbox.github.io/msx/assets/lampa-tile.png",
+          "action": "link:https://yumata.github.io/lampa/",
+          "imageFiller": "fit",
+          "imageOverlay": 0
+        }
+      ]
+    }
+  ],
+  "cache": false
+}

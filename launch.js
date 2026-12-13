@@ -1,0 +1,1 @@
+/* Retired Interaction Plugin bridge. Refresh the MSX launcher. */
