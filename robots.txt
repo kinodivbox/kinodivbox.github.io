@@ -1,7 +1,33 @@
+# KinoDivBox - GitHub
+# Public pages only; cinema pages remain crawlable to read noindex.
 User-agent: *
-Disallow: /ID
-Disallow: /ID.html
-Disallow: /iframe
-Disallow: /iframe.html
+Disallow: /
 
+# Public entry page
+Allow: /$
+Allow: /index.html$
+Allow: /index$
 
+# Resources for public page rendering
+Allow: /assets/favicon.svg$
+Allow: /assets/icon-192.png$
+Allow: /assets/cover-aurora.webp$
+Allow: /assets/cover-gold.webp$
+Allow: /assets/cover-sapphire.webp$
+Allow: /assets/extension-preview.webp$
+
+# These cinema pages send noindex; allow crawling, NOT indexing.
+Allow: /tv$
+Allow: /tv?*
+Allow: /tv.html$
+Allow: /tv.html?*
+Allow: /msx/cinema$
+Allow: /msx/cinema?*
+Allow: /msx/cinema.html$
+Allow: /msx/cinema.html?*
+Allow: /msx/launch$
+Allow: /msx/launch?*
+Allow: /msx/launch.html$
+Allow: /msx/launch.html?*
+
+# All other paths, including query URLs of public pages, are disallowed.
