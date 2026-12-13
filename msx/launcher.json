@@ -12,7 +12,7 @@
           "focus": true,
           "color": "#24201A",
           "image": "https://kinodivbox.github.io/msx/assets/kino-tile.png",
-          "action": "link:https://kinodivbox.github.io/msx/cinema.html?tv=1&msx=1",
+          "action": "link:https://kinodivbox.github.io/msx/cinema.html?msx=1",
           "imageFiller": "fit",
           "imageOverlay": 0
         },
