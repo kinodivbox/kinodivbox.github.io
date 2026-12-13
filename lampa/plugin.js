@@ -113,6 +113,14 @@
     return {set:function(v){if(disposed)return;active=!!v;saver.set(eligible());if(!active)stop();else sync();},dispose:function(){disposed=true;active=false;saver.dispose();stop();d.removeEventListener('visibilitychange',visibility);w.removeEventListener('pagehide',hide);w.removeEventListener('pageshow',show);}};
   }
 
+  // Record the user's explicit launch request in Lampa's own history.
+  // Use the original Lampa card, not the resolved KP ID; no timeline or viewed flag.
+  function recordHistory(card){
+    if(!card||!numeric(card.id))return false;
+    try{if(!L.Favorite||typeof L.Favorite.add!=='function')return false;
+      L.Favorite.add('history',Object.assign({},card));return true;
+    }catch(_){return false;}
+  }
   function openCinema(url,card,previous,trigger,fallback){
     if(modalOpen)return;modalOpen=true;
     var wrap=element('div','kdb-cinema-wrap'),bar=element('div','kdb-cinema-bar'),back=element('button','selector kdb-cinema-action','← Назад в Lampa'),frame=element('iframe','kdb-cinema-frame');
@@ -120,8 +128,8 @@
     if(!guardTicket){modalOpen=false;notify('Не удалось создать защищённый сеанс KinoDivBox.');restore(previous,activity);return;}
     var androidAPK=isLampaAndroidAPK(),wake=androidAPK?androidWakeSession():null;
     var bridgeURL=new URL(url);if(androidAPK)bridgeURL.searchParams.set('kdbandroid','1');bridgeURL.searchParams.set('kdbembed','1');bridgeURL.searchParams.set('kdbhost',/^https?:$/.test(w.location.protocol)?w.location.origin:'null');bridgeURL.searchParams.set('kdbguard',guardTicket);url=bridgeURL.href;
-    if(fallback){key=cacheIdentity(card);nonce=key?selectionNonce():'';if(nonce&&/^https?:$/.test(w.location.protocol)){var u=new URL(url);u.searchParams.set('kdbnonce',nonce);u.searchParams.set('kdbparent',w.location.origin);url=u.href;}else nonce='';}
-    function receive(e){if(closed||e.origin!==origin||e.source!==frame.contentWindow)return;var m=e.data;if(!m)return;if(m.type==='kdb:guard:hello'){if(m.ticket!==guardTicket||!(/^[a-f0-9]{32}$/).test(m.challenge||''))return;try{frame.contentWindow.postMessage({type:'kdb:guard:allow',ticket:guardTicket,challenge:m.challenge},origin);guardAnswered=true;}catch(_){}return;}if(!guardAnswered)return;if(m.type==='kdb:lampa:ready'){ready=true;bar.hidden=true;back.tabIndex=-1;back.classList.remove('selector','focus');try{frame.focus();}catch(_){}return;}if(m.type==='kdb:lampa:state'&&/^(room|sources|player)$/.test(m.state)){innerState=m.state;if(wake)wake.set(innerState==='player');if(modalRoot)modalRoot.classList.toggle('kdb-player-open',innerState==='player');back.textContent=innerState==='player'?'✕ Закрыть плеер':innerState==='sources'?'← К кинозалу':'← Назад в Lampa';back.setAttribute('aria-label',back.textContent);return;}if(m.type==='kdb:lampa:close'){close();return;}if(nonce&&m.type==='kdb:lampa:confirmed'&&m.nonce===nonce&&numeric(m.id)){remember(key,numeric(m.id));nonce='';}}
+    if(fallback){key=cacheIdentity(card);nonce=selectionNonce();if(nonce&&/^https?:$/.test(w.location.protocol)){var u=new URL(url);u.searchParams.set('kdbnonce',nonce);u.searchParams.set('kdbparent',w.location.origin);url=u.href;}else nonce='';}
+    function receive(e){if(closed||e.origin!==origin||e.source!==frame.contentWindow)return;var m=e.data;if(!m)return;if(m.type==='kdb:guard:hello'){if(m.ticket!==guardTicket||!(/^[a-f0-9]{32}$/).test(m.challenge||''))return;try{frame.contentWindow.postMessage({type:'kdb:guard:allow',ticket:guardTicket,challenge:m.challenge},origin);guardAnswered=true;}catch(_){}return;}if(!guardAnswered)return;if(m.type==='kdb:lampa:ready'){ready=true;bar.hidden=true;back.tabIndex=-1;back.classList.remove('selector','focus');try{frame.focus();}catch(_){}return;}if(m.type==='kdb:lampa:state'&&/^(room|sources|player)$/.test(m.state)){innerState=m.state;if(wake)wake.set(innerState==='player');if(modalRoot)modalRoot.classList.toggle('kdb-player-open',innerState==='player');back.textContent=innerState==='player'?'✕ Закрыть плеер':innerState==='sources'?'← К кинозалу':'← Назад в Lampa';back.setAttribute('aria-label',back.textContent);return;}if(m.type==='kdb:lampa:close'){close();return;}if(nonce&&m.type==='kdb:lampa:confirmed'&&m.nonce===nonce&&numeric(m.id)){if(key)remember(key,numeric(m.id));nonce='';}}
     w.addEventListener('message',receive);
 
     back.type='button';
@@ -143,6 +151,7 @@
     try{var active=L.Controller.enabled();if(active&&active.name)previous=active.name;}catch(_){}
     try{activity=L.Activity&&L.Activity.active?L.Activity.active():null;}catch(_){}
     function stillHere(){try{return generation===currentCard&&visible(root)&&visible(trigger)&&sameActivity(activity)&&cardController();}catch(_){return false;}}
+    recordHistory(card);
     if(!kp(card))notify('KinoDivBox: определяем КП ID…');
     resolveKP(card).then(function(r){if(!stillHere())return;if(r.id){openCinema(cinemaURL(r.id),card,previous,trigger);return;}
       var fallback=searchURL(card);if(fallback){notify('КП ID не найден однозначно. Выберите нужную карточку в KinoDivBox.');openCinema(fallback,card,previous,trigger,true);return;}
