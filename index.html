@@ -1505,6 +1505,37 @@ body.tv-mode:not(.has-results) #tvHomeFoot900 p{margin:6px 0 0}
 body.tv-mode:not(.has-results) #search :is(button,input):focus{outline:2px solid #ffe1a0!important;outline-offset:2px;box-shadow:none!important}
 @media(max-width:600px){body.tv-mode:not(.has-results):not(.tv-all900) #tvDirectoryGrid900{grid-template-columns:repeat(2,minmax(0,1fr))}body.tv-mode:not(.has-results) #searchForm{padding:5px!important}body.tv-mode:not(.has-results) #query{font-size:14px}}
 </style>
+<style id="kdbLiveInternetLayout10">
+#kdbLiveInternetLogo10{display:inline-block;line-height:1;flex:0 0 auto;min-width:88px;width:88px;height:15px;max-width:none;padding:0;margin:0;border:0;background:none;box-shadow:none;vertical-align:middle}
+#kdbLiveInternetLogo10 img{display:block;width:88px;height:15px;max-width:none;min-width:88px;border:0;opacity:1}
+#kdbLiveInternetDock10{position:fixed;right:8px;bottom:5px;z-index:2;line-height:1;pointer-events:none}
+#kdbLiveInternetDock10 a{pointer-events:auto}
+#cinemaSourceMenu868>#kdbLiveInternetLogo10{display:block;margin:10px auto 0}
+#tvHomeFoot900>#kdbLiveInternetLogo10{display:block;margin:5px auto}
+</style>
+<!-- LiveInternet: single separated counter, no film parameters -->
+<script id="kdbLiveInternetHit10">(function(d,w){'use strict';
+ if(w.location.origin!=="https://kinodivbox.github.io"||w.__kdbLiveInternetHit10)return;
+ var kind="Web",q=String(w.location.search||''),ua=w.navigator.userAgent||'';
+ if((kind==='Web'||kind==='Information'||kind==='HUB')&&w.top!==w.self)return;
+ if(kind==='MSX Launcher'&&w.top!==w.self){try{var ancestors=w.location.ancestorOrigins;if(!ancestors||!ancestors.length)return;for(var i=0;i<ancestors.length;i++){if(ancestors[i]!==w.location.origin&&!/^https?:\/\/(?:[a-z0-9-]+\.)*msx\.benzac\.de(?::(?:80|443))?$/i.test(ancestors[i]))return;}}catch(e){return;}}
+ w.__kdbLiveInternetHit10=true;var sent=false;
+ function run(){if(sent)return;sent=true;try{
+  var label=kind,b=d.body,device=w.kdbDevice10;
+  if(kind==='Web'){
+   if((b&&b.classList.contains('tv-mode'))||(device&&device.mode==='tv'))label='Smart TV';
+   else if((device&&device.detected==='tablet')||/iPad|Tablet|Kindle|Silk/i.test(ua)||(/Android/i.test(ua)&&!/Mobile/i.test(ua)))label='Tablet';
+   else if((device&&device.mode==='mobile')||/Mobile|iPhone|iPod/i.test(ua))label='Mobile';else label='Desktop';
+  }else if(kind==='TV'){
+   label=/(?:^|[?&])kdbclient=assistant(?:&|$)/.test(q)?'Assistant':(/(?:^|[?&])kdbandroid=1(?:&|$)/.test(q)?'Lampa Android':'Lampa (MSX / other)');
+  }
+  var ref='';try{if(d.referrer){var a=d.createElement('a');a.href=d.referrer;if(/^https?:$/.test(a.protocol))ref=a.protocol+'//'+a.host+'/';}}catch(e){}
+  var screen=w.screen, page=w.location.origin+w.location.pathname;
+  var img=new Image();w.__kdbLiveInternetImage10=img;img.referrerPolicy='origin';
+  img.src='https://counter.yadro.ru/hit?r'+escape(ref)+((typeof screen==='undefined')?'':';s'+screen.width+'*'+screen.height+'*'+(screen.colorDepth?screen.colorDepth:screen.pixelDepth))+';u'+escape(page)+';h'+escape(('KinoDivBox '+label).substring(0,150))+';'+Math.random();
+ }catch(e){/* Analytics must never interrupt the cinema. */}}
+ if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',run,false);else run();
+})(document,window);</script>
 </head>
 <body>
 
@@ -1602,30 +1633,7 @@ body.tv-mode:not(.has-results) #search :is(button,input):focus{outline:2px solid
     <div class="shell footer-inner"><div id="supportSlot701"></div>
       <div class="footerCopyright866">© <span id="year"></span> KinoDivBox.</div>
   <div class="footerCounter866">
-    <!--LiveInternet counter-->
-    <a href="https://www.liveinternet.ru/click" target="_blank">
-      <img id="licnt3652"
-           width="88"
-           height="15"
-           style="border:0"
-           title="LiveInternet: показано число посетителей за сегодня"
-           src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAEALAAAAAABAAEAAAIBTAA7"
-           alt="" />
-    </a>
-
-    <script>
-      (function(d, s) {
-        d.getElementById("licnt3652").src =
-          "https://counter.yadro.ru/hit?t26.6;r" + escape(d.referrer) +
-          ((typeof(s) == "undefined")
-            ? ""
-            : ";s" + s.width + "*" + s.height + "*" +
-              (s.colorDepth ? s.colorDepth : s.pixelDepth)) +
-          ";u" + escape(d.URL) +
-          ";h" + escape(d.title.substring(0, 150)) + ";" + Math.random();
-      })(document, screen);
-    </script>
-    <!--/LiveInternet-->
+    <a id="kdbLiveInternetLogo10" href="https://www.liveinternet.ru/click" target="_blank" rel="noopener noreferrer" aria-label="LiveInternet — статистика посещений"><img src="https://counter.yadro.ru/logo?26.1" referrerpolicy="origin" width="88" height="15" style="border:0;display:block;width:88px;height:15px" title="LiveInternet: показано число посетителей за сегодня" alt="LiveInternet"></a>
   </div>
     </div>
   </footer>
@@ -3557,5 +3565,17 @@ body.tv-mode:not(.has-results) #search :is(button,input):focus{outline:2px solid
   document.addEventListener('visibilitychange',function(){if(!document.hidden)schedule();});schedule();
 })();
 </script>
+<script id="kdbLiveInternetPlacement10">(function(d,w){'use strict';function init(){
+ var logo=d.getElementById('kdbLiveInternetLogo10'),foot=logo&&logo.parentNode,menu=d.getElementById('cinemaSourceMenu868'),tvfoot=d.getElementById('tvHomeFoot900');if(!logo||!foot)return;
+ var dock=d.createElement('div');dock.id='kdbLiveInternetDock10';d.body.appendChild(dock);
+ function place(){var b=d.body,c=b.classList,tv=c.contains('tv-mode')||c.contains('kdb-lampa-tv'),room=c.contains('has-results'),target=foot;
+  if(menu&&menu.hasAttribute('open')&&!menu.hidden)target=menu;
+  else if(tv||room)target=tv&&!room&&tvfoot&&!tvfoot.hidden&&tvfoot.getClientRects().length?tvfoot:dock;
+  if(logo.parentNode!==target)target.appendChild(logo);
+  if(target===foot)logo.removeAttribute('tabindex');else logo.tabIndex=-1;
+ }
+ place();if(typeof MutationObserver==='function'){var o=new MutationObserver(place);o.observe(d.body,{attributes:true,attributeFilter:['class']});if(menu)o.observe(menu,{attributes:true,attributeFilter:['open','hidden']});if(tvfoot)o.observe(tvfoot,{attributes:true,attributeFilter:['hidden']});}
+ }
+ if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',init,false);else init();})(document,window);</script>
 </body>
 </html>
