@@ -1,10 +1,10 @@
 /* KinoDivBox GitHub Mirror — Smart Cache, application integration. */
 'use strict';
-const PREFIX='kdb-smart-', SHELL=PREFIX+'shell-1000-git-tv-native1', POSTERS=PREFIX+'posters-900m', META=PREFIX+'poster-meta-900m';
+const PREFIX='kdb-smart-', SHELL=PREFIX+'shell-1000-git-antiframe1', POSTERS=PREFIX+'posters-900m', META=PREFIX+'poster-meta-900m';
 const ORIGIN=self.location.origin, ROOT=new URL('/',ORIGIN).href;
 const IMAGE_LIMIT=100, MAX_TTL=7*86400000, DEFAULT_TTL=86400000;
 const KEEP=new Set([SHELL,POSTERS,META]);
-const PAGES=new Set(['/','/index.html']);
+const PAGES=new Set(); // HUB and guarded launch pages are never cached as a cinema shell.
 const POSTER_HOSTS=new Set(['st.kp.yandex.net','image.kinopoisk.ru','image.tmdb.org']);
 const OFFLINE=()=>new Response('Нет соединения. Откройте KinoDivBox после восстановления сети.',{status:503,headers:{'Content-Type':'text/plain; charset=utf-8','Cache-Control':'no-store'}});
 function pageURL(url){return url.origin===ORIGIN&&PAGES.has(url.pathname);}
