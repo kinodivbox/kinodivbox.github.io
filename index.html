@@ -6,13 +6,24 @@
   html:not([data-kdb-site-allowed]) body{display:none!important}
   html:not([data-kdb-site-allowed]){background:#090a0d!important;color:#f4c66b!important;font:16px/1.6 system-ui,Arial,sans-serif!important}
   html:not([data-kdb-site-allowed])::before{display:block;max-width:42rem;margin:12vh auto;padding:24px;text-align:center;content:"KinoDivBox: открывайте официальный сайт напрямую."}
+  /* Only the denied screen: ordinary search and accessibility remain unchanged. */
+  html:not([data-kdb-site-allowed]),html:not([data-kdb-site-allowed])::before,html:not([data-kdb-site-allowed]) *{
+    -webkit-user-select:none!important;-moz-user-select:none!important;-ms-user-select:none!important;user-select:none!important;
+    -webkit-touch-callout:none!important;
+  }
   </style>
   <script id="kdbSiteGuard10">
   (function(){'use strict';
     var official='https://kinodivbox.github.io';
     // Client-side protection. Never disclose or redirect to a different hosting service.
-    if(window.top!==window.self||location.origin!==official){
+    var denied=window.top!==window.self||location.origin!==official;
+    // Register before the denial path: blocked frames have no active application.
+    document.addEventListener('keydown',guardShortcuts,true);
+    if(denied){
       document.documentElement.setAttribute('data-kdb-site-denied','');
+      ['copy','cut','selectstart','dragstart','contextmenu'].forEach(function(type){
+        document.addEventListener(type,cancel,true);
+      });
       // Parser-inserted inline script: turn the remaining document into inert text.
       // The default-deny CSS also hides content when JS is disabled.
       try{document.write('<plaintext hidden aria-hidden="true">');}catch(_){}
@@ -32,15 +43,17 @@
     function editableOrLink(target){return !!(target&&target.closest&&target.closest('input,textarea,select,[contenteditable]:not([contenteditable="false"]),a[href]'));}
     function cancel(e){if(e.cancelable)e.preventDefault();e.stopImmediatePropagation();}
     // No debugger traps, timers, storage writes or restrictions inside video frames.
-    document.addEventListener('keydown',function(e){
-      if(!desktop()||e.isComposing)return;
+    function guardShortcuts(e){
+      if(e.isComposing)return;
+      if(denied&&(e.ctrlKey||e.metaKey)&&!e.altKey&&/^[acx]$/i.test(e.key||'')){cancel(e);return;}
+      if(!desktop())return;
       var key=String(e.key||'').toLowerCase(),code=String(e.code||'');
       if(!key||key==='unidentified')key=code.replace(/^Key/,'').toLowerCase();
       var source=(e.ctrlKey||e.metaKey)&&!e.shiftKey&&!e.altKey&&(key==='u'||key==='s');
       var inspect=e.ctrlKey&&e.shiftKey&&!e.altKey&&/^[ijck]$/.test(key);
       var mac=e.metaKey&&e.altKey&&!e.shiftKey&&/^[ijcuk]$/.test(key);
       if(key==='f12'||e.keyCode===123||source||inspect||mac)cancel(e);
-    },true);
+    }
     document.addEventListener('contextmenu',function(e){if(desktop()&&!editableOrLink(e.target))cancel(e);},true);
   })();
   </script>
