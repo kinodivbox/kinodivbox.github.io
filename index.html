@@ -1536,6 +1536,21 @@ body.tv-mode:not(.has-results) #search :is(button,input):focus{outline:2px solid
  }catch(e){/* Analytics must never interrupt the cinema. */}}
  if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',run,false);else run();
 })(document,window);</script>
+<style id="kdbTVSmoothPerformance10">
+/* TV only: stable focus geometry and low-cost focus ring in every theme. */
+html[data-kdb-theme] body.tv-mode button,html[data-kdb-theme] body.tv-mode a,body.tv-mode input,body.tv-mode summary{transition:none!important}
+html[data-kdb-theme] body.tv-mode .kdb-card>.discovery-card,html[data-kdb-theme] body.tv-mode .kdb-card>.smart-item{transform:none!important;transition:none!important;box-shadow:none!important}
+html[data-kdb-theme] body.tv-mode .kdb-card>.discovery-card:focus,html[data-kdb-theme] body.tv-mode .kdb-card>.smart-item:focus{outline:2px solid var(--glow61,var(--accent))!important;outline-offset:3px!important;box-shadow:0 0 0 1px var(--glow61,var(--accent))!important}
+body.tv-mode .kdb-card-favorite,body.tv-mode .kdb-card-rating{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+/* Retain layout and DOM: hide only background painting, never the active dialog. */
+body.tv-mode.kdbSmoothPlaying10>header,body.tv-mode.kdbSmoothPlaying10>footer,body.tv-mode.kdbSmoothPlaying10>#backTop,body.tv-mode.kdbSmoothPlaying10>main>#search,body.tv-mode.kdbSmoothPlaying10>main>#kdbScrollNav10,body.tv-mode.kdbSmoothPlaying10 #playerSection>.player-toolbar,body.tv-mode.kdbSmoothPlaying10 #tvCinemaActions741,body.tv-mode.kdbSmoothPlaying10 #cinemaFranchise71,body.tv-mode.kdbSmoothPlaying10 #cinemaRecommendations{visibility:hidden!important;pointer-events:none!important}
+body.tv-mode.kdbSmoothPlaying10 #playerSection{box-shadow:none!important;background:#050505!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+body.tv-mode.kdbSmoothPlaying10 #cinemaDialog868r::backdrop,body.tv-mode.kdbSmoothPlaying10 #cinemaShade868r{background:#050505!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+body.tv-mode.kdbSmoothPlaying10 #cinemaDialog868r,body.tv-mode.kdbSmoothPlaying10 #kdbFullscreenSurface10,body.tv-mode.kdbSmoothPlaying10 #cinemaModalSlot868r,body.tv-mode.kdbSmoothPlaying10 #cinemaDialog868r .player-frame-wrap{box-shadow:none!important;filter:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;transition:none!important;animation:none!important}
+body.tv-mode.kdbSmoothPlaying10 #cinemaDialog868r.kdb-source-player10[open]{height:100vh!important;padding:0!important}
+body.tv-mode.kdbSmoothPlaying10 #cinemaDialog868r.kdb-source-player10 #kdbFullscreenSurface10{gap:0}
+body.tv-mode.kdbSmoothPlaying10 #cinemaDialog868r iframe{display:block;width:100%!important;height:100%!important;transform:none!important;box-shadow:none!important}
+</style>
 </head>
 <body>
 
@@ -1886,7 +1901,7 @@ body.tv-mode:not(.has-results) #search :is(button,input):focus{outline:2px solid
     }
     function kdbNativeFull10(){return document.fullscreenElement||document.webkitFullscreenElement||document.webkitCurrentFullScreenElement||null;}
     function kdbExitNative10(){const f=kdbNativeFull10(),d=$('#cinemaDialog868r');if(f&&d.contains(f)){const exit=document.exitFullscreen||document.webkitExitFullscreen||document.webkitCancelFullScreen;try{if(exit)Promise.resolve(exit.call(document)).catch(()=>{});}catch(_){}}}
-    function kdbResetFull10(){kdbExitNative10();const d=$('#cinemaDialog868r');d.classList.remove('kdb-source-player10');$('#kdbPlayerControls10').hidden=true;}
+    function kdbResetFull10(){document.body.classList.remove('kdbSmoothPlaying10');kdbExitNative10();const d=$('#cinemaDialog868r');d.classList.remove('kdb-source-player10');$('#kdbPlayerControls10').hidden=true;}
     // Preserve the TV room's exact DOM position and scroll while its player is in a dialog.
     let tvPlayerAnchor10=null,tvPlayerScroll10=null;
     function cinemaModalHide868r(){
@@ -1901,6 +1916,7 @@ body.tv-mode:not(.has-results) #search :is(button,input):focus{outline:2px solid
       if(d.open){if(typeof d.close==='function')d.close();else d.removeAttribute('open');}
       $('#cinemaShade868r').hidden=true;
       document.body.classList.remove('cinema-modal868r');
+      if(document.body.classList.contains('tv-mode'))scheduleFranchiseUpdate74();
       if(tvPlayerScroll10!==null){const pos=tvPlayerScroll10;tvPlayerScroll10=null;window.scrollTo(pos.x,pos.y);}
       if(d.contains($('#cinemaActions868'))){const panel=$('#cinemaTrailer868');layoutPreview869(!$('#cinemaPreview869').hidden,!panel.hidden);}
     }
@@ -1926,6 +1942,8 @@ body.tv-mode:not(.has-results) #search :is(button,input):focus{outline:2px solid
         $('#cinemaModalSlot868r').append(playerContainer);playerContainer.hidden=false;
         document.body.classList.add('cinema-modal868r');
         if(!d.open){try{d.showModal();}catch(_){d.setAttribute('open','');$('#cinemaShade868r').hidden=false;}}
+        document.body.classList.add('kdbSmoothPlaying10');
+        $('#kdbFullscreenSurface10').getBoundingClientRect(); // finalize geometry before assigning iframe src
         $('#kdbPlayerEnter10').focus({preventScroll:true});return;
       }
       syncContentModal900();
@@ -2867,6 +2885,7 @@ body.tv-mode:not(.has-results) #search :is(button,input):focus{outline:2px solid
       return row;
     }
     function updateFranchiseArrows711(){
+      if(document.body.classList.contains('tv-mode')&&document.body.classList.contains('kdbSmoothPlaying10'))return;
       const grid=$('#cinemaFranchiseGrid71'),root=$('#cinemaFranchise71'),arrows=root.querySelector('.franchise-arrows711');
       // Measure the actual active frame, including viewport-height constraints.
       if(!root.hidden&&matchMedia('(min-width:851px) and (min-height:551px)').matches&&!document.body.classList.contains('tv-mode')&&!document.fullscreenElement&&!document.webkitFullscreenElement){
@@ -3069,6 +3088,40 @@ body.tv-mode:not(.has-results) #search :is(button,input):focus{outline:2px solid
     function cinematicLayout70(tv){const form=$('#searchForm'),anchor=$('#cinematicSearchAnchor70'),nav=$('.navigation61'),slot=$('#cinematicSearchSlot70'),lib=$('#cinematicLibrary70');const support=$('.top-links'),supportAnchor=$('#supportAnchor701'),supportSlot=$('#supportSlot701'),tvButton=$('#tvModeToggle'),tvSlot=$('#brandTVSlot705');if(tv){if(tvButton.parentElement!==$('#tvExitSlot900'))$('#tvExitSlot900').append(tvButton);if(form.parentElement!==anchor.parentElement)anchor.after(form);if(nav.parentElement===lib)slot.after(nav);if(support.parentElement===supportSlot)supportAnchor.after(support);}else{if(form.parentElement!==slot)slot.append(form);if(nav.parentElement!==lib)lib.append(nav);if(support.parentElement!==supportSlot)supportSlot.append(support);if(tvButton.parentElement!==tvSlot)tvSlot.append(tvButton);}}
     function syncTVButton(active){cinematicLayout70(active);$('#tvTitle900').hidden=!active;$('#tvHomeFoot900').hidden=!active;$('#tvDirectory900').hidden=!active;if(active)setTimeout(()=>{if(document.body.classList.contains('tv-mode')){drawTVDirectory900();collectionDirectoryLoad75();}},100);const b=$('#tvModeToggle'),label=active?'Выключить TV-режим':'Включить TV-режим';b.setAttribute('aria-pressed',String(active));b.setAttribute('aria-label',label);b.title=label;b.querySelector('span').textContent=active?'Выход из TV':'TV';}
     syncTVButton(document.body.classList.contains('tv-mode'));
+    // KDB TV Smooth 10: cache layout only during a short, stable navigation burst.
+    let tvSmoothRects10=new Map(),tvSmoothLists10=new Map(),tvSmoothStamp10=0,tvSmoothObserver10=null;
+    function tvSmoothInvalidate10(){tvSmoothRects10.clear();tvSmoothLists10.clear();tvSmoothStamp10=0;}
+    function tvSmoothBegin10(){
+      if(!tvSmoothObserver10&&typeof MutationObserver==='function'){
+        tvSmoothObserver10=new MutationObserver(records=>{
+          if(!document.body.classList.contains('tv-mode')){tvSmoothObserver10.disconnect();tvSmoothObserver10=null;tvSmoothInvalidate10();return;}
+          if(records.length)tvSmoothInvalidate10();
+        });
+        tvSmoothObserver10.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['class','style','hidden','open','disabled','tabindex','aria-expanded']});
+        tvSmoothObserver10.observe(document.documentElement,{attributes:true,attributeFilter:['data-kdb-theme','data-kdb-device']});
+      }
+      if(tvSmoothObserver10&&tvSmoothObserver10.takeRecords().length)tvSmoothInvalidate10();
+      const now=Date.now();if(!tvSmoothStamp10||now-tvSmoothStamp10>120){tvSmoothInvalidate10();tvSmoothStamp10=now;}
+    }
+    function tvSmoothRect10(el){let r=tvSmoothRects10.get(el);if(!r){r=el.getBoundingClientRect();tvSmoothRects10.set(el,r);}return r;}
+    function tvSmoothVisible10(el){if(!el||el.disabled||el.hidden||!el.isConnected)return false;const r=tvSmoothRect10(el);return r.width>0&&r.height>0&&getComputedStyle(el).visibility!=='hidden';}
+    function tvSmoothList10(root,selector){let lists=tvSmoothLists10.get(root);if(!lists){lists=new Map();tvSmoothLists10.set(root,lists);}let a=lists.get(selector);if(!a){a=Array.from(root.querySelectorAll(selector));lists.set(selector,a);}return a;}
+    function tvSmoothFocus10(el){
+      if(!el)return;
+      try{el.focus({preventScroll:true});}catch(_){el.focus();}
+      // Measure after focus: a legacy engine may already have scrolled on focus.
+      const r=el.getBoundingClientRect();let clipped=r.top<0||r.left<0||r.bottom>innerHeight||r.right>innerWidth;
+      for(let p=el.parentElement;!clipped&&p&&p!==document.body&&p!==document.documentElement;p=p.parentElement){
+        if(p.scrollHeight<=p.clientHeight+1&&p.scrollWidth<=p.clientWidth+1)continue;
+        const style=getComputedStyle(p),q=p.getBoundingClientRect();
+        const y=/auto|scroll|hidden|clip/.test(style.overflowY),x=/auto|scroll|hidden|clip/.test(style.overflowX);
+        if(y&&(r.top<q.top-1||r.bottom>q.bottom+1)||x&&(r.left<q.left-1||r.right>q.right+1))clipped=true;
+      }
+      if(clipped){try{el.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});}catch(_){try{el.scrollIntoView({block:'nearest',inline:'nearest',behavior:'auto'});}catch(__){el.scrollIntoView(false);}}tvSmoothInvalidate10();}
+    }
+    window.addEventListener('scroll',()=>{if(tvSmoothStamp10)tvSmoothInvalidate10();},{passive:true,capture:true});
+    window.addEventListener('resize',()=>{if(tvSmoothStamp10)tvSmoothInvalidate10();},{passive:true});
+    document.addEventListener('load',e=>{if(tvSmoothStamp10&&e.target&&e.target.tagName==='IMG')tvSmoothInvalidate10();},true);
     function tvCollectionNav902(e){
       if(!document.body.classList.contains('tv-mode')||document.body.classList.contains('has-results')||sourceDialog869.open||$('#cacheDialog869').open||!$('#voicePanel').hidden)return false;
       const inside=document.body.classList.contains('collections-open75'),all=document.body.classList.contains('tv-all900');
@@ -3076,31 +3129,31 @@ body.tv-mode:not(.has-results) #search :is(button,input):focus{outline:2px solid
       const key=['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key)?e.key:({37:'ArrowLeft',38:'ArrowUp',39:'ArrowRight',40:'ArrowDown'})[e.keyCode];if(!key)return false;
       const panel=$(inside?'#collectionPanel75':'#tvDirectory900'),grid=$(inside?'#collectionGrid75':'#tvDirectoryGrid900');
       if(!panel||!grid)return false;
-      const visible=b=>b&&!b.disabled&&!b.hidden&&b.getClientRects().length&&getComputedStyle(b).visibility!=='hidden';
-      const buttons=Array.from(panel.querySelectorAll('button:not(:disabled),a[href],select,input')).filter(visible);
-      const cards=Array.from(grid.querySelectorAll(inside?'[data-kdb-id]':'button')).filter(visible);
+      const visible=tvSmoothVisible10;
+      const buttons=tvSmoothList10(panel,'button:not(:disabled),a[href],select,input').filter(visible);
+      const cards=tvSmoothList10(grid,inside?'[data-kdb-id]':'button').filter(visible);
       const active=document.activeElement,vertical=key==='ArrowUp'||key==='ArrowDown',sign=key==='ArrowUp'||key==='ArrowLeft'?-1:1;
       let best=null;
-      if(!panel.contains(active)||!active.getClientRects().length){
-        best=cards.find(b=>{const r=b.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight;})||buttons[0];
+      if(!panel.contains(active)||!tvSmoothVisible10(active)){
+        best=cards.find(b=>{const r=tvSmoothRect10(b);return r.bottom>0&&r.top<innerHeight;})||buttons[0];
       }else if(active.tagName==='SELECT'&&vertical){return false;}
       else{
         const card=inside&&grid.contains(active)?active.closest('.kdb-card')?.querySelector('[data-kdb-id]'):null;
-        const origin=(card&&vertical?card:active).getBoundingClientRect(),cx=(origin.left+origin.right)/2,cy=(origin.top+origin.bottom)/2;
+        const origin=tvSmoothRect10(card&&vertical?card:active),cx=(origin.left+origin.right)/2,cy=(origin.top+origin.bottom)/2;
         // Vertical movement follows card rows, not their overlapping heart buttons.
         const pool=vertical?[...cards,...buttons.filter(b=>!grid.contains(b))]:buttons;
         let score=Infinity;
-        for(const b of pool){if(b===active||b===card)continue;const r=b.getBoundingClientRect(),dx=(r.left+r.right)/2-cx,dy=(r.top+r.bottom)/2-cy,primary=(vertical?dy:dx)*sign,cross=Math.abs(vertical?dx:dy);if(primary<=5)continue;
+        for(const b of pool){if(b===active||b===card)continue;const r=tvSmoothRect10(b),dx=(r.left+r.right)/2-cx,dy=(r.top+r.bottom)/2-cy,primary=(vertical?dy:dx)*sign,cross=Math.abs(vertical?dx:dy);if(primary<=5)continue;
           if(vertical&&card&&grid.contains(b)&&Math.abs(r.top-origin.top)<Math.max(8,origin.height*.25))continue;
           const overlap=vertical?Math.min(origin.right,r.right)-Math.max(origin.left,r.left):Math.min(origin.bottom,r.bottom)-Math.max(origin.top,r.top);
           const cost=primary+cross*(overlap>0?.25:2)+(overlap>0?0:60);if(cost<score){score=cost;best=b;}
         }
       }
       e.preventDefault();e.stopImmediatePropagation();
-      if(best){best.focus({preventScroll:true});try{best.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});}catch(_){best.scrollIntoView(false);}}
+      if(best){tvSmoothFocus10(best);}
       return true;
     }
-    document.addEventListener('keydown',e=>{if(e.defaultPrevented||!document.body.classList.contains('tv-mode'))return;if(tvCollectionNav902(e))return;if(!['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key))return;const c=document.activeElement;if(c?.tagName==='SELECT'&&/Up|Down/.test(e.key))return;if(c===queryInput&&e.key==='ArrowRight'){const b=!clearQuery.hidden?clearQuery:$('#voiceTrigger').hidden?searchButton:$('#voiceTrigger');e.preventDefault();e.stopImmediatePropagation();b.focus();return;}if(c===queryInput&&e.key==='ArrowLeft')return;if(c&&c.closest('#tvCinemaActions741')&&['ArrowLeft','ArrowRight'].includes(e.key))return;if(c===$('#playerHeading')&&document.body.classList.contains('has-results')){if(e.key==='ArrowDown'){e.preventDefault();e.stopImmediatePropagation();$('#tvSources900')?.focus();}return;}if(!sourceDialog869.open&&c&&c.matches('.player-tab[role=tab]')&&e.key==='ArrowUp'){const f=playerContainer.querySelector('.active[data-player-name=Alloha] iframe[tabindex="0"]');e.preventDefault();e.stopImmediatePropagation();if(f&&!playerContainer.hidden&&c.classList.contains('active'))f.focus();return;}if(!sourceDialog869.open&&c&&c.matches('.player-tab[role=tab]')&&e.key==='ArrowDown'){const action=$('#tvCinemaActions741 button:not(:disabled)');if(action&&action.getClientRects().length){e.preventDefault();e.stopImmediatePropagation();action.focus();return;}}if(c&&c.closest('#tvCinemaActions741')&&e.key==='ArrowUp'){const enter=$('#tvEnterPlayer900');if(enter&&!enter.hidden&&!playerContainer.hidden){e.preventDefault();e.stopImmediatePropagation();enter.focus();return;}}const candidates=Array.from(document.querySelectorAll('button:not(:disabled),a[href],input,select,summary,iframe[tabindex="0"]')).filter(b=>b!==c&&b.getClientRects().length&&getComputedStyle(b).visibility!=='hidden'&&(!sourceDialog869.open||sourceDialog869.contains(b))&&(!$('#cinemaDialog868r').open||$('#cinemaDialog868r').contains(b))&&($('#voicePanel').hidden||$('#voicePanel').contains(b)));if(!c||c===document.body){queryInput.focus();e.preventDefault();e.stopImmediatePropagation();return;}const r=c.getBoundingClientRect(),horizontal=/Left|Right/.test(e.key),sign=/Left|Up/.test(e.key)?-1:1;let best=null,score=Infinity;for(const b of candidates){const q=b.getBoundingClientRect(),dx=(q.left+q.right-r.left-r.right)/2,dy=(q.top+q.bottom-r.top-r.bottom)/2,primary=(horizontal?dx:dy)*sign,cross=Math.abs(horizontal?dy:dx);if(primary<=5)continue;const overlap=horizontal?Math.min(r.bottom,q.bottom)-Math.max(r.top,q.top):Math.min(r.right,q.right)-Math.max(r.left,q.left);const cost=primary+cross*(overlap>0?0.35:3)+ (overlap>0?0:80);if(cost<score){score=cost;best=b;}}if(best){e.preventDefault();e.stopImmediatePropagation();best.focus();best.scrollIntoView({block:'nearest',inline:'nearest'});}},true);
+    document.addEventListener('keydown',e=>{if(e.defaultPrevented||!document.body.classList.contains('tv-mode'))return;if(!['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key)&&![37,38,39,40].includes(e.keyCode))return;tvSmoothBegin10();if(tvCollectionNav902(e))return;if(!['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key))return;const c=document.activeElement;if(c?.tagName==='SELECT'&&/Up|Down/.test(e.key))return;if(c===queryInput&&e.key==='ArrowRight'){const b=!clearQuery.hidden?clearQuery:$('#voiceTrigger').hidden?searchButton:$('#voiceTrigger');e.preventDefault();e.stopImmediatePropagation();b.focus();return;}if(c===queryInput&&e.key==='ArrowLeft')return;if(c&&c.closest('#tvCinemaActions741')&&['ArrowLeft','ArrowRight'].includes(e.key))return;if(c===$('#playerHeading')&&document.body.classList.contains('has-results')){if(e.key==='ArrowDown'){e.preventDefault();e.stopImmediatePropagation();$('#tvSources900')?.focus();}return;}if(!sourceDialog869.open&&c&&c.matches('.player-tab[role=tab]')&&e.key==='ArrowUp'){const f=playerContainer.querySelector('.active[data-player-name=Alloha] iframe[tabindex="0"]');e.preventDefault();e.stopImmediatePropagation();if(f&&!playerContainer.hidden&&c.classList.contains('active'))f.focus();return;}if(!sourceDialog869.open&&c&&c.matches('.player-tab[role=tab]')&&e.key==='ArrowDown'){const action=$('#tvCinemaActions741 button:not(:disabled)');if(action&&action.getClientRects().length){e.preventDefault();e.stopImmediatePropagation();action.focus();return;}}if(c&&c.closest('#tvCinemaActions741')&&e.key==='ArrowUp'){const enter=$('#tvEnterPlayer900');if(enter&&!enter.hidden&&!playerContainer.hidden){e.preventDefault();e.stopImmediatePropagation();enter.focus();return;}}const cinemaDialog=$('#cinemaDialog868r'),voicePanel=$('#voicePanel'),cacheDialog=$('#cacheDialog869');const scope=cacheDialog.open?cacheDialog:sourceDialog869.open?sourceDialog869:cinemaDialog.open?cinemaDialog:!voicePanel.hidden?voicePanel:document;const candidates=tvSmoothList10(scope,'button:not(:disabled),a[href],input,select,summary,iframe[tabindex="0"]').filter(b=>b!==c&&tvSmoothVisible10(b));if(!c||c===document.body){queryInput.focus();e.preventDefault();e.stopImmediatePropagation();return;}const r=tvSmoothRect10(c),horizontal=/Left|Right/.test(e.key),sign=/Left|Up/.test(e.key)?-1:1;let best=null,score=Infinity;for(const b of candidates){const q=tvSmoothRect10(b),dx=(q.left+q.right-r.left-r.right)/2,dy=(q.top+q.bottom-r.top-r.bottom)/2,primary=(horizontal?dx:dy)*sign,cross=Math.abs(horizontal?dy:dx);if(primary<=5)continue;const overlap=horizontal?Math.min(r.bottom,q.bottom)-Math.max(r.top,q.top):Math.min(r.right,q.right)-Math.max(r.left,q.left);const cost=primary+cross*(overlap>0?0.35:3)+ (overlap>0?0:80);if(cost<score){score=cost;best=b;}}if(best){e.preventDefault();e.stopImmediatePropagation();tvSmoothFocus10(best);}},true);
     // Discovery Edition 6.0 beta 7 — strict genre verification and complete dictionary pagination.
     const catalog60 = (()=>{
       const panel=$('#catalogPanel'), grid=$('#catalogGrid'), status=$('#catalogStatus'), more=$('#catalogMore');
