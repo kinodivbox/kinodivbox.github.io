@@ -1,0 +1,8 @@
+# Keep the signed HTML, scripts and downloadable archives byte-for-byte.
+plugins: []
+optional_front_matter:
+  enabled: false
+readme_index:
+  enabled: false
+titles_from_headings:
+  enabled: false
