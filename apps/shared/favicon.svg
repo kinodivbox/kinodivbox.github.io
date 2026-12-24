@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+<defs>
+<radialGradient id="bg"><stop stop-color="#292046"/><stop offset="1" stop-color="#090a13"/></radialGradient>
+<linearGradient id="rim" x1="0" y1=".1" x2=".95" y2=".75"><stop stop-color="#fff5c5"/><stop offset=".18" stop-color="#ffbe54"/><stop offset=".42" stop-color="#fa91cb"/><stop offset=".62" stop-color="#a468ff"/><stop offset=".85" stop-color="#447dff"/><stop offset="1" stop-color="#79eaff"/></linearGradient>
+<linearGradient id="edge" x1=".2" y1="0" x2=".75" y2="1"><stop stop-color="#fff4ae"/><stop offset=".3" stop-color="#ffad55"/><stop offset=".58" stop-color="#db7bff"/><stop offset=".78" stop-color="#905aff"/><stop offset="1" stop-color="#46e7ff"/></linearGradient>
+<linearGradient id="light" x1=".2" y1="0" x2=".55" y2="1"><stop stop-color="#fffcdd"/><stop offset=".38" stop-color="#fff" stop-opacity=".04"/><stop offset=".75" stop-color="#16004a" stop-opacity=".45"/><stop offset="1" stop-color="#d7f6ff" stop-opacity=".93"/></linearGradient>
+<filter id="glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="26"/></filter>
+<path id="mark" fill-rule="evenodd" d="M126 120Q126 58 183 89L424 222Q483 256 424 290L183 423Q126 454 126 392ZM196 187Q196 174 209 181L335 250Q346 256 335 262L209 331Q196 338 196 325Z"/>
+</defs>
+<rect width="512" height="512" fill="url(#bg)"/>
+<g id="symbol">
+<use href="#mark" fill="url(#rim)" filter="url(#glow)" opacity=".55"/>
+<use href="#mark" fill="url(#rim)" stroke="url(#edge)" stroke-width="6"/>
+<use href="#mark" fill="url(#light)" opacity=".8"/>
+<path d="M132 118Q132 70 180 94L422 227Q460 250 434 274L342 252 192 172Z" fill="url(#rim)"/>
+<path d="M132 118Q132 70 180 94L422 227Q463 251 434 274Q448 254 415 237L180 104Q145 85 132 118Z" fill="#fff" opacity=".58"/>
+<path d="M133 132L189 182V324L133 389Z" fill="url(#edge)"/>
+<path d="M135 124L151 149 140 370 135 386Z" fill="#fff" opacity=".44"/>
+<path d="M136 397L196 341 421 283 180 416Q146 435 136 397Z" fill="url(#rim)" opacity=".7"/>
+<path d="M144 413Q160 427 181 415L416 285 190 417Q160 435 144 413Z" fill="#defaff" opacity=".7"/>
+</g></svg>
