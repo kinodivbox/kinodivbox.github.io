@@ -6,7 +6,18 @@ var config={"origin":"https://kinodivbox.github.io","path":"/apps/msx/cinema","v
 function deny(){document.getElementById('reason').textContent='Запуск не подтверждён. Откройте KinoDivBox с официального адреса.';document.getElementById('official').hidden=false;}
 if(location.origin!==config.origin||[config.path,config.path+'.html'].indexOf(location.pathname)<0)return deny();
 var html=JSON.parse(document.getElementById('roomData').textContent);
-function launch(){document.open();document.write(html);document.close();}
+// KinoDivBox 12.5.3: wait for the wrapper parser to finish on synchronous WebViews.
+var started1253=false;
+function launch(){
+ if(started1253)return;
+ if(document.readyState==='loading'){
+  document.addEventListener('DOMContentLoaded',launch,false);
+  return;
+ }
+ document.removeEventListener('DOMContentLoaded',launch,false);
+ started1253=true;
+ document.open();document.write(html);document.close();
+}
 function bytes(b){var t=atob(b),a=new Uint8Array(t.length);for(var i=0;i<t.length;i++)a[i]=t.charCodeAt(i);return a;}
 var c=window.crypto&&window.crypto.subtle;
 if(!c||!window.TextEncoder){launch();return;}
